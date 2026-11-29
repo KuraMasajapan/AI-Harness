@@ -12,7 +12,10 @@ SCHEMA = """
 CREATE TABLE IF NOT EXISTS map (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   name TEXT NOT NULL,
-  image TEXT NOT NULL
+  image TEXT NOT NULL,
+  pos_x REAL DEFAULT 0,
+  pos_y REAL DEFAULT 0,
+  pos_scale REAL DEFAULT 1
 );
 CREATE TABLE IF NOT EXISTS region (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -224,6 +227,10 @@ def init():
         cols = [r[1] for r in con.execute("PRAGMA table_info(region)").fetchall()]
         if "map_id" not in cols:
             con.execute("ALTER TABLE region ADD COLUMN map_id INTEGER NOT NULL DEFAULT 1")
+        mcols = [r[1] for r in con.execute("PRAGMA table_info(map)").fetchall()]
+        for c, d in (("pos_x", "REAL DEFAULT 0"), ("pos_y", "REAL DEFAULT 0"), ("pos_scale", "REAL DEFAULT 1")):
+            if c not in mcols:
+                con.execute(f"ALTER TABLE map ADD COLUMN {c} {d}")
         if not con.execute("SELECT COUNT(*) FROM map").fetchone()[0]:
             con.execute("INSERT INTO map(name,image) VALUES(?,?)", ("拠点", "farm.png"))
 
@@ -241,6 +248,14 @@ async def add_map(name: str = Form(...), image: UploadFile = File(...)):
         shutil.copyfileobj(image.file, f)
     mid = ins("INSERT INTO map(name,image) VALUES(?,?)", (name, f"maps/{fname}"))
     return {"id": mid, "image": f"maps/{fname}"}
+
+@app.put("/api/maps/{mid}")
+def upd_map(mid: int, b: dict):
+    with db() as con:
+        sets = {k: v for k, v in b.items() if k in ("name", "pos_x", "pos_y", "pos_scale")}
+        if not sets: return {"ok": True}
+        con.execute("UPDATE map SET " + ",".join(f"{k}=?" for k in sets) + " WHERE id=?", (*sets.values(), mid))
+    return {"ok": True}
 
 @app.delete("/api/maps/{mid}")
 def del_map(mid: int):
