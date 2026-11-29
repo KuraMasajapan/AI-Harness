@@ -215,7 +215,9 @@ document.getElementById('mapFile').onchange = async e => {
   if (!name) { e.target.value = ''; return; }
   const fd = new FormData(); fd.append('name', name); fd.append('image', f);
   const r = await fetch('/api/maps', { method: 'POST', body: fd });
+  if (!r.ok) { alert(`アップロード失敗 (${r.status})。画像が大きすぎる可能性があります`); e.target.value = ''; return; }
   const m = await r.json();
+  if (!m.id) { alert('アップロード失敗: ' + JSON.stringify(m)); e.target.value = ''; return; }
   const rct = mapEl.getBoundingClientRect();
   await put('/maps/' + m.id, { pos_x: ((rct.width / 2 - view.x) / view.k) | 0, pos_y: ((rct.height / 2 - view.y) / view.k) | 0 });
   e.target.value = '';
