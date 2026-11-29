@@ -2,6 +2,7 @@ const KIND = { tanbo: ['田んぼ', '#3a7bd5'], hatake: ['畑', '#8a5a2b'], bamb
 const api = (p, o) => fetch('/api' + p, o && { method: o.method || 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o.body) }).then(r => r.json());
 
 let regions = [], crops = [], sel = null, drawing = [], drawMode = false;
+let maps = [], curMap = 1;
 const svg = document.getElementById('ov'), panel = document.getElementById('panel');
 const img = document.getElementById('img');
 
@@ -12,10 +13,36 @@ img.onload = () => {
 };
 
 async function load() {
-  regions = await api('/regions');
+  maps = await api('/maps');
+  if (!maps.find(m => m.id === curMap)) curMap = maps[0]?.id || 1;
+  renderTabs();
+  img.src = maps.find(m => m.id === curMap)?.image || 'farm.png';
+  regions = await api('/regions?map_id=' + curMap);
   crops = await api('/crops');
+  sel = null;
   render();
 }
+
+function renderTabs() {
+  const t = document.getElementById('mapTabs');
+  t.innerHTML = maps.map(m => `<button data-id="${m.id}" ${m.id === curMap ? 'class="on"' : ''}>${m.name}</button>`).join('');
+  t.querySelectorAll('button').forEach(b => b.onclick = () => { curMap = +b.dataset.id; load(); });
+}
+
+document.getElementById('addMapBtn').onclick = () => document.getElementById('mapFile').click();
+document.getElementById('mapFile').onchange = async e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const name = prompt('この圃場の名前（例: 上の田んぼ）', f.name.replace(/\.[^.]+$/, ''));
+  if (!name) { e.target.value = ''; return; }
+  const fd = new FormData();
+  fd.append('name', name); fd.append('image', f);
+  const r = await fetch('/api/maps', { method: 'POST', body: fd });
+  const m = await r.json();
+  curMap = m.id;
+  e.target.value = '';
+  load();
+};
 function pts(r) { return r.polygon.map(p => p.join(',')).join(' '); }
 
 function render() {
@@ -79,7 +106,7 @@ window.addWork = async id => {
 window.delRegion = async id => {
   if (!confirm('この区画と記録を削除しますか?')) return;
   await fetch('/api/regions/' + id, { method: 'DELETE' });
-  sel = null; regions = await api('/regions'); render();
+  sel = null; regions = await api('/regions?map_id=' + curMap); render();
   panel.innerHTML = '<p style="color:#876">区画をクリックして選択</p>';
 };
 
@@ -113,7 +140,7 @@ svg.addEventListener('dblclick', e => {
   document.getElementById('rsave').onclick = async () => {
     const name = document.getElementById('rname').value.trim();
     if (!name) { alert('名前を入れてください'); return; }
-    await api('/regions', { body: { name, kind: rkind.value, ridge_count: rridge.value ? +rridge.value : null, area_m2: rarea.value ? +rarea.value : null, polygon: poly } });
+    await api('/regions', { body: { map_id: curMap, name, kind: rkind.value, ridge_count: rridge.value ? +rridge.value : null, area_m2: rarea.value ? +rarea.value : null, polygon: poly } });
     panel.innerHTML = '<p style="color:#876">区画をクリックして選択</p>';
     load();
   };

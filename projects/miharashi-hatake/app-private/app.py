@@ -1,5 +1,5 @@
-import sqlite3, json, os, contextlib
-from fastapi import FastAPI, HTTPException
+import sqlite3, json, os, contextlib, shutil
+from fastapi import FastAPI, HTTPException, UploadFile, File, Form
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -9,8 +9,14 @@ BASE = os.path.dirname(__file__)
 DB = os.path.join(BASE, "farm.db")
 
 SCHEMA = """
+CREATE TABLE IF NOT EXISTS map (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  image TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS region (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
+  map_id INTEGER NOT NULL DEFAULT 1,
   name TEXT NOT NULL,
   kind TEXT NOT NULL DEFAULT 'hatake',
   ridge_count INTEGER,
@@ -79,6 +85,7 @@ def ins(sql, args):
 app = FastAPI(title="みはらし畑 private")
 
 class Region(BaseModel):
+    map_id: int = 1
     name: str
     kind: str = "hatake"
     ridge_count: Optional[int] = None
@@ -86,23 +93,23 @@ class Region(BaseModel):
     polygon: list
 
 @app.get("/api/regions")
-def regions():
-    rows = q("SELECT * FROM region ORDER BY id")
+def regions(map_id: Optional[int] = None):
+    rows = q("SELECT * FROM region WHERE map_id=? ORDER BY id", (map_id,)) if map_id else q("SELECT * FROM region ORDER BY id")
     for r in rows:
         r["polygon"] = json.loads(r["polygon"])
     return rows
 
 @app.post("/api/regions")
 def add_region(b: Region):
-    rid = ins("INSERT INTO region(name,kind,ridge_count,area_m2,polygon) VALUES(?,?,?,?,?)",
-              (b.name, b.kind, b.ridge_count, b.area_m2, json.dumps(b.polygon)))
+    rid = ins("INSERT INTO region(map_id,name,kind,ridge_count,area_m2,polygon) VALUES(?,?,?,?,?,?)",
+              (b.map_id, b.name, b.kind, b.ridge_count, b.area_m2, json.dumps(b.polygon)))
     return {"id": rid}
 
 @app.put("/api/regions/{rid}")
 def upd_region(rid: int, b: Region):
     with db() as con:
-        n = con.execute("UPDATE region SET name=?,kind=?,ridge_count=?,area_m2=?,polygon=? WHERE id=?",
-                        (b.name, b.kind, b.ridge_count, b.area_m2, json.dumps(b.polygon), rid)).rowcount
+        n = con.execute("UPDATE region SET map_id=?,name=?,kind=?,ridge_count=?,area_m2=?,polygon=? WHERE id=?",
+                        (b.map_id, b.name, b.kind, b.ridge_count, b.area_m2, json.dumps(b.polygon), rid)).rowcount
     if not n: raise HTTPException(404)
     return {"id": rid}
 
@@ -211,7 +218,35 @@ def summary():
 
 @app.on_event("startup")
 def init():
+    os.makedirs(os.path.join(BASE, "static", "maps"), exist_ok=True)
     with db() as con:
         con.executescript(SCHEMA)
+        cols = [r[1] for r in con.execute("PRAGMA table_info(region)").fetchall()]
+        if "map_id" not in cols:
+            con.execute("ALTER TABLE region ADD COLUMN map_id INTEGER NOT NULL DEFAULT 1")
+        if not con.execute("SELECT COUNT(*) FROM map").fetchone()[0]:
+            con.execute("INSERT INTO map(name,image) VALUES(?,?)", ("拠点", "farm.png"))
+
+MAPS_DIR = os.path.join(BASE, "static", "maps")
+
+@app.get("/api/maps")
+def maps():
+    return q("SELECT * FROM map ORDER BY id")
+
+@app.post("/api/maps")
+async def add_map(name: str = Form(...), image: UploadFile = File(...)):
+    fname = f"map_{int.from_bytes(os.urandom(4), 'little')}_{os.path.basename(image.filename or 'img.png')}"
+    path = os.path.join(MAPS_DIR, fname)
+    with open(path, "wb") as f:
+        shutil.copyfileobj(image.file, f)
+    mid = ins("INSERT INTO map(name,image) VALUES(?,?)", (name, f"maps/{fname}"))
+    return {"id": mid, "image": f"maps/{fname}"}
+
+@app.delete("/api/maps/{mid}")
+def del_map(mid: int):
+    if mid == 1: raise HTTPException(400, "拠点マップは削除できません")
+    with db() as con:
+        con.execute("DELETE FROM map WHERE id=?", (mid,))
+    return {"ok": True}
 
 app.mount("/", StaticFiles(directory=os.path.join(BASE, "static"), html=True), name="static")
