@@ -216,7 +216,8 @@ document.getElementById('mapFile').onchange = async e => {
   const fd = new FormData(); fd.append('name', name); fd.append('image', f);
   const r = await fetch('/api/maps', { method: 'POST', body: fd });
   const m = await r.json();
-  await put('/maps/' + m.id, { pos_x: (Math.random() * 400 + 1300) | 0, pos_y: (Math.random() * 300 - 100) | 0 });
+  const rct = mapEl.getBoundingClientRect();
+  await put('/maps/' + m.id, { pos_x: ((rct.width / 2 - view.x) / view.k) | 0, pos_y: ((rct.height / 2 - view.y) / view.k) | 0 });
   e.target.value = '';
   load();
 };
