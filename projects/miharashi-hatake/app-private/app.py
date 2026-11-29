@@ -261,6 +261,7 @@ def upd_map(mid: int, b: dict):
 def del_map(mid: int):
     if mid == 1: raise HTTPException(400, "拠点マップは削除できません")
     with db() as con:
+        con.execute("DELETE FROM region WHERE map_id=?", (mid,))
         con.execute("DELETE FROM map WHERE id=?", (mid,))
     return {"ok": True}
 

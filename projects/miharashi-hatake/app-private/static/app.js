@@ -115,6 +115,33 @@ window.addEventListener('mouseup', () => {
   put('/maps/' + mv.id, { pos_x: parseFloat(mv.d.style.left), pos_y: parseFloat(mv.d.style.top) });
   mv = null;
 });
+world.addEventListener('click', e => {
+  if (!arrangeMode) return;
+  const d = e.target.closest('.m');
+  if (!d) return;
+  mapSettings(+d.dataset.mid);
+});
+
+function mapSettings(mid) {
+  const m = maps.find(x => x.id === mid);
+  if (!m) return;
+  panel.innerHTML = `<div class="sec"><b>圃場設定</b>
+    <label>名前</label><input id="mname" value="${m.name}">
+    <label>大きさ</label><input id="mscl" type="range" min="0.3" max="3" step="0.05" value="${m.pos_scale || 1}">
+    <button id="msave">保存</button>
+    ${m.id === 1 ? '' : '<button class="danger" id="mdel">この画像を削除</button>'}
+  </div>`;
+  document.getElementById('msave').onclick = async () => {
+    await put('/maps/' + mid, { name: document.getElementById('mname').value, pos_scale: +document.getElementById('mscl').value });
+    load();
+  };
+  const del = document.getElementById('mdel');
+  if (del) del.onclick = async () => {
+    if (!confirm(`「${m.name}」とその区画を削除しますか?`)) return;
+    await fetch('/api/maps/' + mid, { method: 'DELETE' });
+    sel = null; load();
+  };
+}
 
 // ---------- region draw ----------
 document.getElementById('drawBtn').onclick = function () {
