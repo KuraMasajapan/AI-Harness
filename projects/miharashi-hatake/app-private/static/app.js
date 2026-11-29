@@ -211,10 +211,10 @@ document.getElementById('addMapBtn').onclick = () => document.getElementById('ma
 document.getElementById('mapFile').onchange = async e => {
   const f = e.target.files[0];
   if (!f) return;
-  const name = prompt('この圃場の名前（例: 上の田んぼ）', f.name.replace(/\.[^.]+$/, ''));
-  if (!name) { e.target.value = ''; return; }
-  const fd = new FormData(); fd.append('name', name); fd.append('image', f);
-  const r = await fetch('/api/maps', { method: 'POST', body: fd });
+  const fd = new FormData();
+  fd.append('name', f.name.replace(/\.[^.]+$/, ''));
+  fd.append('image', f);
+  const r = await fetch('/api/maps', { method: 'POST', body: fd }).catch(err => { alert('アップロード失敗: ' + err); throw err; });
   if (!r.ok) { alert(`アップロード失敗 (${r.status})。画像が大きすぎる可能性があります`); e.target.value = ''; return; }
   const m = await r.json();
   if (!m.id) { alert('アップロード失敗: ' + JSON.stringify(m)); e.target.value = ''; return; }
