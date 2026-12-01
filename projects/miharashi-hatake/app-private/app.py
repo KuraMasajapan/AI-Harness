@@ -41,7 +41,8 @@ CREATE TABLE IF NOT EXISTS work_log (
   crop_id INTEGER REFERENCES crop(id) ON DELETE SET NULL,
   work_type TEXT NOT NULL,
   memo TEXT,
-  author TEXT
+  author TEXT,
+  updated_by TEXT
 );
 CREATE TABLE IF NOT EXISTS member (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -69,7 +70,8 @@ CREATE TABLE IF NOT EXISTS maintenance_log (
   work_content TEXT,
   memo TEXT,
   next_note TEXT,
-  author TEXT
+  author TEXT,
+  updated_by TEXT
 );
 """
 
@@ -113,7 +115,7 @@ def regions(map_id: Optional[int] = None):
 
 @app.post("/api/regions")
 def add_region(b: Region):
-    rid = ins("INSERT INTO region(map_id,name,kind,ridge_count,area_m2,polygon) VALUES(?,?,?,?,?,?)",
+    rid = ins("INSERT INTO region(map_id,name,kind,ridge_count,area_m2,memo,polygon) VALUES(?,?,?,?,?,?,?)",
               (b.map_id, b.name, b.kind, b.ridge_count, b.area_m2, b.memo, json.dumps(b.polygon)))
     return {"id": rid}
 
@@ -136,6 +138,10 @@ class Crop(BaseModel):
     name: str
     planted_on: Optional[str] = None
     expected_harvest_note: Optional[str] = None
+    author: Optional[str] = None
+    ended: Optional[int] = None
+    ended_on: Optional[str] = None
+    ended_by: Optional[str] = None
 
 @app.get("/api/crops")
 def crops():
@@ -143,8 +149,8 @@ def crops():
 
 @app.post("/api/crops")
 def add_crop(b: Crop):
-    return {"id": ins("INSERT INTO crop(region_id,name,planted_on,expected_harvest_note) VALUES(?,?,?,?)",
-                      (b.region_id, b.name, b.planted_on, b.expected_harvest_note))}
+    return {"id": ins("INSERT INTO crop(region_id,name,planted_on,expected_harvest_note,author) VALUES(?,?,?,?,?)",
+                      (b.region_id, b.name, b.planted_on, b.expected_harvest_note, b.author))}
 
 @app.delete("/api/crops/{cid}")
 def del_crop(cid: int):
@@ -174,6 +180,7 @@ class WorkLog(BaseModel):
     work_type: str
     memo: Optional[str] = None
     author: Optional[str] = None
+    updated_by: Optional[str] = None
     amount: Optional[float] = None
     unit: Optional[str] = None
 
@@ -193,8 +200,8 @@ def add_work_log(b: WorkLog):
 @app.put("/api/work-logs/{lid}")
 def upd_work_log(lid: int, b: WorkLog):
     with db() as con:
-        n = con.execute("UPDATE work_log SET date=?,region_id=?,crop_id=?,work_type=?,memo=?,author=?,amount=?,unit=? WHERE id=?",
-                        (b.date, b.region_id, b.crop_id, b.work_type, b.memo, b.author, b.amount, b.unit, lid)).rowcount
+        n = con.execute("UPDATE work_log SET date=?,region_id=?,crop_id=?,work_type=?,memo=?,author=?,updated_by=?,amount=?,unit=? WHERE id=?",
+                        (b.date, b.region_id, b.crop_id, b.work_type, b.memo, b.author, b.updated_by, b.amount, b.unit, lid)).rowcount
     if not n: raise HTTPException(404)
     return {"id": lid}
 
@@ -208,7 +215,7 @@ def del_work_log(lid: int):
 @app.put("/api/crops/{cid}")
 def upd_crop(cid: int, b: dict):
     with db() as con:
-        sets = {k: v for k, v in b.items() if k in ("name", "planted_on", "expected_harvest_note", "ended", "ended_on")}
+        sets = {k: v for k, v in b.items() if k in ("name", "planted_on", "expected_harvest_note", "ended", "ended_on", "author", "ended_by")}
         if not sets: return {"ok": True}
         con.execute("UPDATE crop SET " + ",".join(f"{k}=?" for k in sets) + " WHERE id=?", (*sets.values(), cid))
     return {"ok": True}
@@ -313,6 +320,8 @@ def init():
         if not con.execute("SELECT COUNT(*) FROM map").fetchone()[0]:
             con.execute("INSERT INTO map(name,image) VALUES(?,?)", ("拠点", "farm.png"))
         wcols = [r[1] for r in con.execute("PRAGMA table_info(work_log)").fetchall()]
+        if 'updated_by' not in wcols:
+            con.execute("ALTER TABLE work_log ADD COLUMN updated_by TEXT")
         if "author" not in wcols:
             con.execute("ALTER TABLE work_log ADD COLUMN author TEXT")
         for col in ("amount REAL", "unit TEXT"):
@@ -323,6 +332,10 @@ def init():
             con.execute("ALTER TABLE crop ADD COLUMN ended INTEGER NOT NULL DEFAULT 0")
         if "ended_on" not in ccols:
             con.execute("ALTER TABLE crop ADD COLUMN ended_on TEXT")
+        if "author" not in ccols:
+            con.execute("ALTER TABLE crop ADD COLUMN author TEXT")
+        if "ended_by" not in ccols:
+            con.execute("ALTER TABLE crop ADD COLUMN ended_by TEXT")
         wcols2 = [r[1] for r in con.execute("PRAGMA table_info(work_log)").fetchall()]
         hcols = [r[1] for r in con.execute("PRAGMA table_info(harvest)").fetchall()]
         if 'work_log_id' not in hcols:
