@@ -1,279 +1,170 @@
-const KIND = { tanbo: ['田んぼ', '#3a7bd5'], hatake: ['畑', '#8a5a2b'], bamboo: ['竹やぶ', '#3c6e47'], other: ['その他', '#777'] };
-const api = (p, o) => fetch('/api' + p, o && { method: o.method || 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o.body) }).then(r => r.json());
-const put = (p, body) => fetch('/api' + p, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.json());
-
-let maps = [], regions = [], crops = [], sel = null;
-let drawMode = false, arrangeMode = false, drawing = [], drawMap = null;
-const view = { x: 0, y: 0, k: 1 };
-const mapEl = document.getElementById('map'), world = document.getElementById('world'), panel = document.getElementById('panel');
-const NS = 'http://www.w3.org/2000/svg';
-
-function applyView() { world.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.k})`; }
-
-async function load() {
-  maps = await api('/maps');
-  regions = await api('/regions');
-  crops = await api('/crops');
-  build();
-}
-
-function build() {
-  world.innerHTML = '';
-  for (const m of maps) {
-    const d = document.createElement('div');
-    d.className = 'm';
-    d.style.left = (m.pos_x || 0) + 'px';
-    d.style.top = (m.pos_y || 0) + 'px';
-    d.dataset.mid = m.id;
-    const im = document.createElement('img');
-    im.src = m.image;
-    im.draggable = false;
-    im.onload = () => {
-      im.style.width = im.naturalWidth * (m.pos_scale || 1) * (m.id === 1 ? 0.6 : 0.35) + 'px';
-      const s = document.createElementNS(NS, 'svg');
-      s.setAttribute('viewBox', `0 0 ${im.naturalWidth} ${im.naturalHeight}`);
-      s.dataset.mid = m.id;
-      s.addEventListener('click', e => onSvgClick(e, m.id, im));
-      s.addEventListener('dblclick', e => onSvgDbl(e, m.id, im));
-      d.appendChild(s);
-      renderRegions(m.id);
-    };
-    const lb = document.createElement('div');
-    lb.textContent = m.name;
-    lb.style.cssText = 'position:absolute;top:-18px;left:0;font-size:12px;background:rgba(255,255,255,.75);padding:0 4px;border-radius:4px;';
-    d.appendChild(im); d.appendChild(lb);
-    world.appendChild(d);
-  }
-}
-
-function renderRegions(mid) {
-  const s = world.querySelector(`svg[data-mid="${mid}"]`);
-  if (!s) return;
-  s.innerHTML = '';
-  if (drawMode && drawMap === mid && drawing.length) {
-    const pl = document.createElementNS(NS, 'polygon');
-    pl.setAttribute('points', drawing.map(p => p.join(',')).join(' '));
-    pl.setAttribute('style', 'fill:rgba(80,160,255,.25);stroke:#4d9fff;stroke-dasharray:4');
-    s.appendChild(pl);
-  }
-  for (const r of regions.filter(x => x.map_id === mid)) {
-    const p = document.createElementNS(NS, 'polygon');
-    p.setAttribute('points', r.polygon.map(q => q.join(',')).join(' '));
-    const c = KIND[r.kind]?.[1] || '#777';
-    p.setAttribute('style', `fill:${c}44;stroke:${c};stroke-width:2;cursor:pointer`);
-    if (sel === r.id) p.classList.add('selected');
-    p.onclick = () => select(r.id);
-    s.appendChild(p);
-  }
-}
-function renderAll() { maps.forEach(m => renderRegions(m.id)); }
-
-// ---------- pan / zoom ----------
-let pan = null;
-mapEl.addEventListener('mousedown', e => {
-  if (arrangeMode) return;
-  pan = { x: e.clientX - view.x, y: e.clientY - view.y };
-  mapEl.classList.add('panning');
-});
-window.addEventListener('mousemove', e => {
-  if (!pan) return;
-  view.x = e.clientX - pan.x; view.y = e.clientY - pan.y; applyView();
-});
-window.addEventListener('mouseup', () => { pan = null; mapEl.classList.remove('panning'); });
-mapEl.addEventListener('wheel', e => {
-  e.preventDefault();
-  const f = e.deltaY < 0 ? 1.12 : 1 / 1.12;
-  const r = mapEl.getBoundingClientRect();
-  const mx = e.clientX - r.left, my = e.clientY - r.top;
-  view.k = Math.min(4, Math.max(0.08, view.k * f));
-  view.x = mx - (mx - view.x) * f;
-  view.y = my - (my - view.y) * f;
-  applyView();
-}, { passive: false });
-
-// ---------- arrange mode: drag maps to place ----------
-document.getElementById('arrangeBtn').onclick = function () {
-  arrangeMode = !arrangeMode;
-  this.classList.toggle('on', arrangeMode);
-  panel.innerHTML = arrangeMode ? '<p>配置モード: 画像をドラッグして位置を決める（離すと保存）</p>' : '<p style="color:#876">区画をクリックして選択</p>';
-};
-let mv = null;
-world.addEventListener('mousedown', e => {
-  if (!arrangeMode) return;
-  const d = e.target.closest('.m');
-  if (!d) return;
-  e.preventDefault();
-  mv = { d, id: +d.dataset.mid, sx: e.clientX, sy: e.clientY, ox: parseFloat(d.style.left), oy: parseFloat(d.style.top) };
-});
-window.addEventListener('mousemove', e => {
-  if (!mv) return;
-  mv.d.style.left = mv.ox + (e.clientX - mv.sx) / view.k + 'px';
-  mv.d.style.top = mv.oy + (e.clientY - mv.sy) / view.k + 'px';
-});
-window.addEventListener('mouseup', () => {
-  if (!mv) return;
-  put('/maps/' + mv.id, { pos_x: parseFloat(mv.d.style.left), pos_y: parseFloat(mv.d.style.top) });
-  mv = null;
-});
-world.addEventListener('click', e => {
-  if (!arrangeMode) return;
-  const d = e.target.closest('.m');
-  if (!d) return;
-  mapSettings(+d.dataset.mid);
-});
-
-function mapSettings(mid) {
-  const m = maps.find(x => x.id === mid);
-  if (!m) return;
-  panel.innerHTML = `<div class="sec"><b>圃場設定</b>
-    <label>名前</label><input id="mname" value="${m.name}">
-    <label>大きさ</label><input id="mscl" type="range" min="0.3" max="3" step="0.05" value="${m.pos_scale || 1}">
-    <button id="msave">保存</button>
-    ${m.id === 1 ? '' : '<button class="danger" id="mdel">この画像を削除</button>'}
-  </div>`;
-  document.getElementById('msave').onclick = async () => {
-    await put('/maps/' + mid, { name: document.getElementById('mname').value, pos_scale: +document.getElementById('mscl').value });
-    load();
+const $=id=>document.getElementById(id);
+const api=async(p,o)=>{const r=await fetch('/api/'+p,o?{method:o.method||'POST',headers:{'Content-Type':'application/json'},body:o.body?JSON.stringify(o.body):undefined}:undefined);if(!r.ok)throw new Error((await r.json().catch(()=>({}))).detail||r.status);return r.json()};
+const KIND_LABEL={tanbo:'田んぼ',hatake:'畑',takeyabu:'竹やぶ',other:'その他'};
+const PRESETS=['水管理','水やり','除草','施肥','防除','その他'];
+const WORK_TYPES=['水管理','水やり','除草','施肥','防除','収穫','その他'];
+let S={maps:[],regions:[],crops:[],logs:[],members:[],equipment:[],maintenance:[],mapId:1,sel:null,zoom:100,editLog:null,drawing:false,verts:[]};
+const today=()=>new Date().toLocaleDateString('sv');
+const regionNo=r=>String(S.regions.indexOf(r)+1).padStart(2,'0');
+const regionCrops=rid=>S.crops.filter(c=>c.region_id===rid);
+const activeCrops=rid=>regionCrops(rid).filter(c=>!c.ended);
+const isFallow=r=>regionCrops(r.id).length>0&&activeCrops(r.id).length===0;
+const cropNames=r=>activeCrops(r.id).map(c=>c.name).join('・')||'—';
+function fmt(d){if(!d)return'';const t=new Date(d+'T00:00:00'),now=new Date(today()+'T00:00:00'),diff=Math.round((now-t)/864e5);return diff===0?'今日':diff===1?'昨日':d.slice(5).replace('-','/')}
+async function load(){const[m,rg,c,l,mb,eq,mt]=await Promise.all([api('maps'),api('regions'),api('crops'),api('work-logs'),api('members'),api('equipment'),api('maintenance-logs')]);Object.assign(S,{maps:m,regions:rg,crops:c,logs:l,members:mb,equipment:eq,maintenance:mt});
+  if(!S.regions.some(r=>r.id===S.sel))S.sel=S.regions[0]?.id??null;}
+function kindSel(el,any){el.innerHTML=(any?'<option value="">すべての種類</option>':'')+Object.entries(KIND_LABEL).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}
+function feedback(el,msg,err){el.textContent=msg;el.dataset.error=err?'true':'false';if(!err)setTimeout(()=>{if(el.textContent===msg)el.textContent=''},4000)}
+// ---------- map ----------
+function currentMap(){return S.maps.find(m=>m.id===S.mapId)||S.maps[0]}
+function buildMap(){const w=$('map-world');w.innerHTML='';const mp=currentMap();if(!mp)return;
+  const img=new Image();img.src='/'+mp.image;img.alt=mp.name;
+  img.onload=()=>{const ar=img.naturalWidth/img.naturalHeight;w.style.aspectRatio=String(ar);
+    w.appendChild(img);
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox',`0 0 ${img.naturalWidth} ${img.naturalHeight}`);
+    svg.style.cssText='position:absolute;inset:0;width:100%;height:100%';
+    w.appendChild(svg);
+    S.regions.filter(r=>r.map_id===mp.id).forEach(r=>{
+      const p=document.createElementNS('http://www.w3.org/2000/svg','polygon');
+      p.setAttribute('points',r.polygon.map(pt=>pt.join(',')).join(' '));
+      const hl=S.sel===r.id;
+      p.setAttribute('fill',hl?'rgba(255,225,122,.45)':'rgba(249,245,195,.15)');
+      p.setAttribute('stroke',hl?'#d9a441':'rgba(255,255,255,.7)');p.setAttribute('stroke-width','3');
+      p.style.cursor='pointer';p.onclick=e=>{e.stopPropagation();select(r.id)};
+      svg.appendChild(p);
+      const cx=r.polygon.reduce((a,pt)=>a+pt[0],0)/r.polygon.length,cy=r.polygon.reduce((a,pt)=>a+pt[1],0)/r.polygon.length;
+      const lb=document.createElement('button');lb.className='map-label';lb.dataset.kind=KIND_LABEL[r.kind]||'その他';
+      lb.style.left=(cx/img.naturalWidth*100)+'%';lb.style.top=(cy/img.naturalHeight*100)+'%';
+      lb.setAttribute('aria-pressed',hl?'true':'false');lb.innerHTML=`<span class="number">${regionNo(r)}</span> <span class="pin-name">${r.name}</span>`;
+      lb.onclick=()=>select(r.id);w.appendChild(lb);});
+    // 拠点ラベル(地図の北側中央に固定表示)
+    if(mp.id===1){const hb=document.createElement('button');hb.className='map-label';hb.dataset.kind='拠点';hb.style.left='50%';hb.style.top='9%';hb.innerHTML='⌂ 機具台帳';hb.onclick=()=>location.hash='#equipment';w.appendChild(hb)}
   };
-  const del = document.getElementById('mdel');
-  if (del) del.onclick = async () => {
-    if (!confirm(`「${m.name}」とその区画を削除しますか?`)) return;
-    await fetch('/api/maps/' + mid, { method: 'DELETE' });
-    sel = null; load();
-  };
+  img.onerror=()=>{$('map-error').hidden=false};
 }
-
-// ---------- region draw ----------
-document.getElementById('drawBtn').onclick = function () {
-  drawMode = !drawMode; drawing = []; drawMap = null;
-  this.classList.toggle('on', drawMode);
-  document.body.classList.toggle('draw', drawMode);
-  panel.innerHTML = drawMode ? '<p>画像上をクリックして頂点を打ち、ダブルクリックで確定</p>' : '<p style="color:#876">区画をクリックして選択</p>';
-};
-
-function onSvgClick(e, mid, im) {
-  if (!drawMode) return;
-  e.stopPropagation();
-  const pt = toImg(e, im);
-  if (drawMap !== mid) { drawing = []; drawMap = mid; }
-  drawing.push([Math.round(pt.x), Math.round(pt.y)]);
-  renderRegions(mid);
-}
-function onSvgDbl(e, mid, im) {
-  if (!drawMode || drawMap !== mid || drawing.length < 3) return;
-  e.preventDefault(); e.stopPropagation();
-  const poly = drawing; drawing = []; drawMode = false; drawMap = null;
-  document.getElementById('drawBtn').classList.remove('on');
-  document.body.classList.remove('draw');
-  renderRegions(mid);
-  panel.innerHTML = `<div class="sec"><b>新区画</b>
-    <label>名前</label><input id="rname" placeholder="例: 上の田">
-    <label>種類</label><select id="rkind"><option value="hatake">畑</option><option value="tanbo">田んぼ</option><option value="bamboo">竹やぶ</option><option value="other">その他</option></select>
-    <label>畝の数</label><input id="rridge" type="number">
-    <label>実面積㎡</label><input id="rarea" type="number">
-    <button id="rsave">登録</button><button id="rcancel">取消</button></div>`;
-  document.getElementById('rsave').onclick = async () => {
-    const name = document.getElementById('rname').value.trim();
-    if (!name) { alert('名前を入れてください'); return; }
-    await api('/regions', { body: { map_id: mid, name, kind: rkind.value, ridge_count: rridge.value ? +rridge.value : null, area_m2: rarea.value ? +rarea.value : null, polygon: poly } });
-    regions = await api('/regions');
-    panel.innerHTML = '<p style="color:#876">区画をクリックして選択</p>';
-    renderAll();
-  };
-  document.getElementById('rcancel').onclick = () => { panel.innerHTML = '<p style="color:#876">区画をクリックして選択</p>'; renderAll(); };
-}
-function toImg(e, im) {
-  const r = im.getBoundingClientRect();
-  return { x: (e.clientX - r.left) * im.naturalWidth / r.width, y: (e.clientY - r.top) * im.naturalHeight / r.height };
-}
-
-// ---------- region detail ----------
-function select(id) {
-  sel = id; renderAll();
-  const r = regions.find(x => x.id === id);
-  const rc = crops.filter(c => c.region_id === id);
-  panel.innerHTML = `
-    <div class="sec">
-      <b>${r.name}</b> <span class="tag" style="background:${KIND[r.kind]?.[1]}">${KIND[r.kind]?.[0] || r.kind}</span>
-      <div style="font-size:11px;color:#887">畝 ${r.ridge_count ?? '—'} ・ ${r.area_m2 ?? '—'}㎡</div>
-      <label>作付けを追加</label>
-      <input id="cname" placeholder="品目名（例: ほうれん草）">
-      <input id="cdate" type="date">
-      <input id="cexp" placeholder="収穫見込みメモ">
-      <button onclick="addCrop(${id})">登録</button>
-      ${rc.map(c => `<div class="log">🌱 ${c.name} ${c.planted_on || ''} <a href="#" onclick="delCrop(${c.id});return false">×</a></div>`).join('')}
-      <label>作業ログ</label>
-      <input id="wdate" type="date">
-      <select id="wtype"><option>植付け</option><option>水やり</option><option>除草</option><option>収穫</option><option>その他</option></select>
-      <input id="wmemo" placeholder="メモ">
-      <button onclick="addWork(${id})">記録</button>
-      <div id="wlist"></div>
-      <div class="sec"><button class="danger" onclick="delRegion(${id})">区画を削除</button></div>
-    </div>`;
-  api(`/work-logs?region_id=${id}`).then(w => {
-    const el = document.getElementById('wlist');
-    if (el) el.innerHTML = w.slice(0, 5).map(x => `<div class="log">${x.date} ${x.work_type} ${x.memo || ''}</div>`).join('');
-  });
-}
-window.addCrop = async id => {
-  const name = document.getElementById('cname').value.trim();
-  if (!name) return;
-  await api('/crops', { body: { region_id: id, name, planted_on: cdate.value, expected_harvest_note: cexp.value } });
-  crops = await api('/crops'); select(id);
-};
-window.delCrop = async id => { await fetch('/api/crops/' + id, { method: 'DELETE' }); crops = await api('/crops'); select(sel); };
-window.addWork = async id => {
-  await api('/work-logs', { body: { date: wdate.value || new Date().toISOString().slice(0, 10), region_id: id, work_type: wtype.value, memo: wmemo.value } });
-  select(id);
-};
-window.delRegion = async id => {
-  if (!confirm('この区画と記録を削除しますか?')) return;
-  await fetch('/api/regions/' + id, { method: 'DELETE' });
-  sel = null; regions = await api('/regions'); renderAll();
-  panel.innerHTML = '<p style="color:#876">区画をクリックして選択</p>';
-};
-
-// ---------- map upload ----------
-document.getElementById('addMapBtn').onclick = () => document.getElementById('mapFile').click();
-document.getElementById('mapFile').onchange = async e => {
-  const f = e.target.files[0];
-  if (!f) return;
-  const fd = new FormData();
-  fd.append('name', f.name.replace(/\.[^.]+$/, ''));
-  fd.append('image', f);
-  const r = await fetch('/api/maps', { method: 'POST', body: fd }).catch(err => { alert('アップロード失敗: ' + err); throw err; });
-  if (!r.ok) { alert(`アップロード失敗 (${r.status})。画像が大きすぎる可能性があります`); e.target.value = ''; return; }
-  const m = await r.json();
-  if (!m.id) { alert('アップロード失敗: ' + JSON.stringify(m)); e.target.value = ''; return; }
-  const rct = mapEl.getBoundingClientRect();
-  await put('/maps/' + m.id, { pos_x: ((rct.width / 2 - view.x) / view.k) | 0, pos_y: ((rct.height / 2 - view.y) / view.k) | 0 });
-  e.target.value = '';
-  load();
-};
-
-// ---------- equipment ----------
-document.getElementById('eqBtn').onclick = async () => {
-  const p = document.getElementById('eqPanel');
-  p.style.display = p.style.display === 'none' ? '' : 'none';
-  if (p.style.display === 'none') return;
-  const eq = await api('/equipment');
-  const logs = await api('/maintenance-logs');
-  p.innerHTML = `<b>農機具</b>
-    <input id="eqname" placeholder="機具名"><input id="eqmodel" placeholder="型式">
-    <button onclick="addEq()">登録</button>
-    ${eq.map(x => `<div class="log">🚜 ${x.name} ${x.model || ''}</div>`).join('')}
-    <div class="sec"><b>保守点検記録</b>
-      <select id="meq">${eq.map(x => `<option value="${x.id}">${x.name}</option>`).join('')}</select>
-      <input id="mdate" type="date"><input id="mwork" placeholder="作業内容"><input id="mmemo" placeholder="メモ">
-      <button onclick="addMaint()">記録</button>
-      ${logs.slice(0, 10).map(l => `<div class="log">${l.date} ${l.work_content || ''} ${l.memo || ''}</div>`).join('')}
-    </div>`;
-};
-window.addEq = async () => { await api('/equipment', { body: { name: eqname.value, model: eqmodel.value } }); document.getElementById('eqBtn').click(); document.getElementById('eqBtn').click(); };
-window.addMaint = async () => { await api('/maintenance-logs', { body: { equipment_id: +meq.value, date: mdate.value || new Date().toISOString().slice(0, 10), work_content: mwork.value, memo: mmemo.value } }); document.getElementById('eqBtn').click(); document.getElementById('eqBtn').click(); };
-
-// ---------- init ----------
-(async () => {
-  await load();
-  view.k = 0.85; view.x = 40; view.y = 40; applyView();
-})();
+function applyZoom(){$('map-world').style.width=S.zoom+'%';$('zoom-value').textContent=`表示倍率 ${S.zoom}%`}
+// ---------- lists ----------
+function rowFor(r){const li=document.createElement('li');li.dataset.kind=KIND_LABEL[r.kind]||'その他';
+  const a=document.createElement('a');a.className='area-row';a.href='#detail';a.setAttribute('aria-pressed',S.sel===r.id?'true':'false');
+  a.innerHTML=`<span class="number">${regionNo(r)}</span><span class="area-name">${r.name}<small>${KIND_LABEL[r.kind]||r.kind}${r.ridge_count?' · 畝'+r.ridge_count:''} · ${isFallow(r)?'休閑中':cropNames(r)}</small></span><span class="selected-word">選択中</span>`;
+  a.onclick=()=>{select(r.id)};li.appendChild(a);return li}
+function filtered(q,k){return S.regions.filter(r=>(!k||r.kind===k)&&(!q||(r.name+cropNames(r)).includes(q)))}
+function renderLists(){const q1=$('home-search').value.trim(),k1=$('home-kind').value,f1=filtered(q1,k1);
+  $('home-list').innerHTML='';f1.forEach(r=>$('home-list').appendChild(rowFor(r)));
+  $('home-count').textContent=`${f1.length} / ${S.regions.length} 区画`;
+  const q2=$('areas-search').value.trim(),k2=$('areas-kind').value,f2=filtered(q2,k2);
+  $('areas-list').innerHTML='';f2.forEach(r=>$('areas-list').appendChild(rowFor(r)));
+  $('areas-count').textContent=`${f2.length} 区画が見つかりました`}
+function select(id){S.sel=id;const r=S.regions.find(x=>x.id===id);renderAll()}
+// ---------- quick record ----------
+async function quickLog(rid,type,fb){try{await api('work-logs',{body:{date:today(),region_id:rid,work_type:type,author:S.person}});
+  S.logs=await api('work-logs');renderRecent();feedback(fb,`${type}を記録しました`)}catch(e){feedback(fb,'保存できませんでした: '+e.message,1)}}
+function presetBar(el,rid,fb){el.innerHTML='';PRESETS.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t+'を記録';b.onclick=()=>quickLog(rid,t,fb);el.appendChild(b)})}
+function renderRecent(){$('recent').innerHTML='';S.logs.slice(0,8).forEach(l=>{const r=S.regions.find(x=>x.id===l.region_id);const li=document.createElement('li');
+  li.innerHTML=`${fmt(l.date)} <b>${r?r.name:'?'}</b> · ${l.work_type}${l.memo?'（'+l.memo+'）':''}<br><span class="meta">入力者 ${l.author||'—'}</span>`;$('recent').appendChild(li)})}
+function renderSel(){const r=S.regions.find(x=>x.id===S.sel);
+  $('selected-name').textContent=r?`${regionNo(r)} ${r.name}`:'区画を選んでください';
+  $('selected-meta').textContent=r?`${KIND_LABEL[r.kind]||r.kind}${r.ridge_count?' · 畝'+r.ridge_count:''} · ${isFallow(r)?'休閑中':cropNames(r)}`:'';
+  $('map-selection').textContent=r?`選択中: ${r.name}`:'';
+  if(r)presetBar($('home-presets'),r.id,$('home-feedback'))}
+// ---------- detail ----------
+function renderDetail(){const r=S.regions.find(x=>x.id===S.sel);if(!r)return;
+  $('detail-title').textContent=`${regionNo(r)} ${r.name}`;
+  $('detail-state').textContent=isFallow(r)?'休閑中':'作付け中';$('detail-state').className='pill'+(isFallow(r)?' fallow':'');
+  $('facts').innerHTML=[['種類',KIND_LABEL[r.kind]||r.kind],['畝',r.ridge_count??'—'],['面積',r.area_m2?r.area_m2+' m²':'—'],['地図',(S.maps.find(m=>m.id===r.map_id)||{}).name||'—']].map(([k,v])=>`<div><dt class="meta">${k}</dt><dd><b>${v}</b></dd></div>`).join('');
+  const ac=activeCrops(r.id),ec=regionCrops(r.id).filter(c=>c.ended);
+  $('plant-active').innerHTML=ac.length?ac.map(c=>`<li><b>${c.name}</b><br><span class="meta">植付け ${c.planted_on||'—'}${c.expected_harvest_note?' · '+c.expected_harvest_note:''}</span><br><button type="button" data-end="${c.id}">この作付けを終了</button></li>`).join(''):'<li class="meta">作付けなし</li>';
+  $('plant-ended').innerHTML=ec.map(c=>`<li>${c.name} <span class="meta">（${c.planted_on||'—'}）</span></li>`).join('')||'<li class="meta">なし</li>';
+  document.querySelectorAll('[data-end]').forEach(b=>b.onclick=async()=>{await api(`crops/${b.dataset.end}`,{method:'PUT',body:{ended:1}});S.crops=await api('crops');renderDetail();renderLists();renderSel()});
+  presetBar($('detail-presets'),r.id,$('detail-feedback'));
+  const logs=S.logs.filter(l=>l.region_id===r.id);
+  $('detail-logs').innerHTML=logs.length?logs.map(l=>`<li>${fmt(l.date)} <b>${l.work_type}</b>${l.memo?' · '+l.memo:''}<br><span class="meta">入力者 ${l.author||'—'}</span> <button type="button" data-edit="${l.id}">訂正</button></li>`).join(''):'<li class="meta">記録はまだありません</li>';
+  document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{S.editLog=S.logs.find(l=>l.id==b.dataset.edit);location.hash='#work'})}
+// ---------- work form ----------
+function renderWorkForm(){const f=$('work-form');const e=S.editLog;
+  $('work-author').textContent=`入力者: ${S.person||'—'}（右上で切り替えられます）`;
+  f.date.value=e?e.date:today();
+  f.area.innerHTML=S.regions.map(r=>`<option value="${r.id}" ${S.sel===r.id||(e&&e.region_id===r.id)?'selected':''}>${regionNo(r)} ${r.name}</option>`).join('');
+  const selRid=+(e?e.region_id:(f.area.value||S.sel))||S.sel;
+  const crops=activeCrops(selRid);
+  f.crop.innerHTML='<option value="">（作付けと結びつけない）</option>'+crops.map(c=>`<option value="${c.id}" ${e&&e.crop_id===c.id?'selected':''}>${c.name}</option>`).join('');
+  f.crop.onchange=null;
+  $('work-types').innerHTML=WORK_TYPES.map(t=>`<label><input type="radio" name="wtype" value="${t}" ${e&&e.work_type===t?'checked':''}>${t}</label>`).join('');
+  document.querySelectorAll('[name=wtype]').forEach(r=>r.onchange=()=>{$('harvest-fields').hidden=document.querySelector('[name=wtype]:checked')?.value!=='収穫'});
+  $('harvest-fields').hidden=!(e&&e.work_type==='収穫');
+  f.memo.value=e?.memo||'';$('work-delete').hidden=!e;
+  $('work-save').textContent=e?'訂正を保存する':'保存する';$('work-feedback').textContent=''}
+fAreaChange=()=>{const f=$('work-form');const crops=activeCrops(+f.area.value);f.crop.innerHTML='<option value="">（作付けと結びつけない）</option>'+crops.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')};
+async function saveWork(ev){ev.preventDefault();const f=$('work-form');const type=document.querySelector('[name=wtype]:checked')?.value;
+  if(!type)return feedback($('work-feedback'),'作業の種類を選んでください',1);
+  const body={date:f.date.value,region_id:+f.area.value,crop_id:f.crop.value?+f.crop.value:null,work_type:type,memo:f.memo.value||null,author:S.person};
+  try{
+    if(S.editLog)await api('work-logs/'+S.editLog.id,{method:'PUT',body});else await api('work-logs',{body});
+    if(type==='収穫'&&body.crop_id)await api('harvests',{body:{date:body.date,crop_id:body.crop_id,amount:f.amount.value?+f.amount.value:null,unit:f.unit.value,memo:body.memo}});
+    S.logs=await api('work-logs');S.editLog=null;renderRecent();
+    feedback($('work-feedback'),'保存しました');setTimeout(()=>location.hash='#home',800)}
+  catch(e){feedback($('work-feedback'),'保存できませんでした: '+e.message,1)}}
+// ---------- draw mode ----------
+function toggleDraw(){S.drawing=!S.drawing;S.verts=[];$('draw-toggle').setAttribute('aria-pressed',S.drawing);
+  $('draw-hint').textContent=S.drawing?'地図上をクリックして頂点を打ち、ダブルクリックで確定します':'地図と一覧の番号は同じ区画を示します。家・納屋からは機具台帳を開けます。'}
+function svgClick(ev){if(!S.drawing)return;const svg=ev.currentTarget,rct=svg.getBoundingClientRect();
+  const x=(ev.clientX-rct.left)/rct.width*svg.viewBox.baseVal.width,y=(ev.clientY-rct.top)/rct.height*svg.viewBox.baseVal.height;
+  S.verts.push([x,y]);
+  const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',10);c.setAttribute('fill','#d9a441');svg.appendChild(c);
+  if(S.verts.length>2){const p=document.createElementNS('http://www.w3.org/2000/svg','polygon');p.setAttribute('points',S.verts.map(pt=>pt.join(',')).join(' '));p.setAttribute('fill','rgba(255,225,122,.3)');p.setAttribute('stroke','#d9a441');p.setAttribute('stroke-width','3');svg.appendChild(p)}}
+async function svgDbl(ev){if(!S.drawing||S.verts.length<3)return;ev.preventDefault();
+  const name=prompt('区画名');if(!name){S.verts=[];toggleDraw();return}
+  const kind=prompt('種類（tanbo/hatake/takeyabu）','hatake')||'hatake';
+  const ridge=parseInt(prompt('畝の数（任意）')||'')||null;
+  try{await api('regions',{body:{map_id:S.mapId,name,kind,ridge_count:ridge,polygon:S.verts}});
+    S.regions=await api('regions');toggleDraw();renderAll()}catch(e){alert('保存できませんでした: '+e.message)}}
+// ---------- equipment / settings ----------
+function renderEquip(){const sel=$('machine-select');sel.innerHTML=S.equipment.map(e=>`<option value="${e.id}">${e.name}</option>`).join('')||'<option value="">機具がありません</option>';
+  const eid=+sel.value||S.equipment[0]?.id;const eq=S.equipment.find(x=>x.id===eid);
+  $('machine-facts').innerHTML=eq?[['機具名',eq.name],['型式',eq.model||'—'],['導入',eq.acquired_on||'—'],['メモ',eq.note||'—']].map(([k,v])=>`<div><dt class="meta">${k}</dt><dd><b>${v}</b></dd></div>`).join(''):'';
+  const logs=S.maintenance.filter(l=>l.equipment_id===eid);
+  $('machine-logs').innerHTML=logs.length?logs.map(l=>`<li>${fmt(l.date)} <b>${l.work_content||''}</b>${l.memo?' · '+l.memo:''}</li>`).join(''):'<li class="meta">点検記録はまだありません</li>'}
+function renderSettings(){
+  $('maps-list').innerHTML=S.maps.map(m=>`<li><b>${m.name}</b> <span class="meta">(${m.image})</span>${m.id!==1?` <button type="button" data-delmap="${m.id}">削除</button>`:''}</li>`).join('');
+  document.querySelectorAll('[data-delmap]').forEach(b=>b.onclick=async()=>{if(confirm('この地図と区画を削除しますか？')){await api('maps/'+b.dataset.delmap,{method:'DELETE'});S.maps=await api('maps');S.regions=await api('regions');renderAll()}});
+  $('members-list').innerHTML=S.members.map(m=>`<li>${m.name} <button type="button" data-delmem="${m.id}">削除</button></li>`).join('');
+  document.querySelectorAll('[data-delmem]').forEach(b=>b.onclick=async()=>{await api('members/'+b.dataset.delmem,{method:'DELETE'});S.members=await api('members');renderPerson()})}
+function renderPerson(){const sel=$('person');const keep=S.person||localStorage.getItem('person');sel.innerHTML=S.members.map(m=>`<option ${m.name===keep?'selected':''}>${m.name}</option>`).join('');S.person=sel.value||S.members[0]?.name}
+// ---------- router ----------
+const PAGES=['home','areas','detail','work','equipment','settings'];
+function route(){let h=location.hash.slice(1)||'home';if(h.startsWith('detail/')){S.sel=+h.split('/')[1]||S.sel;h='detail'}
+  PAGES.forEach(p=>$(p).hidden=p!==h);
+  document.querySelectorAll('[data-nav]').forEach(a=>{a.setAttribute('aria-current',a.getAttribute('href')==='#'+h?'page':'false');if(a.getAttribute('aria-current')==='false')a.removeAttribute('aria-current')});
+  if(h==='detail')renderDetail();if(h==='work')renderWorkForm();if(h==='equipment')renderEquip();if(h==='settings')renderSettings();
+  window.scrollTo(0,0)}
+function renderAll(){buildMap();applyZoom();renderLists();renderSel();renderRecent()}
+async function boot(){await load();
+  $('today-date').textContent=new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'});
+  kindSel($('home-kind'),1);kindSel($('areas-kind'),1);
+  $('home-search').oninput=renderLists;$('home-kind').onchange=renderLists;$('areas-search').oninput=renderLists;$('areas-kind').onchange=renderLists;
+  $('person').onchange=e=>{S.person=e.target.value;localStorage.setItem('person',S.person)};
+  document.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{const d=+b.dataset.zoom;S.zoom=d===0?100:Math.max(50,Math.min(300,S.zoom+d));applyZoom()});
+  $('draw-toggle').onclick=toggleDraw;
+  // map events after world is built (delegate on container)
+  $('map-world').addEventListener('click',e=>{if(S.drawing){const svg=e.currentTarget.querySelector('svg');if(svg)svgClick({currentTarget:svg,clientX:e.clientX,clientY:e.clientY})}});
+  $('map-world').addEventListener('dblclick',svgDbl);
+  // multiple maps: show chooser when >1
+  if(S.maps.length>1){$('map-choice').hidden=false;$('map-select').innerHTML=S.maps.map(m=>`<option value="${m.id}">${m.name}</option>`).join('');$('map-select').onchange=e=>{S.mapId=+e.target.value;buildMap()}}
+  $('work-form').onsubmit=saveWork;$('work-form').area.onchange=fAreaChange;
+  $('work-delete').onclick=async()=>{if(S.editLog&&confirm('この記録を削除しますか？')){await api('work-logs/'+S.editLog.id,{method:'DELETE'});S.logs=await api('work-logs');S.editLog=null;renderRecent();location.hash='#home'}};
+  $('plant-form').onsubmit=async ev=>{ev.preventDefault();const f=ev.target;await api('crops',{body:{region_id:S.sel,name:f.cropName.value,planted_on:f.planted.value,expected_harvest_note:f.note.value||null}});S.crops=await api('crops');f.reset();feedback($('plant-feedback'),'作付けを保存しました');renderDetail();renderLists();renderSel()};
+  $('machine-select').onchange=renderEquip;
+  $('machine-form').onsubmit=async ev=>{ev.preventDefault();const f=ev.target;await api('equipment',{body:{name:f.machineName.value,model:f.model.value||null}});S.equipment=await api('equipment');f.reset();renderEquip();feedback($('machine-feedback'),'機具を登録しました')};
+  $('maintenance-form').onsubmit=async ev=>{ev.preventDefault();const f=ev.target;const eid=+$('machine-select').value;if(!eid)return;const note=f.next.value?`${f.content.value}（次回目安: ${f.next.value}）`:f.content.value;
+    await api('maintenance-logs',{body:{date:f.date.value,equipment_id:eid,work_content:note,memo:f.memo.value||null}});S.maintenance=await api('maintenance-logs');f.reset();f.date.value=today();renderEquip();feedback($('machine-feedback'),'点検を保存しました')};
+  $('maintenance-form').date.value=today();
+  $('image-mode').onchange=e=>{$('image-name-label').hidden=e.target.value!=='add'};
+  $('image-form').onsubmit=async ev=>{ev.preventDefault();const f=$('image-file').files[0];if(!f)return;
+    if($('image-mode').value==='replace'&&!$('image-check').checked)return feedback($('image-feedback'),'差し替え時は枠位置の確認が必要です',1);
+    const fd=new FormData();fd.append('name',$('image-name').value||f.name);fd.append('image',f);
+    try{const r=await fetch('/api/maps',{method:'POST',body:fd});if(!r.ok)throw new Error(r.status);S.maps=await api('maps');feedback($('image-feedback'),$('image-mode').value==='add'?'地図を追加しました（俯瞰図の選択肢に出ます）':'拠点画像の差し替えは現在サーバー未対応です。新しい地図として追加しました');renderSettings()}catch(e){feedback($('image-feedback'),'失敗しました: '+e.message,1)}};
+  $('member-form').onsubmit=async ev=>{ev.preventDefault();const f=ev.target;await api('members',{body:{name:f.memberName.value}});S.members=await api('members');f.reset();renderPerson();renderSettings()};
+  window.addEventListener('hashchange',route);
+  renderAll();route()}
+boot().catch(e=>{document.body.insertAdjacentHTML('beforeend','<p style="padding:2rem;color:#8b241b">読み込みに失敗しました: '+e.message+'</p>')})

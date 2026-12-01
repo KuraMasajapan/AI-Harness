@@ -2,47 +2,248 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>みはらし畑</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-  * { box-sizing:border-box; }
-  body { margin:0; display:flex; height:100vh; font-family:system-ui, sans-serif; background:#efe9dd; }
-  #map { flex:1; position:relative; overflow:hidden; cursor:grab; }
-  #map.panning { cursor:grabbing; }
-  #world { position:absolute; transform-origin:0 0; }
-  .m { position:absolute; }
-  .m img { display:block; }
-  svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
-  polygon { fill:rgba(255,255,0,.12); stroke:#fff; stroke-width:2; cursor:pointer; }
-  polygon:hover { fill:rgba(255,255,0,.3); }
-  polygon.selected { fill:rgba(80,160,255,.35); stroke:#4d9fff; }
-  body.draw polygon { pointer-events:none; }
-  #side { width:300px; border-left:1px solid #d5cbb8; background:#faf6ec; padding:10px; overflow:auto; font-size:13px; }
-  h1 { font-size:15px; margin:2px 0 8px; }
-  label { display:block; margin-top:6px; font-size:11px; color:#665; }
-  input, select, textarea { width:100%; padding:4px; border:1px solid #cbb; border-radius:4px; background:#fff; }
-  button { margin:4px 4px 0 0; padding:5px 10px; border:1px solid #8a7a55; background:#fff; border-radius:5px; cursor:pointer; font-size:12px; }
-  button.on { background:#4d9fff; color:#fff; border-color:#4d9fff; }
-  button.danger { border-color:#c66; color:#c66; }
-  .sec { border-top:1px solid #ddd; margin-top:10px; padding-top:8px; }
-  .log { font-size:12px; padding:3px 0; border-bottom:1px dotted #ddd; }
-  .tag { display:inline-block; padding:0 6px; border-radius:8px; font-size:10px; color:#fff; }
-  table { width:100%; border-collapse:collapse; font-size:12px; }
-</style>
+<title>みはらし畑｜パイロット版</title>
+<link rel="stylesheet" href="codex.css">
 </head>
 <body>
-<div id="map"><div id="world"></div></div>
-<div id="side">
-  <h1>みはらし畑</h1>
-  <div id="mapTabs"></div>
-  <input type="file" id="mapFile" accept="image/*" style="display:none">
-  <button id="addMapBtn">🖼 圃場画像を追加</button>
-  <button id="arrangeBtn">🧩 配置</button>
-  <button id="drawBtn">✏️ 区画を描く</button>
-  <button id="eqBtn">🚜 機具</button>
-  <div id="panel"><p style="color:#876">区画をクリックして選択</p></div>
-  <div id="eqPanel" class="sec" style="display:none"></div>
-</div>
+<a class="button skip" href="#main">本文へ移動</a>
+<header class="top">
+  <div class="shell top-inner">
+    <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"></span>みはらし畑</a>
+    <nav aria-label="主な画面">
+      <a href="#home" data-nav>俯瞰図</a>
+      <a href="#areas" data-nav>区画一覧</a>
+      <a href="#equipment" data-nav>機具と点検</a>
+      <a href="#settings" data-nav>地図の設定</a>
+    </nav>
+    <label class="identity">入力者 <select id="person"></select></label>
+  </div>
+</header>
+<main class="shell" id="main" tabindex="-1">
+  <section class="scene" id="home" aria-labelledby="home-title">
+    <header class="head">
+      <div><p class="context">みはらし畑・家族の作業帳</p><h1 id="home-title" tabindex="-1">畑のようす</h1></div>
+      <p class="muted" id="today-date"></p>
+    </header>
+    <aside class="caption">左の一覧と俯瞰図から同じ区画を選べます。「今日の記録」では、選んだ区画に作業を記録し、家族や作業者が残した記録を確認できます。</aside>
+    <div class="dashboard">
+      <section class="card stack" aria-labelledby="finder-title">
+        <div class="row"><h2 id="finder-title">区画を探す</h2><span class="meta" id="home-count" role="status"></span></div>
+        <label class="field">区画名・作物名<input id="home-search" type="search" placeholder="例：二段、だいこん"></label>
+        <label class="field">区画の種類<select id="home-kind"></select></label>
+        <div class="area-scroll" tabindex="0" role="region" aria-label="区画の検索結果">
+          <ul class="clean area-list" id="home-list"></ul>
+        </div>
+        <a class="button overview-link" href="#areas">区画一覧を開く</a>
+      </section>
+
+      <figure class="card map-card" aria-labelledby="map-title">
+        <div class="row map-head">
+          <h2 id="map-title">俯瞰図</h2>
+          <label class="field" id="map-choice" hidden>表示する地図<select id="map-select"></select></label>
+          <div class="actions map-controls" aria-label="俯瞰図の拡大と縮小">
+            <button type="button" data-zoom="-25" aria-label="縮小">−</button>
+            <button type="button" data-zoom="25" aria-label="拡大">＋</button>
+            <button type="button" data-zoom="0">全体表示</button>
+            <button type="button" id="draw-toggle">✏️ 区画を描く</button>
+          </div>
+        </div>
+        <div id="map-scroll" class="map-scroll" tabindex="0" role="region" aria-label="俯瞰図。拡大時は矢印キーで移動">
+          <div id="map-world" class="map-world"></div>
+        </div>
+        <p class="map-message" id="map-error" role="status" hidden>俯瞰図を表示できません。区画一覧から選べます。</p>
+        <figcaption class="map-foot">
+          <div class="row"><strong id="map-selection"></strong><span id="zoom-value" class="meta" role="status">表示倍率 100%</span></div>
+          <p class="meta" id="draw-hint">地図と一覧の番号は同じ区画を示します。家・納屋からは機具台帳を開けます。</p>
+        </figcaption>
+      </figure>
+
+      <div class="stack today">
+        <section class="card stack" aria-labelledby="quick-title">
+          <h2 id="quick-title">今日の記録</h2>
+          <div>
+            <p class="meta">記録する区画</p>
+            <h3 id="selected-name"></h3>
+            <p id="selected-meta" class="meta"></p>
+          </div>
+          <div id="home-presets" class="actions presets"></div>
+          <a id="home-add" class="button primary" href="#work">作業を追加</a>
+          <a id="home-detail" class="button" href="#detail">区画の詳細を開く</a>
+          <p class="feedback" id="home-feedback" role="status"></p>
+        </section>
+        <section class="card stack" aria-labelledby="latest-title">
+          <h2 id="latest-title">みんなの直近の記録</h2>
+          <ol class="clean mini-logs" id="recent"></ol>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="areas" aria-labelledby="areas-title" hidden>
+    <header class="head"><h1 id="areas-title" tabindex="-1">区画一覧</h1><a class="button" href="#home">俯瞰図へ戻る</a></header>
+    <aside class="caption">家族が普段呼んでいる区画名と、いま育てている作物が並びます。「二段」で探すと、畦で分かれた区画が両方見つかります。</aside>
+    <div class="card stack">
+      <div class="two">
+        <label class="field">区画名・作物名<input id="areas-search" type="search" placeholder="例：二段、だいこん"></label>
+        <label class="field">区画の種類<select id="areas-kind"></select></label>
+      </div>
+      <p id="areas-count" class="meta" role="status"></p>
+      <ul class="clean area-list" id="areas-list"></ul>
+    </div>
+  </section>
+
+  <section class="scene" id="detail" aria-labelledby="detail-title" hidden>
+    <header class="head">
+      <div class="stack"><a href="#areas">区画一覧へ</a><h1 id="detail-title" tabindex="-1"></h1></div>
+      <a class="button primary" id="detail-add" href="#work">作業を追加</a>
+    </header>
+    <aside class="caption">面積、畝、作付けを確認できます。作業や収穫の履歴には入力者が表示されます。作付けを終えたあとも履歴を開けます。</aside>
+    <div class="columns">
+      <div class="stack">
+        <section class="card stack" aria-labelledby="facts-title">
+          <div class="row"><h2 id="facts-title">区画の情報</h2><span id="detail-state" class="pill"></span></div>
+          <dl id="facts" class="facts"></dl>
+          <p id="area-note" class="muted"></p>
+        </section>
+        <section class="card stack" aria-labelledby="plant-title">
+          <h2 id="plant-title">作付け</h2>
+          <ul class="clean mini-logs" id="plant-active"></ul>
+          <details id="plant-past"><summary>終了した作付け</summary><ul class="clean mini-logs" id="plant-ended"></ul></details>
+          <details>
+            <summary>作付けを追加</summary>
+            <form class="stack" id="plant-form">
+              <label class="field">作物名<input name="cropName" required maxlength="60"></label>
+              <label class="field">植えた日<input name="planted" type="date" required></label>
+              <label class="field">収穫の目安など（任意）<input name="note" maxlength="120"></label>
+              <div><button class="primary" type="submit">作付けを保存</button></div>
+            </form>
+          </details>
+          <p class="feedback" id="plant-feedback" role="status"></p>
+        </section>
+      </div>
+      <div class="stack">
+        <section class="card stack">
+          <h2>すぐに記録</h2>
+          <div class="actions presets" id="detail-presets"></div>
+          <p class="feedback" id="detail-feedback" role="status"></p>
+        </section>
+        <section class="card stack">
+          <h2>作業・収穫の履歴</h2>
+          <ol class="clean mini-logs" id="detail-logs"></ol>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="work" aria-labelledby="work-title" hidden>
+    <header class="head"><h1 id="work-title" tabindex="-1">作業を記録</h1></header>
+    <div class="columns work-layout">
+      <form id="work-form" class="card stack">
+        <fieldset class="stack" id="work-fields">
+          <p id="work-author" class="context"></p>
+          <div class="two">
+            <label class="field">作業した日<input name="date" type="date" required></label>
+            <label class="field">区画<select name="area" required></select></label>
+          </div>
+          <fieldset>
+            <legend>作業の種類</legend>
+            <div id="work-types" class="chips"></div>
+          </fieldset>
+          <label class="field">作付け<select name="crop"></select></label>
+          <fieldset class="two" id="harvest-fields" hidden>
+            <label class="field">収穫量<input name="amount" type="number" min="0.001" step="any" inputmode="decimal"></label>
+            <label class="field">単位<select name="unit"><option>kg</option><option>g</option><option>本</option><option>個</option><option>束</option></select></label>
+          </fieldset>
+          <label class="field">メモ（任意）<textarea name="memo" maxlength="500" placeholder="例：道路側の畦を草刈り"></textarea></label>
+        </fieldset>
+        <div class="savebar">
+          <p id="work-feedback" class="feedback" role="status"></p>
+          <div class="actions">
+            <a class="button" id="work-back" href="#home">戻る</a>
+            <button class="primary" id="work-save" type="submit">保存する</button>
+            <button class="danger" id="work-delete" type="button" hidden>記録を削除</button>
+          </div>
+        </div>
+      </form>
+      <aside class="caption">今日の日付が入っています。まとめて記録するときは、実際に作業した日に変えられます。「収穫」を選ぶと量と単位の欄が開きます。履歴から内容を訂正できます。</aside>
+    </div>
+  </section>
+
+  <section class="scene" id="equipment" aria-labelledby="equipment-title" hidden>
+    <header class="head"><div><p class="context">家・納屋</p><h1 id="equipment-title" tabindex="-1">機具と点検</h1></div><a class="button" href="#home">俯瞰図へ戻る</a></header>
+    <aside class="caption">機具を選ぶと、型式、前回の点検、次回の目安が分かります。点検の履歴には入力者が残ります。</aside>
+    <div class="columns">
+      <section class="card stack">
+        <label class="field">機具<select id="machine-select"></select></label>
+        <dl class="facts" id="machine-facts"></dl>
+        <h2>点検の履歴</h2>
+        <ol class="clean mini-logs" id="machine-logs"></ol>
+        <details>
+          <summary>機具を登録</summary>
+          <form id="machine-form" class="stack">
+            <label class="field">機具名<input name="machineName" required maxlength="60"></label>
+            <label class="field">型式（任意）<input name="model" maxlength="80"></label>
+            <div><button class="primary" type="submit">機具を登録</button></div>
+          </form>
+        </details>
+      </section>
+      <form class="card stack" id="maintenance-form">
+        <h2 id="maintenance-title">点検を記録</h2>
+        <label class="field">点検日<input name="date" type="date" required></label>
+        <label class="field">点検したこと<input name="content" required maxlength="120"></label>
+        <label class="field">次回点検の目安（任意）<input name="next" maxlength="120" placeholder="例：春の耕うんを始める前"></label>
+        <label class="field">メモ（任意）<textarea name="memo" maxlength="500"></textarea></label>
+        <div><button class="primary" type="submit">点検を保存</button></div>
+        <p class="feedback" role="status" id="machine-feedback"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="scene" id="settings" aria-labelledby="settings-title" hidden>
+    <header class="head"><h1 id="settings-title" tabindex="-1">地図の設定とバックアップ</h1></header>
+    <aside class="caption">圃場画像の追加とメンバーの管理、データの控えの作り方です。画像を差し替えるときは区画の枠位置を必ず再確認してください。</aside>
+    <div class="columns">
+      <form class="card stack" id="image-form">
+        <h2>圃場の画像</h2>
+        <label class="field">操作<select id="image-mode"><option value="replace">拠点の地図を差し替える</option><option value="add">別の圃場の地図を追加する</option></select></label>
+        <label class="field" id="image-name-label" hidden>地図の名前<input id="image-name" maxlength="60"></label>
+        <label class="field">画像ファイル<input type="file" id="image-file" accept="image/*" required></label>
+        <label class="check"><input id="image-check" type="checkbox">画像と区画の枠位置を確認しました（差し替え時は必須）</label>
+        <div><button id="image-apply" class="primary" type="submit">反映する</button></div>
+        <p class="feedback" id="image-feedback" role="status"></p>
+        <h3>追加済みの地図</h3>
+        <ul class="clean mini-logs" id="maps-list"></ul>
+      </form>
+      <section class="card stack">
+        <h2>メンバー</h2>
+        <ul class="clean mini-logs" id="members-list"></ul>
+        <form id="member-form" class="stack">
+          <label class="field">名前を追加<input name="memberName" required maxlength="30"></label>
+          <div><button class="primary" type="submit">メンバーを追加</button></div>
+        </form>
+        <h2>バックアップ</h2>
+        <p class="muted">プライベート版を管理する方向けの手順です。</p>
+        <details>
+          <summary>控えを作る</summary>
+          <ol>
+            <li>プライベート版のアプリを停止します。</li>
+            <li><code>farm.db</code> と <code>static/maps</code> フォルダー一式を同じ場所にコピーします。</li>
+            <li>アプリを起動し、地図と最近の記録を開けることを確認します。</li>
+          </ol>
+        </details>
+        <details>
+          <summary>控えから戻す</summary>
+          <ol>
+            <li>アプリを停止し、現在のファイルを別の場所に控えます。</li>
+            <li>同じ控えに入っている <code>farm.db</code> と <code>static/maps</code> を、元の場所に戻します。</li>
+            <li>起動後、地図と区画の履歴を確認します。</li>
+          </ol>
+        </details>
+      </section>
+    </div>
+  </section>
+</main>
 <script src="app.js"></script>
 </body>
 </html>
