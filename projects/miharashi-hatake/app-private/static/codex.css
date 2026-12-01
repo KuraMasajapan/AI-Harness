@@ -1,3 +1,4 @@
+  :root {
     color-scheme: light;
     --ink: #202923;
     --muted: #4c5b52;
@@ -189,3 +190,6 @@
     .brand { font-size: 1.12rem; }
     .brand-mark { display: none; }
   }
+.identity select { background: #ffffff; color: var(--ink); }
+.area-row { grid-template-columns: 2rem minmax(0, 1fr) auto auto; }
+.area-row .row-arrow { color: var(--muted); font-weight: 700; }

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="codex.css">
 </head>
 <body>
-<a class="button skip" href="#main">本文へ移動</a>
+<a class="button skip" id="skip-main" href="#home">本文へ移動</a>
 <header class="top">
   <div class="shell top-inner">
     <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"></span>みはらし畑</a>
@@ -206,11 +206,22 @@
     <div class="columns">
       <form class="card stack" id="image-form">
         <h2>圃場の画像</h2>
-        <label class="field">操作<select id="image-mode"><option value="replace">拠点の地図を差し替える</option><option value="add">別の圃場の地図を追加する</option></select></label>
-        <label class="field" id="image-name-label" hidden>地図の名前<input id="image-name" maxlength="60"></label>
+        <label class="field">操作<select id="image-mode"><option value="add">別の圃場の地図を追加する</option><option value="replace">拠点の地図を差し替える</option></select></label>
+        <label class="field" id="image-name-label">地図の名前<input id="image-name" maxlength="60" placeholder="例：離れた田んぼ"></label>
         <label class="field">画像ファイル<input type="file" id="image-file" accept="image/*" required></label>
-        <label class="check"><input id="image-check" type="checkbox">画像と区画の枠位置を確認しました（差し替え時は必須）</label>
-        <div><button id="image-apply" class="primary" type="submit">反映する</button></div>
+        <div class="stack" id="image-review" hidden>
+          <h3>スマホ幅で確認</h3>
+          <div class="map-preview"><div id="preview" style="overflow:hidden"></div></div>
+          <div class="row" id="nudge-bar" hidden>
+            <span class="meta">枠をクリックで選択して位置を調整：</span>
+            <button type="button" class="ghost" onclick="nudge(-1,0)">←</button>
+            <button type="button" class="ghost" onclick="nudge(1,0)">→</button>
+            <button type="button" class="ghost" onclick="nudge(0,-1)">↑</button>
+            <button type="button" class="ghost" onclick="nudge(0,1)">↓</button>
+          </div>
+          <label class="check"><input id="image-check" type="checkbox">画像と区画の枠位置を確認しました</label>
+        </div>
+        <div><button id="image-apply" class="primary" type="submit" disabled>反映する</button></div>
         <p class="feedback" id="image-feedback" role="status"></p>
         <h3>追加済みの地図</h3>
         <ul class="clean mini-logs" id="maps-list"></ul>
