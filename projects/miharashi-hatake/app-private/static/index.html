@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>みはらし畑｜パイロット版</title>
-<link rel="stylesheet" href="codex.css?v=20261202d">
+<link rel="stylesheet" href="codex.css?v=20261202e">
 </head>
 <body>
 <section id="login-screen" hidden>
@@ -73,6 +73,10 @@
       <p class="meta" id="cal-weather-note" hidden>天気を出すには設定画面で農場の緯度・経度を入れてください。</p>
       <div class="cal-grid" id="cal-grid" role="grid" aria-label="月間カレンダー"></div>
       <p class="cal-legend meta"><span class="lg lg-real"></span>実データ（観測・予報）　<span class="lg lg-est"></span>昨年同日の実績（目安）　<span class="cal-dot"></span>記録あり　↺ 過去の記録</p>
+      <div class="cal-gantt-wrap">
+        <h3 class="gantt-title">作物の生育状況</h3>
+        <div id="cal-gantt" class="cal-gantt"></div>
+      </div>
       <div id="cal-day" class="cal-day" hidden></div>
     </section>
     <div class="dashboard">
@@ -354,6 +358,6 @@
   </section>
 </main>
 </div>
-<script src="app.js?v=20261202d"></script>
+<script src="app.js?v=20261202e"></script>
 </body>
 </html>

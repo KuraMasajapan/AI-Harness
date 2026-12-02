@@ -342,7 +342,26 @@ async function renderCalendar(){const grid=$('cal-grid');if(!grid)return;
       ${day.prev.length?`<span class="cal-prev" title="過去の記録">↺</span>`:''}
     </button>`}
   grid.innerHTML=html;
-  grid.querySelectorAll('[data-day]').forEach(c=>c.onclick=()=>showCalDay(c.dataset.day,data.days[c.dataset.day]||{logs:[],prev:[]}))}
+  grid.querySelectorAll('[data-day]').forEach(c=>c.onclick=()=>showCalDay(c.dataset.day,data.days[c.dataset.day]||{logs:[],prev:[]}));
+  renderGantt(start,end)}
+// growth gantt aligned to the displayed month: bar = planted→(ended or today), diamond = expected harvest note if it looks like a date
+function renderGantt(start,end){
+  const el=$('cal-gantt');if(!el)return;
+  const ms=d=>new Date(d+'T00:00:00').getTime();
+  const m0=ms(start),m1=ms(end),span=m1-m0+1,now=ms(today());
+  const pct=d=>Math.max(0,Math.min(100,((ms(d)-m0)/span)*100));
+  const rows=S.crops.filter(c=>!c.ended||(c.ended_on&&c.ended_on>=start)).map(c=>{
+    if(c.planted_on>end)return'';
+    const r=S.regions.find(x=>x.id===c.region_id);
+    const barEnd=(c.ended&&c.ended_on)?c.ended_on:(now>m1?end:today());
+    const l=pct(c.planted_on<start?start:c.planted_on),rgt=pct(barEnd);
+    const grown=Math.max(0,Math.round((Math.min(now,ms(barEnd))-ms(c.planted_on))/864e5));
+    let mark='';
+    const m=c.expected_harvest_note&&c.expected_harvest_note.match(/\d{4}-\d{2}-\d{2}/);
+    if(m&&m[0]>=start&&m[0]<=end)mark=`<span class="g-harv" style="left:${pct(m[0])}%" title="収穫目安 ${m[0].slice(5).replace('-','/')}">◆</span>`;
+    const todayMark=now>=m0&&now<=m1?`<span class="g-today" style="left:${pct(today())}%" title="今日"></span>`:'';
+    return `<div class="g-row"><span class="g-label">${esc(r?r.name:'?')}<br><b>${esc(c.name)}</b><span class="meta">${c.planted_on.slice(5).replace('-','/')}〜 ${grown}日目${c.ended?'（終了）':''}</span></span><span class="g-track">${todayMark}<span class="g-bar" style="left:${l}%;width:${Math.max(1,rgt-l)}%"></span>${mark}</span></div>`}).filter(Boolean);
+  el.innerHTML=rows.length?rows.join(''):'<p class="meta">この月に生育中の作付けはありません</p>'}
 function showCalDay(ds,day){const el=$('cal-day');el.hidden=false;
   const w=calWeather[ds];
   el.innerHTML=`<div class="row"><h3>${ds.slice(5).replace('-','/')}（${['日','月','火','水','木','金','土'][new Date(ds+'T00:00:00').getDay()]}）</h3>

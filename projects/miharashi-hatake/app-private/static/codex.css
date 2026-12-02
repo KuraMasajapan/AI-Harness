@@ -256,3 +256,15 @@ body.view-only [data-edit],body.view-only [data-end]{display:none}
 .cal-modal .cal-w{font-size:1.05rem}
 .cal-modal .cal-w small{font-size:.75rem}
 @media (max-width:700px){.cal-modal .cal-cell{min-height:3.4rem}}
+
+/* growth gantt inside calendar modal */
+.cal-gantt-wrap{margin-top:1rem;border-top:1px solid #e2dccb;padding-top:.75rem}
+.gantt-title{margin:0 0 .5rem;font-size:1rem}
+.cal-gantt{display:flex;flex-direction:column;gap:.45rem}
+.g-row{display:flex;align-items:center;gap:.75rem}
+.g-label{flex:0 0 9.5rem;font-size:.8rem;line-height:1.25}
+.g-label b{font-size:.95rem}
+.g-track{position:relative;flex:1;height:1.15rem;background:#f1eee0;border:1px solid #ddd5bb;border-radius:4px}
+.g-bar{position:absolute;top:2px;bottom:2px;background:#7ea864;border-radius:3px}
+.g-today{position:absolute;top:-2px;bottom:-2px;width:2px;background:#c0392b}
+.g-harv{position:absolute;top:-.45rem;font-size:.75rem;color:#b8860b;transform:translateX(-50%)}
