@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>みはらし畑｜パイロット版</title>
-<link rel="stylesheet" href="codex.css?v=20261202">
+<link rel="stylesheet" href="codex.css?v=20261202c">
 </head>
 <body>
 <section id="login-screen" hidden>
@@ -54,20 +54,25 @@
   <section class="scene" id="home" aria-labelledby="home-title">
     <header class="head">
       <div><p class="context">みはらし畑・家族の作業帳</p><h1 id="home-title" tabindex="-1">畑のようす</h1></div>
-      <p class="muted" id="today-date"></p>
+      <div class="actions">
+        <button type="button" id="cal-open" class="cal-open" aria-haspopup="dialog">📅 カレンダー</button>
+        <p class="muted" id="today-date"></p>
+      </div>
     </header>
     <aside class="caption">左の一覧と俯瞰図から同じ区画を選べます。「今日の記録」では、選んだ区画に作業を記録し、家族や作業者が残した記録を確認できます。</aside>
-    <section class="card stack" aria-labelledby="cal-title" id="calendar-card">
+    <section class="card stack cal-modal" aria-labelledby="cal-title" id="calendar-card" role="dialog" aria-modal="true" hidden>
       <div class="row">
         <h2 id="cal-title">月間カレンダー</h2>
         <div class="actions">
           <button type="button" id="cal-prev" aria-label="前の月">‹</button>
           <strong id="cal-month"></strong>
           <button type="button" id="cal-next" aria-label="次の月">›</button>
+          <button type="button" id="cal-close-main" class="ghost" aria-label="閉じる">✕</button>
         </div>
       </div>
       <p class="meta" id="cal-weather-note" hidden>天気を出すには設定画面で農場の緯度・経度を入れてください。</p>
       <div class="cal-grid" id="cal-grid" role="grid" aria-label="月間カレンダー"></div>
+      <p class="cal-legend meta"><span class="lg lg-real"></span>実データ（観測・予報）　<span class="lg lg-est"></span>昨年同日の実績（目安）　<span class="cal-dot"></span>記録あり　↺ 過去の記録</p>
       <div id="cal-day" class="cal-day" hidden></div>
     </section>
     <div class="dashboard">
@@ -349,6 +354,6 @@
   </section>
 </main>
 </div>
-<script src="app.js?v=20261202b"></script>
+<script src="app.js?v=20261202c"></script>
 </body>
 </html>

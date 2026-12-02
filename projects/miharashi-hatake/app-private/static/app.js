@@ -335,7 +335,7 @@ async function renderCalendar(){const grid=$('cal-grid');if(!grid)return;
   for(let d=1;d<=lastD.getDate();d++){
     const ds=`${month}-${String(d).padStart(2,'0')}`;
     const day=data.days[ds]||{logs:[],prev:[]},w=calWeather[ds];
-    html+=`<button type="button" class="cal-cell${ds===today()?' today':''}" data-day="${ds}">
+    html+=`<button type="button" class="cal-cell${ds===today()?' today':''}${w&&w.est?' est':''}" data-day="${ds}">
       <span class="cal-num">${d}</span>
       <span class="cal-w${w&&w.est?' est':''}"${w&&w.est?' title="昨年同日の実績（目安）"':''}>${w?`${WMO[w.code]||''}<small>${w.max!=null?Math.round(w.max)+'°':''}</small>`:''}</span>
       ${day.logs.length?`<span class="cal-dot" title="記録${day.logs.length}件"></span>`:''}
@@ -350,7 +350,7 @@ function showCalDay(ds,day){const el=$('cal-day');el.hidden=false;
     <div class="row"><span class="cal-w big">${w?`${WMO[w.code]||''} ${w.min!=null?Math.round(w.min):'—'}° / ${w.max!=null?Math.round(w.max):'—'}°${w.est?' <small class="meta">（昨年同日の実績）</small>':''}`:''}</span></div>
     ${day.logs.length?`<h4>この日の記録</h4><ul class="clean mini-logs">${day.logs.map(l=>`<li><b>${l.work_type}</b> <span class="meta">${l.region||''} · ${l.author||''}</span>${l.memo?'<br>'+l.memo:''}</li>`).join('')}</ul>`:'<p class="meta">この日の記録はありません</p>'}
     ${day.prev.length?`<h4>去年以前のこの時期</h4><ul class="clean mini-logs">${day.prev.map(l=>`<li><span class="meta">${l.date} · ${l.author||''}</span><br><b>${l.work_type}</b> <span class="meta">${l.region||''}</span>${l.memo?'<br>'+l.memo:''}</li>`).join('')}</ul>`:''}`;
-  $('cal-close').onclick=()=>{el.hidden=true};
+  $('cal-close').onclick=()=>{el.hidden=true;el.blur()};
   el.onkeydown=ev=>{if(ev.key==='Escape')el.hidden=true};
   el.querySelector('h3')?.setAttribute('tabindex','-1');
   el.querySelector('h3')?.focus()}
@@ -370,6 +370,9 @@ function bindExtra(){
     await api('messages',{body:{body:f.body.value,urgent:f.urgent.checked?1:0}});f.reset();renderComms()};
   $('rcomms-form').onsubmit=async ev=>{ev.preventDefault();const f=ev.target;
     await api('messages',{body:{body:f.body.value,region_id:S.sel,audience:f.audience.value,urgent:f.urgent.checked?1:0}});f.reset();renderRComms()};
+  $('cal-open').onclick=()=>{$('calendar-card').hidden=false;renderCalendar();$('cal-close-main').focus()};
+  $('cal-close-main').onclick=()=>{$('calendar-card').hidden=true};
+  $('calendar-card').addEventListener('keydown',ev=>{if(ev.key==='Escape')$('calendar-card').hidden=true});
   $('cal-prev').onclick=()=>{calCursor=new Date(calCursor.getFullYear(),calCursor.getMonth()-1,1);$('cal-day').hidden=true;renderCalendar()};
   $('cal-next').onclick=()=>{calCursor=new Date(calCursor.getFullYear(),calCursor.getMonth()+1,1);$('cal-day').hidden=true;renderCalendar()};
   $('farm-form').onsubmit=async ev=>{ev.preventDefault();const f=ev.target;

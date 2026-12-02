@@ -236,3 +236,15 @@ body.view-only [data-edit],body.view-only [data-end]{display:none}
 #cal-day{position:fixed;inset:0;margin:auto;z-index:40;background:#fffefa;border:1px solid #d8d2ba;border-radius:12px;box-shadow:0 12px 40px rgba(30,40,20,.25);padding:1rem 1.25rem;max-width:26rem;width:min(92vw,26rem);max-height:80vh;overflow-y:auto}
 #cal-day[hidden]{display:none}
 #calendar-card{position:relative}
+
+/* calendar modal + legend */
+.cal-open{font-size:1rem}
+.cal-modal{position:fixed;inset:0;margin:auto;z-index:30;width:min(94vw,44rem);height:fit-content;max-height:92vh;overflow-y:auto;box-shadow:0 16px 60px rgba(30,40,20,.35);border:1px solid #d8d2ba;background:#fbfaf2}
+.cal-modal[hidden]{display:none}
+.cal-modal::before{content:'';position:fixed;inset:0;background:rgba(30,40,20,.25);z-index:-1}
+.cal-legend{display:flex;gap:.4rem 1rem;flex-wrap:wrap;align-items:center;margin-top:.5rem}
+.lg{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;vertical-align:-1px;margin-right:.2rem}
+.lg-real{background:#eef3e6;border:1px solid #b9c9a8}
+.lg-est{background:#f3efe0;border:1px dashed #b8ad8a}
+.cal-cell.est{background:#f7f4e8;border-style:dashed;color:#8a8368}
+.cal-cell.est .cal-num{color:#8a8368}
