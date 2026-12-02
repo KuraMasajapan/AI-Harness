@@ -298,8 +298,9 @@ async function fetchWeather(lat,lon,start,end){
   try{
     const useForecast=end>=cutoff;
     if(useForecast){
-      const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&start_date=${start}&end_date=${end}&daily=weathercode,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo`).then(r=>r.json());
-      (r.daily?.time||[]).forEach((d,i)=>out[d]={code:r.daily.weathercode[i],max:r.daily.temperature_2m_max[i],min:r.daily.temperature_2m_min[i]});
+      // no start/end params: out-of-range end_date errors the whole call; filter locally instead
+      const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&past_days=92&forecast_days=16&daily=weathercode,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo`).then(r=>r.json());
+      (r.daily?.time||[]).forEach((d,i)=>{if(d>=start&&d<=end)out[d]={code:r.daily.weathercode[i],max:r.daily.temperature_2m_max[i],min:r.daily.temperature_2m_min[i]}});
       if(start<cutoff){ // month spans the cutoff: archive for the older part
         const a=await fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}&start_date=${start}&end_date=${cutoff}&daily=weathercode,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo`).then(r=>r.json());
         (a.daily?.time||[]).forEach((d,i)=>out[d]={code:a.daily.weathercode[i],max:a.daily.temperature_2m_max[i],min:a.daily.temperature_2m_min[i]})
