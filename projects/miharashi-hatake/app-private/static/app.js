@@ -294,12 +294,21 @@ async function renderPending(){const card=$('pending-card');if(!card||!isAdmin()
 let calCursor=new Date();
 const WMO={0:'☀️',1:'🌤',2:'⛅',3:'☁️',45:'🌫',48:'🌫',51:'🌦',53:'🌦',55:'🌦',61:'🌧',63:'🌧',65:'🌧',66:'🌧',67:'🌧',71:'🌨',73:'🌨',75:'🌨',77:'🌨',80:'🌦',81:'🌦',82:'🌦',85:'🌨',86:'🌨',95:'⛈',96:'⛈',99:'⛈'};
 async function fetchWeather(lat,lon,start,end){
-  const t=today();let out={};
+  // forecast API covers recent past (~3mo) and future; archive only for older months (it lags ~5 days)
+  const cutoff='2026-09-01';let out={};
   try{
-    if(start<=t){const r=await fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}&start_date=${start}&end_date=${end<t?end:t}&daily=weathercode,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo`).then(r=>r.json());
-      (r.daily?.time||[]).forEach((d,i)=>out[d]={code:r.daily.weathercode[i],max:r.daily.temperature_2m_max[i],min:r.daily.temperature_2m_min[i]})}
-    if(end>=t){const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&start_date=${t>start?t:start}&end_date=${end}&daily=weathercode,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo`).then(r=>r.json());
-      (r.daily?.time||[]).forEach((d,i)=>out[d]={code:r.daily.weathercode[i],max:r.daily.temperature_2m_max[i],min:r.daily.temperature_2m_min[i]})}
+    const useForecast=end>=cutoff;
+    if(useForecast){
+      const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&start_date=${start}&end_date=${end}&daily=weathercode,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo`).then(r=>r.json());
+      (r.daily?.time||[]).forEach((d,i)=>out[d]={code:r.daily.weathercode[i],max:r.daily.temperature_2m_max[i],min:r.daily.temperature_2m_min[i]});
+      if(start<cutoff){ // month spans the cutoff: archive for the older part
+        const a=await fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}&start_date=${start}&end_date=${cutoff}&daily=weathercode,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo`).then(r=>r.json());
+        (a.daily?.time||[]).forEach((d,i)=>out[d]={code:a.daily.weathercode[i],max:a.daily.temperature_2m_max[i],min:a.daily.temperature_2m_min[i]})
+      }
+    }else{
+      const a=await fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}&start_date=${start}&end_date=${end}&daily=weathercode,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo`).then(r=>r.json());
+      (a.daily?.time||[]).forEach((d,i)=>out[d]={code:a.daily.weathercode[i],max:a.daily.temperature_2m_max[i],min:a.daily.temperature_2m_min[i]})
+    }
   }catch(e){}
   return out}
 let calWeather={};
