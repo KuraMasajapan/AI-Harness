@@ -1,5 +1,5 @@
-import sqlite3, json, os, contextlib, shutil
-from fastapi import FastAPI, HTTPException, UploadFile, File, Form
+import sqlite3, json, os, contextlib, shutil, hashlib, secrets, datetime
+from fastapi import FastAPI, HTTPException, UploadFile, File, Form, Request, Response, Depends
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -7,6 +7,13 @@ from typing import Optional
 
 BASE = os.path.dirname(__file__)
 DB = os.path.join(BASE, "farm.db")
+SESSION_DAYS = 30
+
+def now():
+    return datetime.datetime.now().isoformat(timespec="seconds")
+
+def pwh(pw: str) -> str:
+    return hashlib.sha256(("$mhs$" + pw).encode()).hexdigest()
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS map (
@@ -73,6 +80,49 @@ CREATE TABLE IF NOT EXISTS maintenance_log (
   author TEXT,
   updated_by TEXT
 );
+CREATE TABLE IF NOT EXISTS session (
+  token TEXT PRIMARY KEY,
+  member_id INTEGER NOT NULL REFERENCES member(id) ON DELETE CASCADE,
+  expires_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS invite (
+  code TEXT PRIMARY KEY,
+  created_by INTEGER,
+  note TEXT,
+  expires_at TEXT,
+  used_at TEXT
+);
+CREATE TABLE IF NOT EXISTS message (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  created_at TEXT NOT NULL,
+  author_id INTEGER,
+  author TEXT,
+  body TEXT NOT NULL,
+  region_id INTEGER,
+  audience TEXT NOT NULL DEFAULT 'all',
+  to_member_id INTEGER,
+  urgent INTEGER NOT NULL DEFAULT 0,
+  kind TEXT NOT NULL DEFAULT 'chat'
+);
+CREATE TABLE IF NOT EXISTS msg_read (
+  member_id INTEGER NOT NULL,
+  scope TEXT NOT NULL,
+  ts TEXT,
+  PRIMARY KEY (member_id, scope)
+);
+CREATE TABLE IF NOT EXISTS setting (
+  key TEXT PRIMARY KEY,
+  value TEXT
+);
+CREATE TABLE IF NOT EXISTS change_log (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  at TEXT NOT NULL,
+  actor TEXT,
+  entity TEXT,
+  entity_id INTEGER,
+  action TEXT,
+  detail TEXT
+);
 """
 
 @contextlib.contextmanager
@@ -85,6 +135,48 @@ def db():
         con.commit()
     finally:
         con.close()
+
+def audit(actor_name, entity, entity_id, action, detail=None):
+    try:
+        ins("INSERT INTO change_log(at,actor,entity,entity_id,action,detail) VALUES(?,?,?,?,?,?)",
+            (now(), actor_name, entity, entity_id, action, json.dumps(detail, ensure_ascii=False) if detail is not None else None))
+    except Exception:
+        pass
+
+# ---------- auth ----------
+def get_actor(request: Request):
+    tok = request.cookies.get("mhs_session")
+    if not tok:
+        return None
+    rows = q("SELECT s.token, s.expires_at, m.id, m.name, m.role, m.disabled FROM session s JOIN member m ON m.id=s.member_id WHERE s.token=?", (tok,))
+    if not rows:
+        return None
+    s = rows[0]
+    if s["disabled"] or s["expires_at"] < now():
+        return None
+    return s
+
+def actor_name(request: Request) -> Optional[str]:
+    a = get_actor(request)
+    return a["name"] if a else None
+
+def require(request: Request, admin: bool = False):
+    a = get_actor(request)
+    if not a:
+        raise HTTPException(401, "ログインが必要です")
+    if admin and a["role"] != "admin":
+        raise HTTPException(403, "管理者のみ実行できます")
+    return a
+
+def get_setting(key, default=None):
+    rows = q("SELECT value FROM setting WHERE key=?", (key,))
+    return rows[0]["value"] if rows else default
+
+def post_system_message(body, to_member_id=None, region_id=None, urgent=0):
+    ins("INSERT INTO message(created_at,author_id,author,body,region_id,audience,to_member_id,urgent,kind) VALUES(?,?,?,?,?,?,?,?,?)",
+        (now(), None, "システム", body, region_id, "member" if to_member_id else "all", to_member_id, urgent, "system"))
+
+REVIEWABLE = {"work_log": "work_log", "crop": "crop", "maintenance_log": "maintenance_log"}
 
 def q(sql, args=()):
     with db() as con:
@@ -107,8 +199,13 @@ class Region(BaseModel):
     polygon: list
 
 @app.get("/api/regions")
-def regions(map_id: Optional[int] = None):
-    rows = q("SELECT * FROM region WHERE map_id=? ORDER BY id", (map_id,)) if map_id else q("SELECT * FROM region ORDER BY id")
+def regions(request: Request, map_id: Optional[int] = None, include_archived: int = 0):
+    require(request)
+    base = "SELECT * FROM region" + ("" if include_archived else " WHERE archived=0")
+    if map_id:
+        rows = q(base + (" AND" if not include_archived else " WHERE") + " map_id=? ORDER BY id", (map_id,))
+    else:
+        rows = q(base + " ORDER BY id")
     for r in rows:
         r["polygon"] = json.loads(r["polygon"])
     return rows
@@ -128,9 +225,20 @@ def upd_region(rid: int, b: Region):
     return {"id": rid}
 
 @app.delete("/api/regions/{rid}")
-def del_region(rid: int):
+def del_region(rid: int, request: Request):
+    a = require(request, admin=True)
     with db() as con:
-        con.execute("DELETE FROM region WHERE id=?", (rid,))
+        con.execute("UPDATE region SET archived=1, archived_on=? WHERE id=?", (now(), rid))
+    audit(a["name"], "region", rid, "archive")
+    return {"ok": True}
+
+@app.post("/api/regions/{rid}/restore")
+def restore_region(rid: int, request: Request):
+    a = require(request, admin=True)
+    with db() as con:
+        n = con.execute("UPDATE region SET archived=0, archived_on=NULL WHERE id=?", (rid,)).rowcount
+    if not n: raise HTTPException(404)
+    audit(a["name"], "region", rid, "restore")
     return {"ok": True}
 
 class Crop(BaseModel):
@@ -144,13 +252,18 @@ class Crop(BaseModel):
     ended_by: Optional[str] = None
 
 @app.get("/api/crops")
-def crops():
+def crops(request: Request):
+    require(request)
     return q("SELECT * FROM crop ORDER BY id")
 
 @app.post("/api/crops")
-def add_crop(b: Crop):
-    return {"id": ins("INSERT INTO crop(region_id,name,planted_on,expected_harvest_note,author) VALUES(?,?,?,?,?)",
-                      (b.region_id, b.name, b.planted_on, b.expected_harvest_note, b.author))}
+def add_crop(b: Crop, request: Request):
+    a = require(request)
+    st = "ok" if a["role"] == "admin" else "new"
+    rid = ins("INSERT INTO crop(region_id,name,planted_on,expected_harvest_note,author,created_at,status) VALUES(?,?,?,?,?,?,?)",
+              (b.region_id, b.name, b.planted_on, b.expected_harvest_note, a["name"], now(), st))
+    audit(a["name"], "crop", rid, "create", {"name": b.name})
+    return {"id": rid}
 
 @app.delete("/api/crops/{cid}")
 def del_crop(cid: int):
@@ -161,7 +274,8 @@ class Member(BaseModel):
     name: str
 
 @app.get("/api/members")
-def members():
+def members(request: Request):
+    require(request)
     return q("SELECT * FROM member ORDER BY id")
 
 @app.post("/api/members")
@@ -185,7 +299,8 @@ class WorkLog(BaseModel):
     unit: Optional[str] = None
 
 @app.get("/api/work-logs")
-def work_logs(from_date: Optional[str] = None, to_date: Optional[str] = None, region_id: Optional[int] = None):
+def work_logs(request: Request, from_date: Optional[str] = None, to_date: Optional[str] = None, region_id: Optional[int] = None):
+    require(request)
     sql, args = "SELECT * FROM work_log WHERE 1=1", []
     if from_date: sql += " AND date>=?"; args.append(from_date)
     if to_date: sql += " AND date<=?"; args.append(to_date)
@@ -193,9 +308,13 @@ def work_logs(from_date: Optional[str] = None, to_date: Optional[str] = None, re
     return q(sql + " ORDER BY date DESC, id DESC", args)
 
 @app.post("/api/work-logs")
-def add_work_log(b: WorkLog):
-    return {"id": ins("INSERT INTO work_log(date,region_id,crop_id,work_type,memo,author,amount,unit) VALUES(?,?,?,?,?,?,?,?)",
-                      (b.date, b.region_id, b.crop_id, b.work_type, b.memo, b.author, b.amount, b.unit))}
+def add_work_log(b: WorkLog, request: Request):
+    a = require(request)
+    st = "ok" if a["role"] == "admin" else "new"
+    lid = ins("INSERT INTO work_log(date,region_id,crop_id,work_type,memo,author,amount,unit,created_at,status) VALUES(?,?,?,?,?,?,?,?,?,?)",
+              (b.date, b.region_id, b.crop_id, b.work_type, b.memo, a["name"], b.amount, b.unit, now(), st))
+    audit(a["name"], "work_log", lid, "create", {"work_type": b.work_type})
+    return {"id": lid}
 
 @app.put("/api/work-logs/{lid}")
 def upd_work_log(lid: int, b: WorkLog):
@@ -248,7 +367,8 @@ def del_harvest(hid: int):
     return {"ok": True}
 
 @app.get("/api/harvests")
-def harvests():
+def harvests(request: Request):
+    require(request)
     return q("SELECT * FROM harvest ORDER BY date DESC, id DESC")
 
 @app.post("/api/harvests")
@@ -267,7 +387,8 @@ class Equipment(BaseModel):
     note: Optional[str] = None
 
 @app.get("/api/equipment")
-def equipment():
+def equipment(request: Request):
+    require(request)
     return q("SELECT * FROM equipment ORDER BY id")
 
 @app.post("/api/equipment")
@@ -284,18 +405,24 @@ class MaintLog(BaseModel):
     author: Optional[str] = None
 
 @app.get("/api/maintenance-logs")
-def maintenance_logs(equipment_id: Optional[int] = None):
+def maintenance_logs(request: Request, equipment_id: Optional[int] = None):
+    require(request)
     if equipment_id:
         return q("SELECT * FROM maintenance_log WHERE equipment_id=? ORDER BY date DESC", (equipment_id,))
     return q("SELECT * FROM maintenance_log ORDER BY date DESC")
 
 @app.post("/api/maintenance-logs")
-def add_maintenance(b: MaintLog):
-    return {"id": ins("INSERT INTO maintenance_log(date,equipment_id,work_content,memo,next_note,author) VALUES(?,?,?,?,?,?)",
-                      (b.date, b.equipment_id, b.work_content, b.memo, b.next_note, b.author))}
+def add_maintenance(b: MaintLog, request: Request):
+    a = require(request)
+    st = "ok" if a["role"] == "admin" else "new"
+    lid = ins("INSERT INTO maintenance_log(date,equipment_id,work_content,memo,next_note,author,created_at,status) VALUES(?,?,?,?,?,?,?,?)",
+              (b.date, b.equipment_id, b.work_content, b.memo, b.next_note, a["name"], now(), st))
+    audit(a["name"], "maintenance_log", lid, "create")
+    return {"id": lid}
 
 @app.get("/api/summary")
-def summary():
+def summary(request: Request):
+    require(request)
     regs = {r["id"]: r for r in regions()}
     for r in regs.values():
         r["polygon"] = r["polygon"] if isinstance(r["polygon"], list) else json.loads(r["polygon"])
@@ -313,6 +440,10 @@ def init():
             con.execute("ALTER TABLE region ADD COLUMN map_id INTEGER NOT NULL DEFAULT 1")
         if 'memo' not in cols:
             con.execute("ALTER TABLE region ADD COLUMN memo TEXT")
+        if 'archived' not in cols:
+            con.execute("ALTER TABLE region ADD COLUMN archived INTEGER NOT NULL DEFAULT 0")
+        if 'archived_on' not in cols:
+            con.execute("ALTER TABLE region ADD COLUMN archived_on TEXT")
         mcols = [r[1] for r in con.execute("PRAGMA table_info(map)").fetchall()]
         for c, d in (("pos_x", "REAL DEFAULT 0"), ("pos_y", "REAL DEFAULT 0"), ("pos_scale", "REAL DEFAULT 1")):
             if c not in mcols:
@@ -327,6 +458,9 @@ def init():
         for col in ("amount REAL", "unit TEXT"):
             if col.split()[0] not in wcols:
                 con.execute(f"ALTER TABLE work_log ADD COLUMN {col}")
+        for col in ("created_at TEXT", "status TEXT NOT NULL DEFAULT 'ok'", "reviewed_by TEXT", "reviewed_at TEXT", "review_note TEXT"):
+            if col.split()[0] not in wcols:
+                con.execute(f"ALTER TABLE work_log ADD COLUMN {col}")
         ccols = [r[1] for r in con.execute("PRAGMA table_info(crop)").fetchall()]
         if "ended" not in ccols:
             con.execute("ALTER TABLE crop ADD COLUMN ended INTEGER NOT NULL DEFAULT 0")
@@ -336,6 +470,9 @@ def init():
             con.execute("ALTER TABLE crop ADD COLUMN author TEXT")
         if "ended_by" not in ccols:
             con.execute("ALTER TABLE crop ADD COLUMN ended_by TEXT")
+        for col in ("created_at TEXT", "status TEXT NOT NULL DEFAULT 'ok'", "reviewed_by TEXT", "reviewed_at TEXT", "review_note TEXT"):
+            if col.split()[0] not in ccols:
+                con.execute(f"ALTER TABLE crop ADD COLUMN {col.split()[0]} TEXT" if not col.endswith("'ok'") else f"ALTER TABLE crop ADD COLUMN {col}")
         wcols2 = [r[1] for r in con.execute("PRAGMA table_info(work_log)").fetchall()]
         hcols = [r[1] for r in con.execute("PRAGMA table_info(harvest)").fetchall()]
         if 'work_log_id' not in hcols:
@@ -350,13 +487,23 @@ def init():
         for col in ("next_note", "author"):
             if col not in mcols:
                 con.execute(f"ALTER TABLE maintenance_log ADD COLUMN {col} TEXT")
+        for col in ("created_at TEXT", "status TEXT NOT NULL DEFAULT 'ok'", "reviewed_by TEXT", "reviewed_at TEXT", "review_note TEXT"):
+            if col.split()[0] not in mcols:
+                con.execute(f"ALTER TABLE maintenance_log ADD COLUMN {col}")
+        memcols = [r[1] for r in con.execute("PRAGMA table_info(member)").fetchall()]
+        for col in ("login_id TEXT", "pw_hash TEXT", "role TEXT NOT NULL DEFAULT 'member'", "disabled INTEGER NOT NULL DEFAULT 0"):
+            if col.split()[0] not in memcols:
+                con.execute(f"ALTER TABLE member ADD COLUMN {col}")
         if not con.execute("SELECT COUNT(*) FROM member").fetchone()[0]:
-            con.execute("INSERT INTO member(name) VALUES(?)", ("あるじ",))
+            con.execute("INSERT INTO member(name,role) VALUES(?,?)", ("あるじ", "admin"))
+        elif not con.execute("SELECT COUNT(*) FROM member WHERE role='admin'").fetchone()[0]:
+            con.execute("UPDATE member SET role='admin' WHERE id=(SELECT MIN(id) FROM member)")
 
 MAPS_DIR = os.path.join(BASE, "static", "maps")
 
 @app.get("/api/maps")
-def maps():
+def maps(request: Request):
+    require(request)
     return q("SELECT * FROM map ORDER BY id")
 
 @app.post("/api/maps")
@@ -391,8 +538,258 @@ async def replace_map_image(mid: int, name: str = Form(None), image: UploadFile 
 def del_map(mid: int):
     if mid == 1: raise HTTPException(400, "拠点マップは削除できません")
     with db() as con:
-        con.execute("DELETE FROM region WHERE map_id=?", (mid,))
+        con.execute("UPDATE region SET archived=1, archived_on=? WHERE map_id=?", (now(), mid))
         con.execute("DELETE FROM map WHERE id=?", (mid,))
     return {"ok": True}
+
+# ---------- auth & accounts ----------
+def _issue_session(response: Response, member_id: int):
+    tok = secrets.token_hex(24)
+    exp = (datetime.datetime.now() + datetime.timedelta(days=SESSION_DAYS)).isoformat(timespec="seconds")
+    ins("INSERT INTO session(token,member_id,expires_at) VALUES(?,?,?)", (tok, member_id, exp))
+    response.set_cookie("mhs_session", tok, max_age=SESSION_DAYS * 86400, httponly=True, samesite="lax")
+
+class Login(BaseModel):
+    login_id: str
+    password: str
+
+@app.get("/api/setup-state")
+def setup_state():
+    has_admin = bool(q("SELECT id FROM member WHERE role='admin' AND pw_hash IS NOT NULL AND pw_hash!=''"))
+    return {"needs_admin_setup": not has_admin}
+
+class SetupAdmin(BaseModel):
+    name: str
+    login_id: str
+    password: str
+
+@app.post("/api/setup-admin")
+def setup_admin(b: SetupAdmin, response: Response):
+    if q("SELECT id FROM member WHERE role='admin' AND pw_hash IS NOT NULL AND pw_hash!=''"):
+        raise HTTPException(400, "管理者はすでに設定されています")
+    with db() as con:
+        row = con.execute("SELECT id FROM member WHERE name=?", (b.name,)).fetchone()
+        if row:
+            con.execute("UPDATE member SET role='admin', login_id=?, pw_hash=? WHERE id=?", (b.login_id, pwh(b.password), row["id"]))
+            mid = row["id"]
+        else:
+            cur = con.execute("INSERT INTO member(name,login_id,pw_hash,role) VALUES(?,?,?,'admin')", (b.name, b.login_id, pwh(b.password)))
+            mid = cur.lastrowid
+    _issue_session(response, mid)
+    audit(b.name, "member", mid, "setup-admin")
+    return {"id": mid}
+
+@app.post("/api/login")
+def login(b: Login, response: Response):
+    rows = q("SELECT * FROM member WHERE login_id=?", (b.login_id,))
+    if not rows or rows[0]["pw_hash"] != pwh(b.password) or rows[0]["disabled"]:
+        raise HTTPException(401, "ログインIDかパスワードが違います")
+    _issue_session(response, rows[0]["id"])
+    return {"id": rows[0]["id"], "name": rows[0]["name"], "role": rows[0]["role"]}
+
+@app.post("/api/logout")
+def logout(request: Request, response: Response):
+    tok = request.cookies.get("mhs_session")
+    if tok:
+        with db() as con: con.execute("DELETE FROM session WHERE token=?", (tok,))
+    response.delete_cookie("mhs_session")
+    return {"ok": True}
+
+@app.get("/api/me")
+def me(request: Request):
+    a = require(request)
+    return {"id": a["id"], "name": a["name"], "role": a["role"]}
+
+class Invite(BaseModel):
+    note: Optional[str] = None
+    days: int = 7
+
+@app.post("/api/admin/invites")
+def add_invite(b: Invite, request: Request):
+    a = require(request, admin=True)
+    code = secrets.token_hex(4)
+    exp = (datetime.datetime.now() + datetime.timedelta(days=b.days)).isoformat(timespec="seconds")
+    ins("INSERT INTO invite(code,created_by,note,expires_at) VALUES(?,?,?,?)", (code, a["id"], b.note, exp))
+    return {"code": code, "expires_at": exp}
+
+@app.get("/api/admin/invites")
+def invites(request: Request):
+    require(request, admin=True)
+    return q("SELECT code,note,expires_at,used_at FROM invite ORDER BY used_at IS NULL DESC, expires_at DESC LIMIT 20")
+
+class Register(BaseModel):
+    code: str
+    name: str
+    login_id: str
+    password: str
+
+@app.post("/api/register")
+def register(b: Register, response: Response):
+    rows = q("SELECT * FROM invite WHERE code=? AND used_at IS NULL", (b.code,))
+    if not rows or rows[0]["expires_at"] < now():
+        raise HTTPException(400, "招待コードが無効または期限切れです")
+    if q("SELECT id FROM member WHERE login_id=?", (b.login_id,)):
+        raise HTTPException(400, "そのログインIDは使われています")
+    with db() as con:
+        cur = con.execute("INSERT INTO member(name,login_id,pw_hash,role) VALUES(?,?,?,'member')",
+                          (b.name, b.login_id, pwh(b.password)))
+        mid = cur.lastrowid
+        con.execute("UPDATE invite SET used_at=? WHERE code=?", (now(), b.code))
+    _issue_session(response, mid)
+    audit(b.name, "member", mid, "register")
+    return {"id": mid}
+
+class PwChange(BaseModel):
+    old: str
+    new: str
+
+@app.post("/api/me/password")
+def change_password(b: PwChange, request: Request):
+    a = require(request)
+    rows = q("SELECT pw_hash FROM member WHERE id=?", (a["id"],))
+    if rows[0]["pw_hash"] != pwh(b.old):
+        raise HTTPException(400, "今のパスワードが違います")
+    ins("UPDATE member SET pw_hash=? WHERE id=?", (pwh(b.new), a["id"]))
+    return {"ok": True}
+
+@app.post("/api/members/{mid}/disabled")
+def set_member_disabled(mid: int, b: dict, request: Request):
+    a = require(request, admin=True)
+    with db() as con:
+        con.execute("UPDATE member SET disabled=? WHERE id=?", (1 if b.get("disabled") else 0, mid))
+        if b.get("disabled"):
+            con.execute("DELETE FROM session WHERE member_id=?", (mid,))
+    return {"ok": True}
+
+# ---------- review (事後承認) ----------
+class Review(BaseModel):
+    kind: str
+    id: int
+    action: str  # ok | reject | question
+    note: Optional[str] = None
+
+ENTITY_LABEL = {"work_log": "作業記録", "crop": "作付け", "maintenance_log": "点検記録"}
+
+@app.get("/api/review/pending")
+def pending(request: Request):
+    require(request, admin=True)
+    out = {}
+    for k, t in REVIEWABLE.items():
+        rows = q(f"SELECT * FROM {t} WHERE status='new' OR status='question' ORDER BY id DESC LIMIT 50")
+        out[k] = rows
+    return out
+
+@app.post("/api/review")
+def review(b: Review, request: Request):
+    a = require(request, admin=True)
+    t = REVIEWABLE.get(b.kind)
+    if not t or b.action not in ("ok", "reject", "question"):
+        raise HTTPException(400)
+    status = {"ok": "ok", "reject": "rejected", "question": "question"}[b.action]
+    with db() as con:
+        row = con.execute(f"SELECT author FROM {t} WHERE id=?", (b.id,)).fetchone()
+        if not row: raise HTTPException(404)
+        con.execute(f"UPDATE {t} SET status=?, reviewed_by=?, reviewed_at=?, review_note=? WHERE id=?",
+                    (status, a["name"], now(), b.note, b.id))
+    audit(a["name"], t, b.id, "review-" + b.action, {"note": b.note})
+    if b.action in ("reject", "question") and row["author"]:
+        mrow = q("SELECT id FROM member WHERE name=?", (row["author"],))
+        verb = "差し戻されました" if b.action == "reject" else "確認の回答を求められています"
+        post_system_message(f"あなたの{ENTITY_LABEL[t]}(#{b.id})が{verb}。{b.note or ''}", to_member_id=mrow[0]["id"] if mrow else None, urgent=1)
+    return {"ok": True}
+
+# ---------- messages (連絡網) ----------
+class Message(BaseModel):
+    body: str
+    region_id: Optional[int] = None
+    audience: str = "all"        # all | member | admin
+    to_member_id: Optional[int] = None
+    urgent: int = 0
+
+def _msg_visible(m, a):
+    if a["role"] == "admin":
+        return True
+    if m["audience"] == "all":
+        return True
+    if m["audience"] == "admin":
+        return m["author_id"] == a["id"]
+    return m["to_member_id"] in (None, a["id"]) or m["author_id"] == a["id"]
+
+@app.get("/api/messages")
+def get_messages(request: Request, region_id: Optional[int] = None, limit: int = 50):
+    a = require(request)
+    if region_id:
+        rows = q("SELECT * FROM message WHERE region_id=? ORDER BY id DESC LIMIT ?", (region_id, limit))
+    else:
+        rows = q("SELECT * FROM message WHERE region_id IS NULL ORDER BY id DESC LIMIT ?", (limit,))
+    msgs = [m for m in reversed(rows) if _msg_visible(m, a)]
+    rrow = q("SELECT ts FROM msg_read WHERE member_id=? AND scope=?", (a["id"], f"region:{region_id}" if region_id else "home"))
+    last = rrow[0]["ts"] if rrow else "1970"
+    unread = sum(1 for m in msgs if m["created_at"] > last and m["author_id"] != a["id"])
+    return {"messages": msgs, "unread": unread}
+
+@app.post("/api/messages")
+def post_message(b: Message, request: Request):
+    a = require(request)
+    if b.audience == "admin" and a["role"] != "admin":
+        aud, to_id = "admin", None
+    elif b.to_member_id:
+        aud, to_id = "member", b.to_member_id
+    else:
+        aud, to_id = b.audience, None
+    mid = ins("INSERT INTO message(created_at,author_id,author,body,region_id,audience,to_member_id,urgent,kind) VALUES(?,?,?,?,?,?,?,?,'chat')",
+              (now(), a["id"], a["name"], b.body, b.region_id, aud, to_id, 1 if b.urgent else 0))
+    return {"id": mid}
+
+class ReadScope(BaseModel):
+    scope: str = "home"
+
+@app.post("/api/messages/read")
+def mark_read(b: ReadScope, request: Request):
+    a = require(request)
+    ins("INSERT INTO msg_read(member_id,scope,ts) VALUES(?,?,?) ON CONFLICT(member_id,scope) DO UPDATE SET ts=excluded.ts",
+        (a["id"], b.scope, now()))
+    return {"ok": True}
+
+@app.get("/api/messages/unread")
+def unread(request: Request):
+    a = require(request)
+    rrow = q("SELECT ts FROM msg_read WHERE member_id=? AND scope='home'", (a["id"],))
+    last = rrow[0]["ts"] if rrow else "1970"
+    rows = q("SELECT * FROM message WHERE region_id IS NULL AND created_at>? AND (author_id IS NULL OR author_id!=?)", (last, a["id"]))
+    n = sum(1 for m in rows if _msg_visible(m, a))
+    mine = q("SELECT COUNT(*) c FROM message WHERE to_member_id=? AND kind='system'", (a["id"],))
+    return {"unread": n, "notices": mine[0]["c"]}
+
+# ---------- settings ----------
+@app.get("/api/settings")
+def settings_get(request: Request):
+    require(request)
+    return {"farm_lat": get_setting("farm_lat"), "farm_lon": get_setting("farm_lon"), "farm_name": get_setting("farm_name", "みはらし畑")}
+
+@app.put("/api/settings")
+def settings_put(b: dict, request: Request):
+    require(request, admin=True)
+    for k in ("farm_lat", "farm_lon", "farm_name"):
+        if k in b:
+            ins("INSERT INTO setting(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", (k, str(b[k]) if b[k] is not None else None))
+    return {"ok": True}
+
+# ---------- calendar ----------
+@app.get("/api/calendar")
+def calendar(month: str, request: Request):
+    require(request)
+    y, m = month.split("-")
+    start, end = f"{month}-01", f"{month}-31"
+    days = {}
+    for r in q("SELECT w.*, r.name AS region_name FROM work_log w LEFT JOIN region r ON r.id=w.region_id WHERE date BETWEEN ? AND ? ORDER BY date", (start, end)):
+        days.setdefault(r["date"], {"logs": [], "prev": []})["logs"].append(
+            {"work_type": r["work_type"], "region": r["region_name"], "author": r["author"], "memo": r["memo"], "amount": r["amount"], "unit": r["unit"]})
+    for r in q("SELECT w.*, r.name AS region_name FROM work_log w LEFT JOIN region r ON r.id=w.region_id WHERE substr(date,6,2)=? AND substr(date,1,4)<? ORDER BY date", (f"{int(m):02d}", y)):
+        days.setdefault(r["date"][:4] + f"-{int(m):02d}-{r['date'][8:10]}", {"logs": [], "prev": []})
+        key = f"{y}-{int(m):02d}-{r['date'][8:10]}"
+        days.setdefault(key, {"logs": [], "prev": []})["prev"].append(
+            {"year": r["date"][:4], "work_type": r["work_type"], "region": r["region_name"], "author": r["author"], "memo": r["memo"], "date": r["date"]})
+    return {"month": month, "days": days}
 
 app.mount("/", StaticFiles(directory=os.path.join(BASE, "static"), html=True), name="static")

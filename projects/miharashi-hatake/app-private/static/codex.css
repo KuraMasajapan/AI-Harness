@@ -193,3 +193,40 @@
 .identity select { background: #ffffff; color: var(--ink); }
 .area-row { grid-template-columns: 2rem minmax(0, 1fr) auto auto; }
 .area-row .row-arrow { color: var(--muted); font-weight: 700; }
+
+/* login */
+#login-screen{min-height:100vh;display:grid;place-items:center;padding:1rem;background:#f2f0e4}
+.login-card{max-width:24rem;width:100%;padding:2rem}
+.login-brand{margin:0;font-size:1.6rem}
+/* chat */
+.chat-scroll{max-height:16rem;overflow-y:auto;border:1px solid #e5e0cb;border-radius:8px;padding:.5rem;background:#fffefa}
+.chat-item{margin:.35rem 0;list-style:none}
+.chat-item .bubble{display:inline-block;background:#eef3e6;border-radius:12px;padding:.35rem .7rem;max-width:90%}
+.chat-item.mine{text-align:right}
+.chat-item.mine .bubble{background:#d9e7c8}
+.chat-item.urgent .bubble{border:1px solid #d9a441}
+.chat-form{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;margin-top:.4rem}
+.chat-form input[name=body]{flex:1;min-width:10rem}
+/* calendar */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal-head{font-size:.8rem;color:#6b705c;padding:.2rem}
+.cal-head.sun{color:#b0451f}.cal-head.sat{color:#2f5d8a}
+.cal-cell{border:1px solid #e5e0cb;border-radius:6px;background:#fffefa;min-height:3rem;padding:.2rem;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;gap:1px}
+.cal-cell.empty{background:transparent;border-color:transparent;cursor:default}
+.cal-cell.today{outline:2px solid #d9a441}
+.cal-cell:hover{background:#f4f1dd}
+.cal-num{font-weight:600}
+.cal-w{font-size:.9rem;line-height:1}
+.cal-w small{font-size:.65rem;color:#6b705c}
+.cal-w.big{font-size:1rem}
+.cal-dot{width:.5rem;height:.5rem;border-radius:50%;background:#5a7d4f}
+.cal-prev{font-size:.7rem;color:#8a7a3a}
+.cal-day{border-top:1px solid #e5e0cb;margin-top:.6rem;padding-top:.6rem}
+.cal-day h4{margin:.6rem 0 .2rem;font-size:.9rem}
+/* status pills */
+.status-new{background:#f5e7b8;color:#7a5b10}
+.status-rejected{background:#f2c9be;color:#8b241b}
+.status-question{background:#cfe0f0;color:#2f5d8a}
+.rev-note{max-width:9rem;font-size:.85rem}
+/* view-only */
+body.view-only [data-edit],body.view-only [data-end]{display:none}

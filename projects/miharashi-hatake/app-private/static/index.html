@@ -7,6 +7,36 @@
 <link rel="stylesheet" href="codex.css">
 </head>
 <body>
+<section id="login-screen" hidden>
+  <div class="card login-card">
+    <h1 class="login-brand">みはらし畑</h1>
+    <p class="muted">家族の作業帳。ログインしてください。</p>
+    <form id="setup-form" class="stack" hidden>
+      <h2>初回：管理者の設定</h2>
+      <label class="field">お名前（代表）<input name="name" required maxlength="30" value="あるじ"></label>
+      <label class="field">ログインID<input name="login_id" required maxlength="30" autocomplete="username"></label>
+      <label class="field">パスワード<input name="password" type="password" required minlength="4" autocomplete="new-password"></label>
+      <div><button class="primary" type="submit">管理者を設定して入る</button></div>
+    </form>
+    <form id="login-form" class="stack" hidden>
+      <label class="field">ログインID<input name="login_id" required autocomplete="username"></label>
+      <label class="field">パスワード<input name="password" type="password" required autocomplete="current-password"></label>
+      <div><button class="primary" type="submit">ログイン</button></div>
+    </form>
+    <details id="register-wrap" class="stack">
+      <summary>招待コードを持っている</summary>
+      <form id="register-form" class="stack">
+        <label class="field">招待コード<input name="code" required maxlength="20"></label>
+        <label class="field">お名前<input name="name" required maxlength="30"></label>
+        <label class="field">ログインID<input name="login_id" required maxlength="30" autocomplete="username"></label>
+        <label class="field">パスワード<input name="password" type="password" required minlength="4" autocomplete="new-password"></label>
+        <div><button class="primary" type="submit">登録して入る</button></div>
+      </form>
+    </details>
+    <p class="feedback" id="login-feedback" role="status"></p>
+  </div>
+</section>
+<div id="app-shell" hidden>
 <a class="button skip" id="skip-main" href="#home">本文へ移動</a>
 <header class="top">
   <div class="shell top-inner">
@@ -17,7 +47,7 @@
       <a href="#equipment" data-nav>機具と点検</a>
       <a href="#settings" data-nav>地図の設定</a>
     </nav>
-    <label class="identity">入力者 <select id="person"></select></label>
+    <label class="identity"><span id="person-badge"></span> <span id="person-name"></span> <button type="button" class="ghost" id="logout-btn">ログアウト</button></label>
   </div>
 </header>
 <main class="shell" id="main" tabindex="-1">
@@ -60,6 +90,10 @@
       </figure>
 
       <div class="stack today">
+        <section class="card stack" id="pending-card" aria-labelledby="pending-title" hidden>
+          <div class="row"><h2 id="pending-title">確認待ち</h2><span class="meta" id="pending-count"></span></div>
+          <ol class="clean mini-logs" id="pending-list"></ol>
+        </section>
         <section class="card stack" aria-labelledby="quick-title">
           <h2 id="quick-title">今日の記録</h2>
           <div>
@@ -76,8 +110,32 @@
           <h2 id="latest-title">みんなの直近の記録</h2>
           <ol class="clean mini-logs" id="recent"></ol>
         </section>
+        <section class="card stack" aria-labelledby="comms-title">
+          <div class="row"><h2 id="comms-title">連絡</h2><span class="meta" id="comms-unread"></span></div>
+          <div class="chat-scroll" tabindex="0" role="region" aria-label="連絡の履歴">
+            <ol class="clean chat" id="comms-list"></ol>
+          </div>
+          <form id="comms-form" class="chat-form">
+            <input name="body" maxlength="500" placeholder="みんなへの連絡" required>
+            <label class="check"><input type="checkbox" name="urgent">要確認</label>
+            <button class="primary" type="submit">送る</button>
+          </form>
+        </section>
       </div>
     </div>
+    <section class="card stack" aria-labelledby="cal-title" id="calendar-card">
+      <div class="row">
+        <h2 id="cal-title">月間カレンダー</h2>
+        <div class="actions">
+          <button type="button" id="cal-prev" aria-label="前の月">‹</button>
+          <strong id="cal-month"></strong>
+          <button type="button" id="cal-next" aria-label="次の月">›</button>
+        </div>
+      </div>
+      <p class="meta" id="cal-weather-note" hidden>天気を出すには設定画面で農場の緯度・経度を入れてください。</p>
+      <div class="cal-grid" id="cal-grid" role="grid" aria-label="月間カレンダー"></div>
+      <div id="cal-day" class="cal-day" hidden></div>
+    </section>
   </section>
 
   <section class="scene" id="areas" aria-labelledby="areas-title" hidden>
@@ -131,6 +189,18 @@
         <section class="card stack">
           <h2>作業・収穫の履歴</h2>
           <ol class="clean mini-logs" id="detail-logs"></ol>
+        </section>
+        <section class="card stack" aria-labelledby="rcomms-title">
+          <div class="row"><h2 id="rcomms-title">この区画の連絡</h2><span class="meta" id="rcomms-unread"></span></div>
+          <div class="chat-scroll" tabindex="0">
+            <ol class="clean chat" id="rcomms-list"></ol>
+          </div>
+          <form id="rcomms-form" class="chat-form">
+            <input name="body" maxlength="500" placeholder="この区画について連絡" required>
+            <select name="audience"><option value="all">全員へ</option><option value="admin">管理者へ</option></select>
+            <label class="check"><input type="checkbox" name="urgent">要確認</label>
+            <button class="primary" type="submit">送る</button>
+          </form>
         </section>
       </div>
     </div>
@@ -227,12 +297,35 @@
         <ul class="clean mini-logs" id="maps-list"></ul>
       </form>
       <section class="card stack">
+        <h2>農場の設定</h2>
+        <form id="farm-form" class="stack">
+          <div class="two">
+            <label class="field">緯度<input name="lat" inputmode="decimal" placeholder="例：35.4"></label>
+            <label class="field">経度<input name="lon" inputmode="decimal" placeholder="例：136.7"></label>
+          </div>
+          <div><button class="primary" type="submit">場所を保存</button></div>
+          <p class="feedback" id="farm-feedback" role="status"></p>
+        </form>
         <h2>メンバー</h2>
         <ul class="clean mini-logs" id="members-list"></ul>
         <form id="member-form" class="stack">
           <label class="field">名前を追加<input name="memberName" required maxlength="30"></label>
           <div><button class="primary" type="submit">メンバーを追加</button></div>
         </form>
+        <details id="invite-wrap">
+          <summary>招待コードを発行（管理者）</summary>
+          <button type="button" class="primary" id="invite-btn">新しい招待コード</button>
+          <ul class="clean mini-logs" id="invites-list"></ul>
+        </details>
+        <details>
+          <summary>パスワードを変える</summary>
+          <form id="pw-form" class="stack">
+            <label class="field">今のパスワード<input name="old" type="password" required></label>
+            <label class="field">新しいパスワード<input name="new" type="password" required minlength="4"></label>
+            <div><button class="primary" type="submit">変更</button></div>
+            <p class="feedback" id="pw-feedback" role="status"></p>
+          </form>
+        </details>
         <h2>バックアップ</h2>
         <p class="muted">プライベート版を管理する方向けの手順です。</p>
         <details>
@@ -255,6 +348,7 @@
     </div>
   </section>
 </main>
+</div>
 <script src="app.js"></script>
 </body>
 </html>

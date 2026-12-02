@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id);
-const api=async(p,o)=>{const r=await fetch('/api/'+p,o?{method:o.method||'POST',headers:{'Content-Type':'application/json'},body:o.body?JSON.stringify(o.body):undefined}:undefined);if(!r.ok)throw new Error((await r.json().catch(()=>({}))).detail||r.status);return r.json()};
+const api=async(p,o)=>{const r=await fetch('/api/'+p,o?{method:o.method||'POST',headers:{'Content-Type':'application/json'},body:o.body?JSON.stringify(o.body):undefined}:undefined);if(r.status===401&&p!=='me'){showLogin();throw new Error('ログインが必要です')}if(!r.ok)throw new Error((await r.json().catch(()=>({}))).detail||r.status);return r.json()};
 const KIND_LABEL={tanbo:'田んぼ',hatake:'畑',takeyabu:'竹やぶ',other:'その他'};
 const PRESETS_BY_KIND={tanbo:['水管理','除草','その他'],hatake:['水やり','除草','その他'],takeyabu:['草刈り','その他'],other:['その他']};
 const PRESETS=r=>PRESETS_BY_KIND[r?.kind]||['その他'];
@@ -67,7 +67,9 @@ async function quickLog(rid,type,fb){if(qlBusy.has(rid+type))return;qlBusy.add(r
   feedback(fb,`${type}を記録しました`);
   if($('detail')&&!$('detail').hidden)renderDetail()}catch(e){feedback(fb,'保存できませんでした: '+e.message,1)}qlBusy.delete(rid+type)}
 function presetBar(el,rid,fb){el.innerHTML='';const r=S.regions.find(x=>x.id===rid);PRESETS(r).forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t+'を記録';b.onclick=async()=>{const o=b.textContent;b.disabled=true;b.textContent='保存中…';try{await quickLog(rid,t,fb)}finally{b.disabled=false;b.textContent=o}};el.appendChild(b)})}
-function logLine(l){const r=S.regions.find(x=>x.id===l.region_id);const cc=S.crops.find(x=>x.id===l.crop_id);const crop=cc?`／${cc.name}`:'';return `<span class="meta">${fmt(l.date)} · 入力者 ${l.author||'—'}${l.updated_by&&l.updated_by!==l.author?` (訂正 ${l.updated_by})`:''}</span><br><b>${l.work_type}</b>${l.amount?` ${l.amount}${l.unit||''}`:''} <span class="meta">${r?r.name:'?'}${crop}</span>${l.memo?'<br>'+l.memo:''}`}
+const STATUS_LABEL={new:'確認待ち',rejected:'差し戻し',question:'回答待ち'};
+function statusPill(st){return st&&st!=='ok'?` <span class="pill status-${st}">${STATUS_LABEL[st]||st}</span>`:''}
+function logLine(l){const r=S.regions.find(x=>x.id===l.region_id);const cc=S.crops.find(x=>x.id===l.crop_id);const crop=cc?`／${cc.name}`:'';return `<span class="meta">${fmt(l.date)} · 入力者 ${l.author||'—'}${l.updated_by&&l.updated_by!==l.author?` (訂正 ${l.updated_by})`:''}</span>${statusPill(l.status)}<br><b>${l.work_type}</b>${l.amount?` ${l.amount}${l.unit||''}`:''} <span class="meta">${r?r.name:'?'}${crop}</span>${l.memo?'<br>'+l.memo:''}`}
 function renderRecent(){$('recent').innerHTML='';const ls=S.logs.slice(0,3);
   if(!ls.length){$('recent').innerHTML='<li class="meta">記録はまだありません</li>';return}
   ls.forEach(l=>{const li=document.createElement('li');
@@ -163,11 +165,13 @@ function renderEquip(){const sel=$('machine-select');const prev=S.equipSel||+sel
   $('machine-logs').innerHTML=logs.length?logs.map(l=>`<li><span class="meta">${fmt(l.date)}${l.author?' · 入力者 '+l.author:''}</span><br><b>${l.work_content||''}</b>${l.next_note?'<br><span class="meta">次回目安: '+l.next_note+'</span>':''}${l.memo?'<br><span class="meta">'+l.memo+'</span>':''}</li>`).join(''):'<li class="meta">点検記録はまだありません</li>'}
 function renderSettings(){
   $('maps-list').innerHTML=S.maps.map(m=>`<li><b>${m.name}</b> <span class="meta">(${m.image})</span>${m.id!==1?` <button type="button" data-delmap="${m.id}">削除</button>`:''}</li>`).join('');
-  document.querySelectorAll('[data-delmap]').forEach(b=>b.onclick=async()=>{if(confirm('この地図と区画を削除しますか？')){await api('maps/'+b.dataset.delmap,{method:'DELETE'});S.maps=await api('maps');S.regions=await api('regions');renderAll()}});
-  $('members-list').innerHTML=S.members.map(m=>`<li>${m.name} <button type="button" data-delmem="${m.id}">削除</button></li>`).join('');
-  document.querySelectorAll('[data-delmem]').forEach(b=>b.onclick=async()=>{await api('members/'+b.dataset.delmem,{method:'DELETE'});S.members=await api('members');renderPerson()})}
+  document.querySelectorAll('[data-delmap]').forEach(b=>b.onclick=async()=>{if(confirm('この地図を削除しますか？区画は履歴として残ります')){await api('maps/'+b.dataset.delmap,{method:'DELETE'});S.maps=await api('maps');S.regions=await api('regions');renderAll()}});
+  $('members-list').innerHTML=S.members.map(m=>`<li>${m.name}${m.role==='admin'?' <span class="meta">管理者</span>':''}${m.disabled?' <span class="meta">(停止中)</span>':''}${isAdmin()&&m.id!==S.me.id?` <button type="button" data-dismem="${m.id}">${m.disabled?'再有効化':'停止する'}</button>`:''}</li>`).join('');
+  document.querySelectorAll('[data-dismem]').forEach(b=>b.onclick=async()=>{const m=S.members.find(x=>x.id==b.dataset.dismem);await api('members/'+b.dataset.dismem+'/disabled',{body:{disabled:!m.disabled}});S.members=await api('members');renderSettings()});
+  if(isAdmin())api('admin/invites').then(vs=>{$('invites-list').innerHTML=vs.map(v=>`<li><code>${v.code}</code> <span class="meta">${v.used_at?'使用済み':'〜'+v.expires_at.slice(0,10)}</span></li>`).join('')||'<li class="meta">未発行</li>'}).catch(()=>{});
+  api('settings').then(st=>{const f=$('farm-form');f.lat.value=st.farm_lat||'';f.lon.value=st.farm_lon||'';S.farm=st}).catch(()=>{})}
 function refreshMapSelect(){$('map-choice').hidden=S.maps.length<2;$('map-select').innerHTML=S.maps.map(m=>`<option value="${m.id}" ${m.id===S.mapId?'selected':''}>${m.name}</option>`).join('')}
-function renderPerson(){const sel=$('person');const keep=S.person||localStorage.getItem('person');sel.innerHTML=S.members.map(m=>`<option ${m.name===keep?'selected':''}>${m.name}</option>`).join('');S.person=sel.value||S.members[0]?.name}
+function renderPerson(){const me=S.me;if(!me)return;S.person=me.name;$('person-name').textContent=me.name;$('person-badge').textContent=me.role==='admin'?'管理者':''}
 // ---------- router ----------
 const PAGES=['home','areas','detail','work','equipment','settings'];
 function route(){saving=false;const wb=$('work-save');if(wb)wb.disabled=false;let h=location.hash.slice(1)||'home';if(h.startsWith('detail/')){S.sel=+h.split('/')[1]||S.sel;h='detail'}
@@ -226,5 +230,138 @@ async function boot(){await load();
   document.querySelectorAll('a.button,nav a').forEach(a=>a.addEventListener('click',()=>{setTimeout(()=>{const h=location.hash.slice(1).split('/')[0]||'home';const t=document.querySelector('#'+h+' h1[tabindex]');if(t)t.focus({preventScroll:true})},50)}));
   $('skip-main').addEventListener('click',e=>{e.preventDefault();const t=document.querySelector('section:not([hidden]) h1[tabindex]');if(t){t.focus();t.scrollIntoView({block:'start'})}});
   window.addEventListener('hashchange',route);
-  renderAll();route()}
-boot().catch(e=>{document.body.insertAdjacentHTML('beforeend','<p style="padding:2rem;color:#8b241b">読み込みに失敗しました: '+e.message+'</p>')})
+  renderAll();route();renderCalendar();renderComms();renderPending();applyViewMode()}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---------- auth ----------
+const isAdmin=()=>S.me&&S.me.role==='admin';
+function showLogin(){$('login-screen').hidden=false;$('app-shell').hidden=true}
+function showApp(){$('login-screen').hidden=true;$('app-shell').hidden=false}
+async function initAuth(){
+  const st=await fetch('/api/setup-state').then(r=>r.json());
+  $('setup-form').hidden=!st.needs_admin_setup;
+  $('login-form').hidden=st.needs_admin_setup;
+  try{S.me=await api('me')}catch{S.me=null}
+  if(S.me){showApp();return true}
+  showLogin();return false}
+function bindAuth(){
+  $('setup-form').onsubmit=async ev=>{ev.preventDefault();const f=ev.target;
+    try{await api('setup-admin',{body:{name:f.name.value,login_id:f.login_id.value,password:f.password.value}});location.reload()}
+    catch(e){feedback($('login-feedback'),e.message,1)}};
+  $('login-form').onsubmit=async ev=>{ev.preventDefault();const f=ev.target;
+    try{await api('login',{body:{login_id:f.login_id.value,password:f.password.value}});location.reload()}
+    catch(e){feedback($('login-feedback'),e.message,1)}};
+  $('register-form').onsubmit=async ev=>{ev.preventDefault();const f=ev.target;
+    try{await api('register',{body:{code:f.code.value,name:f.name.value,login_id:f.login_id.value,password:f.password.value}});location.reload()}
+    catch(e){feedback($('login-feedback'),e.message,1)}};
+  $('logout-btn').onclick=async()=>{await api('logout');location.reload()}}
+// ---------- comms ----------
+function msgLine(m){const mine=S.me&&m.author_id===S.me.id;
+  return `<li class="chat-item${mine?' mine':''}${m.urgent?' urgent':''}"><span class="meta">${esc(m.author)||'—'} · ${(m.created_at||'').slice(5,16).replace('T',' ')}</span>${m.urgent?' <span class="pill status-question">要確認</span>':''}<br><span class="bubble">${esc(m.body)}</span></li>`}
+async function renderComms(){const el=$('comms-list');if(!el)return;
+  try{const d=await api('messages');
+    el.innerHTML=d.messages.length?d.messages.map(msgLine).join(''):'<li class="meta">連絡はまだありません</li>';
+    $('comms-unread').textContent=d.unread?`未読 ${d.unread}`:'';
+    el.scrollTop=el.scrollHeight;
+    api('messages/read',{body:{scope:'home'}})}catch(e){el.innerHTML='<li class="meta">連絡を読めません</li>'}}
+async function renderRComms(){const el=$('rcomms-list');if(!el||!S.sel)return;
+  try{const d=await api('messages?region_id='+S.sel);
+    el.innerHTML=d.messages.length?d.messages.map(msgLine).join(''):'<li class="meta">この区画の連絡はまだありません</li>';
+    $('rcomms-unread').textContent=d.unread?`未読 ${d.unread}`:'';
+    el.scrollTop=el.scrollHeight;
+    api('messages/read',{body:{scope:'region:'+S.sel}})}catch(e){el.innerHTML='<li class="meta">連絡を読めません</li>'}}
+// ---------- pending review ----------
+function entityLabel(k){return{work_log:'作業記録',crop:'作付け',maintenance_log:'点検記録'}[k]||k}
+async function renderPending(){const card=$('pending-card');if(!card||!isAdmin())return;
+  const d=await api('review/pending').catch(()=>null);if(!d)return;
+  const items=[];for(const k of['work_log','crop','maintenance_log'])d[k].forEach(r=>items.push({k,...r}));
+  items.sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''));
+  card.hidden=!items.length;$('pending-count').textContent=items.length?items.length+'件':'';
+  $('pending-list').innerHTML=items.map(it=>{
+    const desc=it.k==='work_log'?`${it.work_type} ${it.date}`:it.k==='crop'?`${it.name}`:`${it.work_content||''} ${it.date}`;
+    return `<li>${statusPill(it.status)} <b>${entityLabel(it.k)}</b> ${desc} <span class="meta">by ${it.author||'—'}</span><br>
+      <button type="button" data-ok="${it.k}:${it.id}">承認</button>
+      <input class="rev-note" data-note="${it.k}:${it.id}" placeholder="メモ" maxlength="120">
+      <button type="button" data-rej="${it.k}:${it.id}">差し戻し</button>
+      <button type="button" data-ask="${it.k}:${it.id}">回答を求める</button></li>`}).join('');
+  const act=async(btn,action)=>{const[k,id]=btn.dataset[action==='ok'?'ok':action==='reject'?'rej':'ask'].split(':');
+    const note=document.querySelector(`[data-note="${k}:${id}"]`)?.value||null;
+    await api('review',{body:{kind:k,id:+id,action,note}});S.logs=await api('work-logs');renderPending();renderRecent()};
+  document.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>act(b,'ok'));
+  document.querySelectorAll('[data-rej]').forEach(b=>b.onclick=()=>act(b,'reject'));
+  document.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>act(b,'question'))}
+// ---------- calendar ----------
+let calCursor=new Date();
+const WMO={0:'☀️',1:'🌤',2:'⛅',3:'☁️',45:'🌫',48:'🌫',51:'🌦',53:'🌦',55:'🌦',61:'🌧',63:'🌧',65:'🌧',66:'🌧',67:'🌧',71:'🌨',73:'🌨',75:'🌨',77:'🌨',80:'🌦',81:'🌦',82:'🌦',85:'🌨',86:'🌨',95:'⛈',96:'⛈',99:'⛈'};
+async function fetchWeather(lat,lon,start,end){
+  const t=today();let out={};
+  try{
+    if(start<=t){const r=await fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}&start_date=${start}&end_date=${end<t?end:t}&daily=weathercode,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo`).then(r=>r.json());
+      (r.daily?.time||[]).forEach((d,i)=>out[d]={code:r.daily.weathercode[i],max:r.daily.temperature_2m_max[i],min:r.daily.temperature_2m_min[i]})}
+    if(end>=t){const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&start_date=${t>start?t:start}&end_date=${end}&daily=weathercode,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo`).then(r=>r.json());
+      (r.daily?.time||[]).forEach((d,i)=>out[d]={code:r.daily.weathercode[i],max:r.daily.temperature_2m_max[i],min:r.daily.temperature_2m_min[i]})}
+  }catch(e){}
+  return out}
+let calWeather={};
+async function renderCalendar(){const grid=$('cal-grid');if(!grid)return;
+  const y=calCursor.getFullYear(),mo=calCursor.getMonth();
+  const month=`${y}-${String(mo+1).padStart(2,'0')}`;
+  $('cal-month').textContent=`${y}年${mo+1}月`;
+  const data=await api('calendar?month='+month).catch(()=>({days:{}}));
+  const first=new Date(y,mo,1),lastD=new Date(y,mo+1,0);
+  let st=S.farm;if(!st){try{st=await api('settings');S.farm=st}catch{st={}}}
+  $('cal-weather-note').hidden=!!(st&&st.farm_lat&&st.farm_lon);
+  if(st&&st.farm_lat&&st.farm_lon){
+    calWeather=await fetchWeather(st.farm_lat,st.farm_lon,`${month}-01`,lastD.toLocaleDateString('sv'))}else calWeather={};
+  const heads=['日','月','火','水','木','金','土'];
+  let html=heads.map((h,i)=>`<div class="cal-head${i===0?' sun':i===6?' sat':''}">${h}</div>`).join('');
+  for(let i=0;i<first.getDay();i++)html+='<div class="cal-cell empty"></div>';
+  for(let d=1;d<=lastD.getDate();d++){
+    const ds=`${month}-${String(d).padStart(2,'0')}`;
+    const day=data.days[ds]||{logs:[],prev:[]},w=calWeather[ds];
+    html+=`<button type="button" class="cal-cell${ds===today()?' today':''}" data-day="${ds}">
+      <span class="cal-num">${d}</span>
+      <span class="cal-w">${w?`${WMO[w.code]||''}<small>${w.max!=null?Math.round(w.max)+'°':''}</small>`:''}</span>
+      ${day.logs.length?`<span class="cal-dot" title="記録${day.logs.length}件"></span>`:''}
+      ${day.prev.length?`<span class="cal-prev" title="過去の記録">↺</span>`:''}
+    </button>`}
+  grid.innerHTML=html;
+  grid.querySelectorAll('[data-day]').forEach(c=>c.onclick=()=>showCalDay(c.dataset.day,data.days[c.dataset.day]||{logs:[],prev:[]}))}
+function showCalDay(ds,day){const el=$('cal-day');el.hidden=false;
+  const w=calWeather[ds];
+  el.innerHTML=`<div class="row"><h3>${ds.slice(5).replace('-','/')}（${['日','月','火','水','木','金','土'][new Date(ds+'T00:00:00').getDay()]}）</h3>
+    <span class="cal-w big">${w?`${WMO[w.code]||''} ${w.min!=null?Math.round(w.min):'—'}° / ${w.max!=null?Math.round(w.max):'—'}°`:''}</span></div>
+    ${day.logs.length?`<h4>この日の記録</h4><ul class="clean mini-logs">${day.logs.map(l=>`<li><b>${l.work_type}</b> <span class="meta">${l.region||''} · ${l.author||''}</span>${l.memo?'<br>'+l.memo:''}</li>`).join('')}</ul>`:'<p class="meta">この日の記録はありません</p>'}
+    ${day.prev.length?`<h4>去年以前のこの時期</h4><ul class="clean mini-logs">${day.prev.map(l=>`<li><span class="meta">${l.date} · ${l.author||''}</span><br><b>${l.work_type}</b> <span class="meta">${l.region||''}</span>${l.memo?'<br>'+l.memo:''}</li>`).join('')}</ul>`:''}`}
+// ---------- view mode (PC: non-admin はビューモード) ----------
+function applyViewMode(){
+  if(isAdmin())return;
+  const wide=matchMedia('(min-width: 900px)').matches;
+  document.body.classList.toggle('view-only',wide);
+  if(wide){
+    ['draw-toggle','work-delete','machine-form','maintenance-form','image-form','member-form','invite-wrap','pw-form'].forEach(id=>{const el=$(id);if(el)el.style.display='none'});
+    document.querySelectorAll('.presets').forEach(e=>e.style.display='none');
+    document.querySelectorAll('[data-end],[data-edit]').forEach(e=>e.style.display='none');
+    const add=$('home-add');if(add)add.textContent='作業の記録はスマホから'}}
+// ---------- extra form bindings ----------
+function bindExtra(){
+  $('comms-form').onsubmit=async ev=>{ev.preventDefault();const f=ev.target;
+    await api('messages',{body:{body:f.body.value,urgent:f.urgent.checked?1:0}});f.reset();renderComms()};
+  $('rcomms-form').onsubmit=async ev=>{ev.preventDefault();const f=ev.target;
+    await api('messages',{body:{body:f.body.value,region_id:S.sel,audience:f.audience.value,urgent:f.urgent.checked?1:0}});f.reset();renderRComms()};
+  $('cal-prev').onclick=()=>{calCursor=new Date(calCursor.getFullYear(),calCursor.getMonth()-1,1);$('cal-day').hidden=true;renderCalendar()};
+  $('cal-next').onclick=()=>{calCursor=new Date(calCursor.getFullYear(),calCursor.getMonth()+1,1);$('cal-day').hidden=true;renderCalendar()};
+  $('farm-form').onsubmit=async ev=>{ev.preventDefault();const f=ev.target;
+    try{await api('settings',{method:'PUT',body:{farm_lat:f.lat.value||null,farm_lon:f.lon.value||null}});S.farm={farm_lat:f.lat.value,farm_lon:f.lon.value};feedback($('farm-feedback'),'保存しました')}catch(e){feedback($('farm-feedback'),e.message,1)}};
+  $('invite-btn').onclick=async()=>{const r=await api('admin/invites',{body:{}});feedback($('farm-feedback'),`招待コード: ${r.code}`);renderSettings()};
+  $('pw-form').onsubmit=async ev=>{ev.preventDefault();const f=ev.target;
+    try{await api('me/password',{body:{old:f.old.value,new:f.new.value}});f.reset();feedback($('pw-feedback'),'変更しました')}catch(e){feedback($('pw-feedback'),e.message,1)}}}
+// ---------- patched renderDetail to include comms ----------
+const _renderDetail=renderDetail;
+renderDetail=function(){_renderDetail();renderRComms()};
+
+(async()=>{
+  bindAuth();
+  if(await initAuth()){boot2()}
+})();
+async function boot2(){bindExtra();await boot()}
