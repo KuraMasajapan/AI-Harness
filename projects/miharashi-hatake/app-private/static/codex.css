@@ -230,3 +230,4 @@
 .rev-note{max-width:9rem;font-size:.85rem}
 /* view-only */
 body.view-only [data-edit],body.view-only [data-end]{display:none}
+.cal-w.est{opacity:.45}

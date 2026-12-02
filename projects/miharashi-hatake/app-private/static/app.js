@@ -309,6 +309,13 @@ async function fetchWeather(lat,lon,start,end){
       const a=await fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}&start_date=${start}&end_date=${end}&daily=weathercode,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo`).then(r=>r.json());
       (a.daily?.time||[]).forEach((d,i)=>out[d]={code:a.daily.weathercode[i],max:a.daily.temperature_2m_max[i],min:a.daily.temperature_2m_min[i]})
     }
+    // fill remaining days (beyond forecast range) with last year's same-day weather, marked as estimate
+    const missing=[];for(let d=new Date(start+'T00:00:00');d<=new Date(end+'T00:00:00');d.setDate(d.getDate()+1)){
+      const ds=d.toLocaleDateString('sv');if(!out[ds])missing.push(ds)}
+    if(missing.length){
+      const ys=missing[0].replace(/^\d{4}/,m=>String(+m-1)),ye=missing[missing.length-1].replace(/^\d{4}/,m=>String(+m-1));
+      const a=await fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}&start_date=${ys}&end_date=${ye}&daily=weathercode,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo`).then(r=>r.json());
+      (a.daily?.time||[]).forEach((d,i)=>{const ds=d.replace(/^\d{4}/,m=>String(+m+1));out[ds]={code:a.daily.weathercode[i],max:a.daily.temperature_2m_max[i],min:a.daily.temperature_2m_min[i],est:1}})}
   }catch(e){}
   return out}
 let calWeather={};
@@ -330,7 +337,7 @@ async function renderCalendar(){const grid=$('cal-grid');if(!grid)return;
     const day=data.days[ds]||{logs:[],prev:[]},w=calWeather[ds];
     html+=`<button type="button" class="cal-cell${ds===today()?' today':''}" data-day="${ds}">
       <span class="cal-num">${d}</span>
-      <span class="cal-w">${w?`${WMO[w.code]||''}<small>${w.max!=null?Math.round(w.max)+'°':''}</small>`:''}</span>
+      <span class="cal-w${w&&w.est?' est':''}"${w&&w.est?' title="昨年同日の実績（目安）"':''}>${w?`${WMO[w.code]||''}<small>${w.max!=null?Math.round(w.max)+'°':''}</small>`:''}</span>
       ${day.logs.length?`<span class="cal-dot" title="記録${day.logs.length}件"></span>`:''}
       ${day.prev.length?`<span class="cal-prev" title="過去の記録">↺</span>`:''}
     </button>`}
@@ -339,7 +346,7 @@ async function renderCalendar(){const grid=$('cal-grid');if(!grid)return;
 function showCalDay(ds,day){const el=$('cal-day');el.hidden=false;
   const w=calWeather[ds];
   el.innerHTML=`<div class="row"><h3>${ds.slice(5).replace('-','/')}（${['日','月','火','水','木','金','土'][new Date(ds+'T00:00:00').getDay()]}）</h3>
-    <span class="cal-w big">${w?`${WMO[w.code]||''} ${w.min!=null?Math.round(w.min):'—'}° / ${w.max!=null?Math.round(w.max):'—'}°`:''}</span></div>
+    <span class="cal-w big">${w?`${WMO[w.code]||''} ${w.min!=null?Math.round(w.min):'—'}° / ${w.max!=null?Math.round(w.max):'—'}°${w.est?' <small class="meta">（昨年同日の実績）</small>':''}`:''}</span></div>
     ${day.logs.length?`<h4>この日の記録</h4><ul class="clean mini-logs">${day.logs.map(l=>`<li><b>${l.work_type}</b> <span class="meta">${l.region||''} · ${l.author||''}</span>${l.memo?'<br>'+l.memo:''}</li>`).join('')}</ul>`:'<p class="meta">この日の記録はありません</p>'}
     ${day.prev.length?`<h4>去年以前のこの時期</h4><ul class="clean mini-logs">${day.prev.map(l=>`<li><span class="meta">${l.date} · ${l.author||''}</span><br><b>${l.work_type}</b> <span class="meta">${l.region||''}</span>${l.memo?'<br>'+l.memo:''}</li>`).join('')}</ul>`:''}`}
 // ---------- view mode (PC: non-admin はビューモード) ----------
