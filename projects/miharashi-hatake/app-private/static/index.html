@@ -57,6 +57,19 @@
       <p class="muted" id="today-date"></p>
     </header>
     <aside class="caption">左の一覧と俯瞰図から同じ区画を選べます。「今日の記録」では、選んだ区画に作業を記録し、家族や作業者が残した記録を確認できます。</aside>
+    <section class="card stack" aria-labelledby="cal-title" id="calendar-card">
+      <div class="row">
+        <h2 id="cal-title">月間カレンダー</h2>
+        <div class="actions">
+          <button type="button" id="cal-prev" aria-label="前の月">‹</button>
+          <strong id="cal-month"></strong>
+          <button type="button" id="cal-next" aria-label="次の月">›</button>
+        </div>
+      </div>
+      <p class="meta" id="cal-weather-note" hidden>天気を出すには設定画面で農場の緯度・経度を入れてください。</p>
+      <div class="cal-grid" id="cal-grid" role="grid" aria-label="月間カレンダー"></div>
+      <div id="cal-day" class="cal-day" hidden></div>
+    </section>
     <div class="dashboard">
       <section class="card stack" aria-labelledby="finder-title">
         <div class="row"><h2 id="finder-title">区画を探す</h2><span class="meta" id="home-count" role="status"></span></div>
@@ -123,19 +136,6 @@
         </section>
       </div>
     </div>
-    <section class="card stack" aria-labelledby="cal-title" id="calendar-card">
-      <div class="row">
-        <h2 id="cal-title">月間カレンダー</h2>
-        <div class="actions">
-          <button type="button" id="cal-prev" aria-label="前の月">‹</button>
-          <strong id="cal-month"></strong>
-          <button type="button" id="cal-next" aria-label="次の月">›</button>
-        </div>
-      </div>
-      <p class="meta" id="cal-weather-note" hidden>天気を出すには設定画面で農場の緯度・経度を入れてください。</p>
-      <div class="cal-grid" id="cal-grid" role="grid" aria-label="月間カレンダー"></div>
-      <div id="cal-day" class="cal-day" hidden></div>
-    </section>
   </section>
 
   <section class="scene" id="areas" aria-labelledby="areas-title" hidden>
