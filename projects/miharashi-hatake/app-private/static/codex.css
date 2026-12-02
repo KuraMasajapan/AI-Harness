@@ -231,3 +231,8 @@
 /* view-only */
 body.view-only [data-edit],body.view-only [data-end]{display:none}
 .cal-w.est{opacity:.45}
+
+/* calendar day modal */
+#cal-day{position:fixed;inset:0;margin:auto;z-index:40;background:#fffefa;border:1px solid #d8d2ba;border-radius:12px;box-shadow:0 12px 40px rgba(30,40,20,.25);padding:1rem 1.25rem;max-width:26rem;width:min(92vw,26rem);max-height:80vh;overflow-y:auto}
+#cal-day[hidden]{display:none}
+#calendar-card{position:relative}

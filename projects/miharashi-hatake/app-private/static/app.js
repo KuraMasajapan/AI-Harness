@@ -186,7 +186,6 @@ async function boot(){await load();
   $('today-date').textContent=new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'});
   kindSel($('home-kind'),1);kindSel($('areas-kind'),1);
   $('home-search').oninput=renderLists;$('home-kind').onchange=renderLists;$('areas-search').oninput=renderLists;$('areas-kind').onchange=renderLists;
-  $('person').onchange=e=>{S.person=e.target.value;localStorage.setItem('person',S.person)};
   document.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{const d=+b.dataset.zoom;S.zoom=d===0?100:Math.max(100,Math.min(300,S.zoom+d));applyZoom()});
   $('draw-toggle').onclick=toggleDraw;
   // map events after world is built (delegate on container)
@@ -346,9 +345,14 @@ async function renderCalendar(){const grid=$('cal-grid');if(!grid)return;
 function showCalDay(ds,day){const el=$('cal-day');el.hidden=false;
   const w=calWeather[ds];
   el.innerHTML=`<div class="row"><h3>${ds.slice(5).replace('-','/')}（${['日','月','火','水','木','金','土'][new Date(ds+'T00:00:00').getDay()]}）</h3>
-    <span class="cal-w big">${w?`${WMO[w.code]||''} ${w.min!=null?Math.round(w.min):'—'}° / ${w.max!=null?Math.round(w.max):'—'}°${w.est?' <small class="meta">（昨年同日の実績）</small>':''}`:''}</span></div>
+    <button type="button" class="ghost" id="cal-close" aria-label="閉じる">✕</button></div>
+    <div class="row"><span class="cal-w big">${w?`${WMO[w.code]||''} ${w.min!=null?Math.round(w.min):'—'}° / ${w.max!=null?Math.round(w.max):'—'}°${w.est?' <small class="meta">（昨年同日の実績）</small>':''}`:''}</span></div>
     ${day.logs.length?`<h4>この日の記録</h4><ul class="clean mini-logs">${day.logs.map(l=>`<li><b>${l.work_type}</b> <span class="meta">${l.region||''} · ${l.author||''}</span>${l.memo?'<br>'+l.memo:''}</li>`).join('')}</ul>`:'<p class="meta">この日の記録はありません</p>'}
-    ${day.prev.length?`<h4>去年以前のこの時期</h4><ul class="clean mini-logs">${day.prev.map(l=>`<li><span class="meta">${l.date} · ${l.author||''}</span><br><b>${l.work_type}</b> <span class="meta">${l.region||''}</span>${l.memo?'<br>'+l.memo:''}</li>`).join('')}</ul>`:''}`}
+    ${day.prev.length?`<h4>去年以前のこの時期</h4><ul class="clean mini-logs">${day.prev.map(l=>`<li><span class="meta">${l.date} · ${l.author||''}</span><br><b>${l.work_type}</b> <span class="meta">${l.region||''}</span>${l.memo?'<br>'+l.memo:''}</li>`).join('')}</ul>`:''}`;
+  $('cal-close').onclick=()=>{el.hidden=true};
+  el.onkeydown=ev=>{if(ev.key==='Escape')el.hidden=true};
+  el.querySelector('h3')?.setAttribute('tabindex','-1');
+  el.querySelector('h3')?.focus()}
 // ---------- view mode (PC: non-admin はビューモード) ----------
 function applyViewMode(){
   if(isAdmin())return;
