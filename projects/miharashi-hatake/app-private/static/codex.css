@@ -248,3 +248,11 @@ body.view-only [data-edit],body.view-only [data-end]{display:none}
 .lg-est{background:#f3efe0;border:1px dashed #b8ad8a}
 .cal-cell.est{background:#f7f4e8;border-style:dashed;color:#8a8368}
 .cal-cell.est .cal-num{color:#8a8368}
+
+/* calendar modal: near full-screen */
+.cal-modal{width:min(96vw,64rem);max-height:94vh;padding:1.25rem 1.5rem}
+.cal-modal .cal-cell{min-height:4.4rem}
+.cal-modal .cal-num{font-size:1.05rem}
+.cal-modal .cal-w{font-size:1.05rem}
+.cal-modal .cal-w small{font-size:.75rem}
+@media (max-width:700px){.cal-modal .cal-cell{min-height:3.4rem}}
