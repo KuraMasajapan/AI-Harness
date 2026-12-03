@@ -11,7 +11,7 @@
     --focus: #184db5;
     --surface:#fff; --surface2:#fbfaf2; --soft:#eef3e6; --softline:#e5e0cb; --inputline:#78897f;
     --track:#f1eee0; --trackline:#ddd5bb; --bar:#7ea864; --today:#c0392b; --harv:#b8860b;
-    --mybubble:#d9e7c8; --loginbg:#f2f0e4; --muted2:#6b705c;
+    --mybubble:#d9e7c8; --loginbg:#f2f0e4; --muted2:#6b705c; --capink:#34473b; --msgbg:#fff4df;
     --danger: #8b241b;
     font: 100%/1.6 system-ui, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
   }
@@ -70,7 +70,7 @@
   .muted, .meta { color: var(--muted); }
   .meta { font-size: .95rem; }
   .context { font-weight: 700; color: var(--green); }
-  .caption { padding: .8rem 1rem; border-inline-start: 4px solid #718260; border-radius: 0 .5rem .5rem 0; background: var(--wash); color: #34473b; }
+  .caption { padding: .8rem 1rem; border-inline-start: 4px solid #718260; border-radius: 0 .5rem .5rem 0; background: var(--wash); color: var(--capink); }
   .card { min-width: 0; padding: 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: .95rem; box-shadow: 0 2px 4px #24362a09; }
   .dashboard { display: grid; grid-template-columns: minmax(17rem, .95fr) minmax(0, 2.2fr) minmax(19rem, 1.05fr); gap: 1rem; align-items: start; }
   .columns { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
@@ -126,7 +126,7 @@
   .map-label[data-kind="竹やぶ"] { border-style: dashed; }
   .map-label[data-kind="拠点"] { border-radius: .35rem; background: #583a28; }
   .pin-no { font-variant-numeric: tabular-nums; }
-  .map-message { padding: 1rem; background: #fff4df; }
+  .map-message { padding: 1rem; background: var(--msgbg); color: var(--capink); }
   .map-preview { width: min(100%, 375px); margin-inline: auto; border: 1px solid var(--inputline); border-radius: .55rem; overflow: hidden; }
   .mini-logs { display: grid; }
   .mini-logs > li { padding: .7rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
@@ -281,7 +281,7 @@ body.view-only [data-edit],body.view-only [data-end]{display:none}
   --focus:#8ab4ff; --danger:#ff9b85;
   --surface:#1a3026; --surface2:#1a3026; --soft:#1d3629; --softline:#33503f; --inputline:#3f5f4d;
   --track:#1c3327; --trackline:#33503f; --bar:#6fc07e; --today:#ff8a73; --harv:#e0b64f;
-  --mybubble:#2c4d38; --loginbg:#0b1c14;
+  --mybubble:#2c4d38; --loginbg:#0b1c14; --capink:#cfe0d2; --msgbg:#3a2f1a;
 }
 [data-theme="dark"] .card,[data-theme="dark"] .cal-modal,[data-theme="dark"] #cal-day{box-shadow:0 16px 60px rgba(0,0,0,.5)}
 [data-theme="dark"] .cal-modal::before{background:rgba(0,0,0,.55)}
