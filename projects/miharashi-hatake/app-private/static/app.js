@@ -2,7 +2,7 @@ const $=id=>document.getElementById(id);
 // theme (light/dark, persisted)
 const THEME=localStorage.getItem('theme')||'light';
 document.documentElement.dataset.theme=THEME;
-const paintThemeBtn=()=>{const b=$('theme-toggle');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'☀️':'🌙'};
+const paintThemeBtn=()=>{const b=$('theme-toggle');if(b)b.textContent=document.documentElement.dataset.theme==='dark'?'🌙':'☀️'};
 const api=async(p,o)=>{const r=await fetch('/api/'+p,o?{method:o.method||'POST',headers:{'Content-Type':'application/json'},body:o.body?JSON.stringify(o.body):undefined}:undefined);if(r.status===401&&p!=='me'){showLogin();throw new Error('ログインが必要です')}if(!r.ok)throw new Error((await r.json().catch(()=>({}))).detail||r.status);return r.json()};
 const KIND_LABEL={tanbo:'田んぼ',hatake:'畑',takeyabu:'竹やぶ',other:'その他'};
 const PRESETS_BY_KIND={tanbo:['水管理','除草','その他'],hatake:['水やり','除草','その他'],takeyabu:['草刈り','その他'],other:['その他']};
