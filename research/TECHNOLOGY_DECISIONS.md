@@ -16,3 +16,4 @@ AI-Harness環境における外部技術の評価履歴。**REJECTは当環境�
 | 評価日 | 技術・一次資料 | 判断 | 根拠・再評価条件 |
 |---|---|---|---|
 | 2026-12-03 | Granim.js — https://github.com/sarcadass/granim.js | HOLD（一次A・二次B） | MITライセンス、README、package.json確認済み。バージョン2.0.0。取得した最終pushは2022-12-06。単純なグラデーション用途ではCSSで代替可能。画像合成や状態連動表現について具体的な需要が発生し、CSSより明確な優位性が確認された場合に再評価する。無料利用可能。性能未実測。Human直接提供。Grok評価なし。 |
+| 2026-12-03 | Claude Auto-connect — https://support.claude.com/en/articles/15537633-auto-connect-your-organization-s-apps-to-claude / Airtable recgtVrHh8UgVg2H6 | HOLD（一次A・二次B） | Grok：MEDIUM / CONFIRMED / ABSORB・EXPERIMENT。ChatGPT：CONFIRMED。Team/Enterprise向けの集中認証、ID-JAG、IdP管理を公式資料とSupabase・ClickUp資料で確認。個人向け無料運用には不適合。Claude-issued方式は接続先独自の認証条件やMFAを強制しないため権限の過剰付与に注意。既存の個別OAuth、Nango、Access管理と比較し、組織向け認証の具体的需要が発生した場合に模擬ユーザーで権限取消・最小権限・誤認証拒否を検証する。実装未承認。受信2026-12-03 17:42 JST。 |
