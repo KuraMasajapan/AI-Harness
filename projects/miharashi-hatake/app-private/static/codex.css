@@ -306,3 +306,23 @@ body.view-only [data-edit],body.view-only [data-end]{display:none}
 /* theme toggle */
 #theme-toggle{min-width:48px;background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff}
 #theme-toggle:hover{background:rgba(255,255,255,.12)}
+
+/* 区画ポリゴン: 選択グロー + 編集ハンドル (Codex polygon-board design) */
+.parcel-glow{filter:drop-shadow(0 0 14px rgba(255,236,150,.95)) drop-shadow(0 0 4px rgba(217,164,65,.8))}
+.vertex{fill:#fff;stroke:#d9a441;stroke-width:3}
+.vertex.chosen{fill:#d9a441}
+.edge-insert{fill:#fff;stroke:#17629c;stroke-width:2.5;opacity:.85}
+.vis-filter{margin-bottom:.7rem;border:1px solid var(--line,#d8cfae);border-radius:12px;background:var(--cardbg,#fffdf4);padding:.35rem .6rem}
+.vis-filter summary{cursor:pointer;font-weight:700;font-size:.85rem;padding:.2rem 0}
+.vis-actions{display:flex;gap:.4rem;margin:.3rem 0}
+.vis-actions .ghost{font-size:.75rem;padding:.15rem .55rem}
+.vis-list{display:flex;flex-wrap:wrap;gap:.3rem .9rem;padding:.2rem 0 .45rem}
+.vis-check{display:inline-flex;align-items:center;gap:.3rem;font-size:.82rem;cursor:pointer}
+.vis-sw{display:inline-grid;place-items:center;min-width:1.6rem;height:1.6rem;border:2px solid;border-radius:.45rem;font-weight:800;font-size:.7rem;background:var(--cardbg,#fffdf4)}
+.poly-edit-bar{flex-wrap:wrap;gap:.4rem;padding:.4rem .2rem}
+.poly-edit-bar .actions{display:flex;gap:.4rem;margin-left:auto}
+.chat-item.sys .bubble{background:var(--chipbg,#eef3d8);border:1px dashed var(--line,#c9d4a6);font-size:.85rem}
+[data-theme="dark"] .vertex{fill:#26302a;stroke:#f0c96a}
+[data-theme="dark"] .edge-insert{fill:#26302a;stroke:#7fb3e8}
+[data-theme="dark"] .vis-sw{background:#26302a}
+[data-theme="dark"] .chat-item.sys .bubble{background:#2c3a2e;border-color:#4a5d44}

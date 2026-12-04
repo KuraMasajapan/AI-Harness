@@ -8,7 +8,10 @@ const KIND_LABEL={tanbo:'田んぼ',hatake:'畑',takeyabu:'竹やぶ',other:'そ
 const PRESETS_BY_KIND={tanbo:['水管理','除草','その他'],hatake:['水やり','除草','その他'],takeyabu:['草刈り','その他'],other:['その他']};
 const PRESETS=r=>PRESETS_BY_KIND[r?.kind]||['その他'];
 const WORK_TYPES=['植付け','圃場整備','水管理','水やり','除草','施肥','防除','収穫','草刈り','その他'];
-let S={maps:[],regions:[],crops:[],logs:[],members:[],equipment:[],maintenance:[],mapId:1,sel:null,zoom:100,editLog:null,drawing:false,verts:[],imgTok:0};
+let S={maps:[],regions:[],crops:[],logs:[],members:[],equipment:[],maintenance:[],mapId:1,sel:null,zoom:100,editLog:null,drawing:false,verts:[],imgTok:0,vis:null,polyEdit:null,drag:null};
+const PALETTE=['#66682a','#17629c','#b85b08','#725391','#14724a','#805538','#a92e52','#177c8b','#688309','#505b64','#75435f','#3b6592','#855b12','#4e764f'];
+const regionColor=r=>PALETTE[S.regions.indexOf(r)%PALETTE.length];
+const rgba=(hex,a)=>{const n=parseInt(hex.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
 const today=()=>new Date().toLocaleDateString('sv');
 const regionNo=r=>String(S.regions.indexOf(r)+1).padStart(2,'0');
 const regionCrops=rid=>S.crops.filter(c=>c.region_id===rid);
@@ -31,12 +34,14 @@ function buildMap(){const w=$('map-world');w.innerHTML='';const mp=currentMap();
     svg.setAttribute('viewBox',`0 0 ${img.naturalWidth} ${img.naturalHeight}`);
     svg.style.cssText='position:absolute;inset:0;width:100%;height:100%';
     w.appendChild(svg);
-    S.regions.filter(r=>r.map_id===mp.id).forEach(r=>{
+    S.regions.filter(r=>r.map_id===mp.id&&(!S.vis||S.vis.has(r.id))).forEach(r=>{
       const p=document.createElementNS('http://www.w3.org/2000/svg','polygon');
       p.setAttribute('points',r.polygon.map(pt=>pt.join(',')).join(' '));
-      const hl=S.sel===r.id;
-      p.setAttribute('fill',hl?'rgba(255,225,122,.45)':'rgba(249,245,195,.15)');
-      p.setAttribute('stroke',hl?'#d9a441':'rgba(255,255,255,.7)');p.setAttribute('stroke-width','3');
+      const hl=S.sel===r.id,col=regionColor(r);
+      p.setAttribute('fill',hl?'rgba(255,243,172,.4)':rgba(col,.22));
+      p.setAttribute('stroke',hl?'#fff3ac':col);p.setAttribute('stroke-width',hl?'7':'3.4');
+      p.setAttribute('vector-effect','non-scaling-stroke');
+      if(hl)p.classList.add('parcel-glow');
       p.style.cursor='pointer';p.onclick=e=>{e.stopPropagation();S.sel=r.id;renderSel();buildMap();renderLists()}
       svg.appendChild(p);
       const cx=r.polygon.reduce((a,pt)=>a+pt[0],0)/r.polygon.length,cy=r.polygon.reduce((a,pt)=>a+pt[1],0)/r.polygon.length;
@@ -44,6 +49,7 @@ function buildMap(){const w=$('map-world');w.innerHTML='';const mp=currentMap();
       lb.style.left=(cx/img.naturalWidth*100)+'%';lb.style.top=(cy/img.naturalHeight*100)+'%';
       lb.setAttribute('aria-pressed',hl?'true':'false');lb.innerHTML=`<span class="number">${regionNo(r)}</span> <span class="pin-name">${r.name}</span>`;
       lb.onclick=()=>{S.sel=r.id;renderSel();buildMap();renderLists()};w.appendChild(lb);});
+    if(S.polyEdit)drawEditOverlay(svg);
     // 拠点ラベル(地図の北側中央に固定表示)
     if(mp.id===1){const hb=document.createElement('button');hb.className='map-label';hb.dataset.kind='拠点';hb.style.left='50%';hb.style.top='9%';hb.innerHTML='⌂ 機具台帳';hb.onclick=()=>location.hash='#equipment';w.appendChild(hb)}
   };
@@ -53,7 +59,7 @@ function applyZoom(){$('map-world').style.width=S.zoom+'%';$('zoom-value').textC
 // ---------- lists ----------
 function rowFor(r,goto){const li=document.createElement('li');li.dataset.kind=KIND_LABEL[r.kind]||'その他';
   const a=document.createElement('a');a.className='area-row';a.href=goto?'#detail':'#';a.setAttribute('aria-pressed',S.sel===r.id?'true':'false');
-  a.innerHTML=`<span class="number">${regionNo(r)}</span><span class="area-name"><b>${r.name}</b><small>${KIND_LABEL[r.kind]||r.kind}${r.ridge_count?' · 畝'+r.ridge_count+'本':''} · ${stateOf(r)==='未作付け'?'—':stateOf(r)==='休閑中'?'休閑中':cropNames(r)}</small></span><span class="selected-word">選択中</span>${goto?'<span aria-hidden="true">›</span>':''}`;
+  a.innerHTML=`<span class="number" style="border-color:${regionColor(r)};color:${regionColor(r)}">${regionNo(r)}</span><span class="area-name"><b>${r.name}</b><small>${KIND_LABEL[r.kind]||r.kind}${r.ridge_count?' · 畝'+r.ridge_count+'本':''} · ${stateOf(r)==='未作付け'?'—':stateOf(r)==='休閑中'?'休閑中':cropNames(r)}</small></span><span class="selected-word">選択中</span>${goto?'<span aria-hidden="true">›</span>':''}`;
   a.onclick=goto?e=>{e.preventDefault();select(r.id)}:e=>{e.preventDefault();S.sel=r.id;renderSel();buildMap();renderLists()};li.appendChild(a);return li}
 function filtered(q,k){const qs=q.toLowerCase().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65296)).split(/\s+/).filter(Boolean);return S.regions.filter(r=>(!k||r.kind===k)&&(!q||qs.every(w=>(r.name+regionNo(r)+regionCrops(r.id).map(c=>c.name).join(' ')+(KIND_LABEL[r.kind]||'')).toLowerCase().includes(w))))}
 function renderLists(){const q1=$('home-search').value.trim(),k1=$('home-kind').value,f1=filtered(q1,k1);
@@ -157,6 +163,60 @@ async function svgDbl(ev){if(!S.drawing||S.verts.length<3)return;ev.preventDefau
   const ridge=parseInt(prompt('畝の数（任意）')||'')||null;
   try{await api('regions',{body:{map_id:S.mapId,name,kind,ridge_count:ridge,polygon:S.verts}});
     S.regions=await api('regions');toggleDraw();renderAll()}catch(e){alert('保存できませんでした: '+e.message)}}
+// ---------- visibility filter ----------
+function renderVisList(){const el=$('vis-list');if(!el)return;
+  el.innerHTML='';
+  S.regions.filter(r=>r.map_id===S.mapId).forEach(r=>{
+    const lb=document.createElement('label');lb.className='check vis-check';
+    const cb=document.createElement('input');cb.type='checkbox';
+    const vis=!S.vis||S.vis.has(r.id);cb.checked=vis;
+    cb.onchange=()=>{if(!S.vis)S.vis=new Set(S.regions.map(x=>x.id));cb.checked?S.vis.add(r.id):S.vis.delete(r.id);buildMap()};
+    const sw=document.createElement('span');sw.className='vis-sw';sw.style.borderColor=regionColor(r);sw.textContent=regionNo(r);
+    lb.append(cb,sw,document.createTextNode(r.name));el.appendChild(lb)})}
+// ---------- polygon edit mode ----------
+function startPolyEdit(){const r=S.regions.find(x=>x.id===S.sel);
+  if(!r){feedback($('home-feedback'),'先に区画を選んでください',1);return}
+  S.polyEdit={rid:r.id,verts:r.polygon.map(p=>[...p]),vi:-1};
+  if(S.drawing)toggleDraw();
+  $('poly-edit-bar').hidden=false;
+  $('poly-edit-toggle').setAttribute('aria-pressed','true');
+  $('draw-hint').textContent=`${r.name}の形を編集中。●をドラッグして調整、確定で保存`;
+  buildMap()}
+function endPolyEdit(){S.polyEdit=null;S.drag=null;$('poly-edit-bar').hidden=true;
+  $('poly-edit-toggle').setAttribute('aria-pressed','false');
+  $('draw-hint').textContent='地図と一覧の番号は同じ区画を示します。家・納屋からは機具台帳を開けます。';
+  buildMap()}
+async function savePolyEdit(){const e=S.polyEdit;if(!e||e.verts.length<3)return;
+  const r=S.regions.find(x=>x.id===e.rid);if(!r)return endPolyEdit();
+  try{await api('regions/'+e.rid,{method:'PUT',body:{map_id:r.map_id,name:r.name,kind:r.kind,ridge_count:r.ridge_count,area_m2:r.area_m2,memo:r.memo,polygon:e.verts.map(p=>[Math.round(p[0]),Math.round(p[1])])}});
+    r.polygon=e.verts.map(p=>[Math.round(p[0]),Math.round(p[1])]);
+    endPolyEdit();feedback($('home-feedback'),'区画の形を保存しました')}
+  catch(err){feedback($('home-feedback'),'保存できませんでした: '+err.message,1)}}
+function drawEditOverlay(svg){const e=S.polyEdit;if(!e)return;
+  const pts=e.verts;
+  const p=document.createElementNS('http://www.w3.org/2000/svg','polygon');
+  p.setAttribute('points',pts.map(pt=>pt.join(',')).join(' '));
+  p.setAttribute('fill','rgba(255,243,172,.25)');p.setAttribute('stroke','#d9a441');p.setAttribute('stroke-width','4');
+  p.setAttribute('vector-effect','non-scaling-stroke');svg.appendChild(p);
+  // midpoint "+" handles to insert vertices
+  pts.forEach((a,i)=>{const b=pts[(i+1)%pts.length];const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
+    const m=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    m.setAttribute('cx',mx);m.setAttribute('cy',my);m.setAttribute('r',8);m.setAttribute('class','edge-insert');
+    m.style.cursor='copy';m.title='クリックで頂点を追加';
+    m.onclick=ev=>{ev.stopPropagation();e.verts.splice(i+1,0,[mx,my]);e.vi=i+1;redrawOverlay()};svg.appendChild(m)});
+  pts.forEach((pt,i)=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx',pt[0]);c.setAttribute('cy',pt[1]);c.setAttribute('r',12);
+    c.setAttribute('class','vertex'+(e.vi===i?' chosen':''));
+    c.style.cursor='move';c.dataset.vertex=i;
+    c.addEventListener('pointerdown',ev=>{ev.preventDefault();ev.stopPropagation();e.vi=i;S.drag={i,svg};c.setPointerCapture?.(ev.pointerId)});
+    c.onclick=ev=>{ev.stopPropagation();e.vi=i;redrawOverlay()};
+    svg.appendChild(c)})}
+function redrawOverlay(){const svg=$('map-world')?.querySelector('svg');if(!svg)return;
+  svg.querySelectorAll('.vertex,.edge-insert,polygon[data-edit]').forEach(n=>{});
+  // simplest: rebuild overlay portion — remove last overlay nodes and redraw
+  buildMap()}
+function mapPointOf(svg,ev){const rct=svg.getBoundingClientRect();
+  return [(ev.clientX-rct.left)/rct.width*svg.viewBox.baseVal.width,(ev.clientY-rct.top)/rct.height*svg.viewBox.baseVal.height]}
 // ---------- equipment / settings ----------
 function renderEquip(){const sel=$('machine-select');const prev=S.equipSel||+sel.value;S.equipSel=null;sel.innerHTML=S.equipment.map(e=>`<option value="${e.id}">${e.name}</option>`).join('')||'<option value="">機具がありません</option>';
   if(prev&&S.equipment.some(x=>x.id===prev))sel.value=prev;
@@ -185,13 +245,23 @@ function route(){saving=false;const wb=$('work-save');if(wb)wb.disabled=false;le
   if(h!=='work'&&h!=='')S.editLog=null;
   if(h==='detail')renderDetail();if(h==='work')renderWorkForm();if(h==='equipment')renderEquip();if(h==='settings')renderSettings();
   window.scrollTo(0,0)}
-function renderAll(){buildMap();applyZoom();renderLists();renderSel();renderRecent()}
+function renderAll(){buildMap();applyZoom();renderLists();renderSel();renderRecent();renderVisList()}
 async function boot(){await load();
   $('today-date').textContent=new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'});
   kindSel($('home-kind'),1);kindSel($('areas-kind'),1);
   $('home-search').oninput=renderLists;$('home-kind').onchange=renderLists;$('areas-search').oninput=renderLists;$('areas-kind').onchange=renderLists;
   document.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{const d=+b.dataset.zoom;S.zoom=d===0?100:Math.max(100,Math.min(300,S.zoom+d));applyZoom()});
   $('draw-toggle').onclick=toggleDraw;
+  $('poly-edit-toggle').onclick=()=>S.polyEdit?endPolyEdit():startPolyEdit();
+  $('poly-cancel').onclick=endPolyEdit;
+  $('poly-save').onclick=savePolyEdit;
+  $('vertex-delete').onclick=()=>{const e=S.polyEdit;if(e&&e.vi>=0&&e.verts.length>3){e.verts.splice(e.vi,1);e.vi=-1;buildMap()}};
+  $('vis-all').onclick=()=>{S.vis=null;renderVisList();buildMap()};
+  $('vis-none').onclick=()=>{S.vis=new Set();renderVisList();buildMap()};
+  $('map-world').addEventListener('pointermove',e=>{if(!S.drag||!S.polyEdit)return;const svg=S.drag.svg;const[mx,my]=mapPointOf(svg,e);S.polyEdit.verts[S.drag.i]=[mx,my];
+    const poly=svg.querySelector('polygon[fill="rgba(255,243,172,.25)"]');if(poly)poly.setAttribute('points',S.polyEdit.verts.map(pt=>pt.join(',')).join(' '));
+    const c=svg.querySelector(`.vertex[data-vertex="${S.drag.i}"]`);if(c){c.setAttribute('cx',mx);c.setAttribute('cy',my)}});
+  $('map-world').addEventListener('pointerup',()=>{if(S.drag){S.drag=null;buildMap()}});
   // map events after world is built (delegate on container)
   $('map-world').addEventListener('click',e=>{if(S.drawing){const svg=e.currentTarget.querySelector('svg');if(svg)svgClick({currentTarget:svg,clientX:e.clientX,clientY:e.clientY})}});
   $('map-world').addEventListener('dblclick',svgDbl);
@@ -260,7 +330,7 @@ function bindAuth(){
   $('logout-btn').onclick=async()=>{await api('logout');location.reload()}}
 // ---------- comms ----------
 function msgLine(m){const mine=S.me&&m.author_id===S.me.id;
-  return `<li class="chat-item${mine?' mine':''}${m.urgent?' urgent':''}"><span class="meta">${esc(m.author)||'—'} · ${(m.created_at||'').slice(5,16).replace('T',' ')}</span>${m.urgent?' <span class="pill status-question">要確認</span>':''}<br><span class="bubble">${esc(m.body)}</span></li>`}
+  return `<li class="chat-item${mine?' mine':''}${m.urgent?' urgent':''}${m.kind==='system'?' sys':''}"><span class="meta">${esc(m.author)||'—'} · ${(m.created_at||'').slice(5,16).replace('T',' ')}</span>${m.urgent?' <span class="pill status-question">要確認</span>':''}<br><span class="bubble">${esc(m.body)}</span></li>`}
 async function renderComms(){const el=$('comms-list');if(!el)return;
   try{const d=await api('messages');
     el.innerHTML=d.messages.length?d.messages.map(msgLine).join(''):'<li class="meta">連絡はまだありません</li>';
@@ -383,7 +453,7 @@ function applyViewMode(){
   const wide=matchMedia('(min-width: 900px)').matches;
   document.body.classList.toggle('view-only',wide);
   if(wide){
-    ['draw-toggle','work-delete','machine-form','maintenance-form','image-form','member-form','invite-wrap','pw-form'].forEach(id=>{const el=$(id);if(el)el.style.display='none'});
+    ['draw-toggle','poly-edit-toggle','poly-edit-bar','vis-filter','work-delete','machine-form','maintenance-form','image-form','member-form','invite-wrap','pw-form'].forEach(id=>{const el=$(id);if(el)el.style.display='none'});
     document.querySelectorAll('.presets').forEach(e=>e.style.display='none');
     document.querySelectorAll('[data-end],[data-edit]').forEach(e=>e.style.display='none');
     const add=$('home-add');if(add)add.textContent='作業の記録はスマホから'}}

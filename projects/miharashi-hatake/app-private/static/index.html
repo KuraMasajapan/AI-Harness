@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>みはらし畑｜パイロット版</title>
-<link rel="stylesheet" href="codex.css?v=20261202g">
+<link rel="stylesheet" href="codex.css?v=20261204a">
 </head>
 <body>
 <section id="login-screen" hidden>
@@ -100,6 +100,23 @@
             <button type="button" data-zoom="25" aria-label="拡大">＋</button>
             <button type="button" data-zoom="0">全体表示</button>
             <button type="button" id="draw-toggle">✏️ 区画を描く</button>
+            <button type="button" id="poly-edit-toggle">✂️ 形を編集</button>
+          </div>
+        </div>
+        <details class="vis-filter" id="vis-filter">
+          <summary>表示する区画</summary>
+          <div class="vis-actions">
+            <button type="button" id="vis-all" class="ghost">すべて表示</button>
+            <button type="button" id="vis-none" class="ghost">すべて解除</button>
+          </div>
+          <div class="vis-list" id="vis-list"></div>
+        </details>
+        <div class="row poly-edit-bar" id="poly-edit-bar" hidden>
+          <span class="meta">●をドラッグして移動、辺の＋で頂点を追加。●を選ぶと削除できます。</span>
+          <div class="actions">
+            <button type="button" id="vertex-delete">頂点を削除</button>
+            <button type="button" id="poly-cancel">取消</button>
+            <button type="button" id="poly-save" class="primary">確定する</button>
           </div>
         </div>
         <div id="map-scroll" class="map-scroll" tabindex="0" role="region" aria-label="俯瞰図。拡大時は矢印キーで移動">
@@ -134,12 +151,12 @@
           <ol class="clean mini-logs" id="recent"></ol>
         </section>
         <section class="card stack" aria-labelledby="comms-title">
-          <div class="row"><h2 id="comms-title">連絡</h2><span class="meta" id="comms-unread"></span></div>
+          <div class="row"><h2 id="comms-title">作業の伝言板</h2><span class="meta" id="comms-unread"></span></div>
           <div class="chat-scroll" tabindex="0" role="region" aria-label="連絡の履歴">
             <ol class="clean chat" id="comms-list"></ol>
           </div>
           <form id="comms-form" class="chat-form">
-            <input name="body" maxlength="500" placeholder="みんなへの連絡" required>
+            <input name="body" maxlength="500" placeholder="共有したいことを書く" required>
             <label class="check"><input type="checkbox" name="urgent">要確認</label>
             <button class="primary" type="submit">送る</button>
           </form>
@@ -359,6 +376,6 @@
   </section>
 </main>
 </div>
-<script src="app.js?v=20261202g"></script>
+<script src="app.js?v=20261204a"></script>
 </body>
 </html>

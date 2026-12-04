@@ -314,6 +314,10 @@ def add_work_log(b: WorkLog, request: Request):
     lid = ins("INSERT INTO work_log(date,region_id,crop_id,work_type,memo,author,amount,unit,created_at,status) VALUES(?,?,?,?,?,?,?,?,?,?)",
               (b.date, b.region_id, b.crop_id, b.work_type, b.memo, a["name"], b.amount, b.unit, now(), st))
     audit(a["name"], "work_log", lid, "create", {"work_type": b.work_type})
+    rrow = q("SELECT name FROM region WHERE id=?", (b.region_id,))
+    rname = rrow[0]["name"] if rrow else "区画"
+    extra = f"（{b.memo}）" if b.memo else ""
+    post_system_message(f"{a['name']}さんが{rname}で{b.work_type}{extra}", region_id=None)
     return {"id": lid}
 
 @app.put("/api/work-logs/{lid}")
