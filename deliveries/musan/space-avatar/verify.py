@@ -51,8 +51,9 @@ def verify(update):
     wool = find_material(new, "Midnight black wool")
     assert "normalTexture" in wool and "baseColorTexture" in wool["pbrMetallicRoughness"]
     assert all(primitives(new, name) for name in (
-        "Continuous cut wool coat", "Rolled shawl collar", "Draped swallowtail -1",
-        "Draped swallowtail +1", "Draped service towel",
+        "Fitted wool coat half -1", "Fitted wool coat half +1", "Folded shawl collar",
+        "Draped swallowtail -1", "Draped swallowtail +1", "Jacquard vest at back vent",
+        "Draped service towel",
     ))
     assert not any(n.get("name", "").startswith(("Bound tail edge", "Collar turned edge"))
                    for n in new["nodes"])

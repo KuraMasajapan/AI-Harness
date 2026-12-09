@@ -5,13 +5,14 @@ from pathlib import Path
 import bpy
 import numpy as np
 from mathutils import Vector
+from mathutils.kdtree import KDTree
 
 from tailoring import tailor
 
 LATEST = Path(__file__).resolve().parents[1] / "latest"
 SOURCE = LATEST / "models/musan-butler-detail-v12.glb"
 OUTPUT = LATEST / "models/musan-butler-refined.glb"
-PILE_COUNT = 49_000
+PILE_COUNT = 60_000
 
 
 def smooth(a, b, value):
@@ -33,26 +34,23 @@ def deform(points):
     cheek = smooth(.62, .73, z) * (1 - smooth(.85, .94, z)) * (1 - smooth(-.20, -.11, y))
     crown = smooth(.83, 1, z)
     lift = np.where(x < 0, .125, .055)
-    lower_body = smooth(.023, .071, z) * (1 - smooth(.17, .30, z))
-    rear = .80 * (1 - smooth(.065, .195, abs(x))) * lower_body
-    front = (.16 + .56 * np.exp(-(x / .145)**2)) * lower_body
-    hip = smooth(.12, .24, abs(x)) * (1 - smooth(.28, .33, abs(x))) * (1 - smooth(.17, .30, z))
-    leg = (1 - smooth(.095, .205, z)) * (1 - smooth(.26, .33, abs(x)))
-    center = np.copysign(.126, x)
-    radial_x, radial_y = x - center, y + .022
-    radial = np.sqrt((radial_x / .105)**2 + (radial_y / .132)**2)
-    tuck = leg * smooth(.75, 1.5, radial) * smooth(.028, .071, abs(x))
+    lower_body = (1 - smooth(.233, .37, z)) * (1 - smooth(.258, .335, abs(x)))
+    rear = .87 * lower_body
+    front = .52 * lower_body
+    foot = (1 - smooth(.045, .137, z)) * smooth(.06, .225, abs(x))
+    head = smooth(.60, .81, z) * (1 - smooth(.94, 1.04, z))
+    inseam = (1 - smooth(.036, .105, abs(x))) * smooth(.068, .128, z) * (1 - smooth(.132, .234, z))
     crown_round = smooth(.76, .92, z) * (1 - smooth(.92, 1.10, z))
     jowl = smooth(.61, .67, z) * (1 - smooth(.68, .83, z))
-    forward = np.maximum(0, -.086 - y)
-    aft = np.maximum(0, y - .036)
-    y = y + front * (forward - .065 * np.tanh(forward / .065)) - rear * (aft - .048 * np.tanh(aft / .048))
+    forward = np.maximum(0, -.106 - y)
+    rump = (1 - smooth(.042, .110, abs(x))) * smooth(.078, .111, z) * (1 - smooth(.196, .286, z))
+    aft = np.maximum(0, y - (.088 - .105 * rump))
+    y = y + front * (forward - .075 * np.tanh(forward / .075)) - rear * (aft - .052 * np.tanh(aft / .052))
     return np.column_stack((
-        x * (.96 - .08 * waist - .085 * arm + .025 * crown + .015 * cheek - .044 * jowl - .025 * crown_round)
-        - .25 * radial_x * tuck - .035 * np.sign(x) * hip,
-        (y + .022) * (1 - .23 * waist - .035 * arm - .27 * tuck) - .022
-        - .050 * arm * np.where(x < 0, 1, .4),
-        z + lift * arm - .018 * cheek + .020 * crown,
+        x * (.96 - .065 * waist - .085 * arm + .038 * crown + .015 * cheek - .031 * jowl - .014 * crown_round
+             + .047 * head) - .016 * np.sign(x) * foot,
+        y * (1 - .23 * waist - .035 * arm) - .050 * arm * np.where(x < 0, 1, .4),
+        z + lift * arm - .018 * cheek + .020 * crown - .014 * inseam,
     ))
 
 
@@ -89,6 +87,61 @@ def shader(material):
     return next(n for n in material.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
 
 
+def soften_body(body):
+    mesh = body.data
+    points = world_vertices(body)
+    coords, lookup = np.unique(points, axis=0, return_inverse=True)
+    tree = KDTree(len(coords))
+    for i, point in enumerate(coords):
+        tree.insert(point, i)
+    tree.balance()
+    parents = np.arange(len(coords))
+
+    def root(i):
+        while parents[i] != i:
+            parents[i] = parents[parents[i]]
+            i = parents[i]
+        return i
+
+    for i, point in enumerate(coords):
+        for _, j, _ in tree.find_range(point, .00095):
+            if j < i:
+                parents[root(i)] = root(j)
+    _, welded = np.unique([root(i) for i in range(len(coords))], return_inverse=True)
+    lookup = welded[lookup]
+    counts = np.bincount(welded)
+    xyz = np.column_stack([np.bincount(welded, weights=axis) / counts for axis in coords.T])
+    edges = np.asarray([e.vertices[:] for e in mesh.edges])
+    ends = lookup[edges]
+    pairs = np.unique(np.concatenate((ends, ends[:, ::-1])), axis=0)
+    src, dst = pairs.T
+    count = np.bincount(src, minlength=len(xyz))[:, None]
+    x, y, z = xyz.T
+    rim = np.sqrt((x / .193)**2 + ((z - .751) / .145)**2)
+    face_rim = smooth(.71, .94, rim) * (1 - smooth(1.03, 1.21, rim)) * (1 - smooth(-.158, -.070, y))
+    lower = (1 - smooth(.249, .339, z)) * (1 - smooth(.27, .32, abs(x)))
+    strength = np.maximum(face_rim, lower)[:, None]
+    for factor in [.49, -.44] * 14:
+        total = np.column_stack([np.bincount(src, weights=axis[dst], minlength=len(xyz)) for axis in xyz.T])
+        xyz = xyz + (total / np.maximum(count, 1) - xyz) * strength * factor
+    set_world_vertices(body, xyz[lookup])
+    mesh.calc_loop_triangles()
+    triangles = lookup[np.asarray([t.vertices[:] for t in mesh.loop_triangles])]
+    pos = xyz[triangles]
+    areas = np.cross(pos[:, 1] - pos[:, 0], pos[:, 2] - pos[:, 0])
+    sums = np.zeros_like(xyz)
+    for col in triangles.T:
+        np.add.at(sums, col, areas)
+    welded = sums[lookup]
+    welded /= np.maximum(np.linalg.norm(welded, axis=1, keepdims=True), 1e-10)
+    normals = np.array([n.vector[:] for n in mesh.corner_normals])
+    ids = np.asarray([loop.vertex_index for loop in mesh.loops])
+    blend = strength[lookup[ids]]
+    normals = normals * (1 - blend) + welded[ids] * blend
+    normals /= np.maximum(np.linalg.norm(normals, axis=1, keepdims=True), 1e-10)
+    mesh.normals_split_custom_set(normals.tolist())
+
+
 def plush(body):
     mesh = body.data
     attr = mesh.color_attributes.active_color
@@ -106,8 +159,8 @@ def plush(body):
     edge = np.sqrt((x / .193)**2 + ((z - .751) / .145)**2)
     skin_tone = np.array([1., .75, .445])
     cheek_tone = np.array([1., .285, .19])
-    fur_tone = np.array([.88, .545, .268])
-    t = smooth(.75, 1.02, edge)[:, None] * .88
+    fur_tone = np.array([.88, .60, .345])
+    t = smooth(.69, .96, edge)[:, None]
     colored = skin_tone + blush[:, None] * (cheek_tone - skin_tone)
     c[skin, :3] = (colored * (1 - t) + fur_tone * t)[skin]
     c[~skin, :3] = 1
@@ -119,17 +172,20 @@ def plush(body):
         for mix in (n for n in material.node_tree.nodes if n.type == "MIX"):
             mix.inputs[7].default_value = (*fur_tone, 1)
         node.inputs["Metallic"].default_value = 0
-        node.inputs["Sheen Weight"].default_value = .23
+        node.inputs["Sheen Weight"].default_value = .26
         node.inputs["Sheen Tint"].default_value = (.32, .20, .10, 1)
         node.inputs["Sheen Roughness"].default_value = .83
     skin_material = mesh.materials[0]
+    fibre = shader(bpy.data.materials["Matte cream fibre"])
+    fibre.inputs["Emission Color"].default_value = (*fur_tone, 1)
+    fibre.inputs["Emission Strength"].default_value = .22
     fur = mesh.materials[1]
     fur_normal = next(n for n in fur.node_tree.nodes if n.type == "TEX_IMAGE")
     graph = skin_material.node_tree
     tex = graph.nodes.new("ShaderNodeTexImage")
     tex.image = fur_normal.image
     normal = graph.nodes.new("ShaderNodeNormalMap")
-    normal.inputs["Strength"].default_value = .34
+    normal.inputs["Strength"].default_value = .26
     graph.links.new(tex.outputs["Color"], normal.inputs["Color"])
     graph.links.new(normal.outputs["Normal"], shader(skin_material).inputs["Normal"])
 
@@ -147,10 +203,10 @@ def groom(body, original):
     x, y, z = center.T
     skin = np.asarray([t.material_index == 0 for t in mesh.loop_triangles])
     face_radius = np.sqrt((x / .194)**2 + ((z - .750) / .146)**2)
-    rim = np.where(skin, .48 * smooth(.85, 1.01, face_radius), 1.)
-    legs = smooth(.013, .042, z) * (1 - smooth(.235, .335, z))
+    rim = np.where(skin, .90 * smooth(.77, 1.005, face_radius), 1.)
+    legs = smooth(.002, .017, z) * (1 - smooth(.235, .335, z))
     hands = smooth(.277, .345, abs(x)) * (1 - smooth(.423, .518, z))
-    visible = np.maximum.reduce([smooth(.609, .680, z), .80 * legs, .70 * hands])
+    visible = np.maximum.reduce([smooth(.585, .652, z), 1.28 * legs, .55 * hands])
     area = np.linalg.norm(np.cross(triangle[:, 1] - triangle[:, 0], triangle[:, 2] - triangle[:, 0]), axis=1)
     probabilities = area * visible * rim
     rng = np.random.default_rng(17)
@@ -165,12 +221,13 @@ def groom(body, original):
     normal /= np.maximum(np.linalg.norm(normal, axis=1, keepdims=True), 1e-8)
     direction = np.cross(normal, rng.normal(size=(count, 3)))
     direction /= np.maximum(np.linalg.norm(direction, axis=1, keepdims=True), 1e-8)
-    length = rng.uniform(.0018, .0038, (count, 1))
-    width = rng.uniform(.00024, .00057, (count, 1))
+    length = rng.uniform(.0048, .0086, (count, 1))
+    length *= np.where(skin[selected], .45 + .55 * rim[selected], 1.)[:, None]
+    width = rng.uniform(.00031, .00064, (count, 1))
     tangent = np.cross(direction, normal)
-    pile = np.stack((roots - width * direction - normal * .00055,
-                     roots + width * direction - normal * .00055,
-                     roots + length * (.62 * normal + .79 * tangent)), axis=1)
+    pile = np.stack((roots - width * direction - normal * .00165,
+                     roots + width * direction - normal * .00165,
+                     roots + length * (.79 * normal + .61 * tangent)), axis=1)
     fibre_mesh = bpy.data.meshes.new(name)
     fibre_mesh.from_pydata(pile.reshape(-1, 3).tolist(), [], np.arange(3 * count).reshape(-1, 3).tolist())
     fibre_mesh.materials.append(material)
@@ -217,7 +274,7 @@ def soften_accessories():
                 x, y, z = xyz.T
                 slope = smooth(.531, .620, z)
                 x *= 1 - .36 * slope
-                z -= .036 * slope * smooth(.20, .31, abs(x))
+                z -= .027 * slope * smooth(.20, .31, abs(x))
                 z += .023 * slope * (1 - smooth(.19, .30, abs(x)))
                 set_world_vertices(obj, xyz)
                 for uv in obj.data.uv_layers.active.data:
@@ -233,6 +290,7 @@ def build(output):
     for obj in list(bpy.context.scene.objects):
         if obj.type == "MESH" and "towel" not in obj.name.lower() and not obj.name.startswith("Short plush"):
             set_world_vertices(obj, world_vertices(obj), deform)
+    soften_body(body)
     plush(body)
     groom(body, bpy.data.objects["Short plush silhouette fibres"])
     expression(body)
