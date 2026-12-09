@@ -1,0 +1,62 @@
+{
+  "source_room_sha256": "f9d2ec80f048ff5655f01241d64be1600f9c24a9e86827ae88fbb719e05dcc88",
+  "files": {
+    "models/kitchen-study-props.glb": {
+      "bytes": 8083692,
+      "sha256": "f0d7c0dedf7f88e5d58a50804ea4bb2ea5060ec58d9f9cb9ef0820b262dc02fb"
+    },
+    "previews/back-wall-detail.jpg": {
+      "bytes": 169953,
+      "sha256": "0eb7a2502e769ff42312986b75059ebfeb1f719e5b328fd7f560b30849697def"
+    },
+    "previews/bed-tea-corner.jpg": {
+      "bytes": 162009,
+      "sha256": "c26e9701c9cd95472ce470fd4980c512bc86412db78a81d445d1d8c0b7551e36"
+    },
+    "previews/desk-detail.jpg": {
+      "bytes": 151878,
+      "sha256": "05393eaa16fef593f345a03ac38396818d84be9fef45c3d8955ad666a8937ab1"
+    },
+    "previews/evening-interior.jpg": {
+      "bytes": 186641,
+      "sha256": "4e7424138e6414912d428f710dc966c66e7b513d62b0c60e7a51eea38eaab44f"
+    },
+    "previews/floor-clearance.jpg": {
+      "bytes": 147272,
+      "sha256": "231e6471cb3751df2e062589189cbe6dad0a54816191fb4b42e41b80fde32b39"
+    },
+    "previews/interior.jpg": {
+      "bytes": 152078,
+      "sha256": "2194598df43c1fba9021dbee4c07c8a8d480f6a8e62497de5920ebbd2b1a5cf9"
+    },
+    "previews/kitchen-detail.jpg": {
+      "bytes": 161428,
+      "sha256": "dcfcfe18a7d2509b8732ad3d4572be02985b579223cc79cbdaf8b0887b4af039"
+    },
+    "previews/musan-scale.jpg": {
+      "bytes": 156591,
+      "sha256": "453c7d026caa634388ca48dffe60f95fae4619d63cf79724a7bee05e4e8cb2c6"
+    },
+    "previews/study-detail.jpg": {
+      "bytes": 177902,
+      "sha256": "fef8952e8de90181c1c41631b1de288a81ae5730629995cfcbbef599b2d0e83c"
+    },
+    "previews/wide-room.jpg": {
+      "bytes": 152940,
+      "sha256": "24fec5f42506aa115232c33982e9e28cda052657e47ed7a61d8c743145f20c01"
+    }
+  },
+  "room": {
+    "meshes": 86,
+    "materials": 40,
+    "images": 26,
+    "external_uris": 0,
+    "prop_triangles": 17588,
+    "lights_preserved": true
+  },
+  "room_triangles": 116017,
+  "furniture_intrusions": [],
+  "avatar_sha256": "a656295b226adb614281acfc2e6f61faeba9f1b66abe28dd6b9cdbd4dd11b84d",
+  "avatar_unchanged": true,
+  "runtime_test": "Not run in Muse or on iPhone"
+}
