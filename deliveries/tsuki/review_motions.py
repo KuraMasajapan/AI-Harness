@@ -2,6 +2,7 @@
 import json
 import subprocess
 import sys
+import zipfile
 from math import atan2, degrees
 from pathlib import Path
 
@@ -12,8 +13,9 @@ from mathutils import Vector
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from build_motions import (AXIS_Y, AXIS_Z, FPS, HEAD_CLIPS, ORIGINAL, PUFF, PUFF_KEYS,
-                           SPACE, TSUKI_HEIGHT, TURN, WORK, rest_pose)
+                           SOURCE, SPACE, TSUKI_HEIGHT, TURN, WORK, rest_pose)
 from build_tsuki import mesh_bounds
+from motion_eyes import CATCHLIGHT, IRIS, embedded_images
 from render_review import aim, assert_pose, bill_proportions, front_proportions, studio
 
 PREVIEW = HERE / "preview" / "motions"
@@ -58,6 +60,30 @@ def head_orientation(rig):
     return (rig.matrix_world @ rig.pose.bones["Head"].matrix).to_quaternion()
 
 
+def input_images(socket):
+    for link in socket.links:
+        node = link.from_node
+        if node.type == "TEX_IMAGE":
+            yield node.image.name
+        else:
+            for upstream in node.inputs:
+                yield from input_images(upstream)
+
+
+def verify_eye_textures():
+    images = embedded_images(SPACE.read_bytes())
+    with zipfile.ZipFile(SOURCE) as archive:
+        canonical = embedded_images(archive.read("models/tsuki.glb"))
+    canonical.pop("iris")
+    assert images.keys() == canonical.keys() | {IRIS, CATCHLIGHT}
+    assert all(images[name] == pixels for name, pixels in canonical.items())
+    eye, = (mat for mat in bpy.data.materials if mat.name.startswith("Amber iris,"))
+    shader = eye.node_tree.nodes.get("Principled BSDF")
+    assert set(input_images(shader.inputs["Base Color"])) == {IRIS}
+    assert set(input_images(shader.inputs["Emission Color"])) == {CATCHLIGHT}
+    return {"unchanged_canonical_textures": len(canonical), "embedded_iris_and_catchlight": True}
+
+
 def verify(scene, rig, coat, skins):
     assert SPACE.stat().st_size <= 10_000_000
     assert len(rig.data.bones) == 18
@@ -72,6 +98,7 @@ def verify(scene, rig, coat, skins):
         "joints": len(rig.data.bones),
         "triangles": sum(len(face.vertices) - 2 for ob in skins for face in ob.data.polygons),
         "height_m": round(float(high[2] - low[2]), 6),
+        "textures": verify_eye_textures(),
         "original_clip": assert_pose(rig, scene),
         "front_proportions": front_proportions(scene, rig, skins),
         "beak_proportions": bill_proportions(scene, rig),

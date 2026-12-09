@@ -2,10 +2,15 @@
 
 ## Space motion edition
 
-Import [`tsuki-space.glb`](tsuki-space.glb) (3.41 MB) for five new named clips
+Import [`tsuki-space.glb`](tsuki-space.glb) (3.42 MB) for five new named clips
 plus the original turn/tilt/blink demo. This edition starts from the delivered
 rig and keeps the white, dark-spotted plumage, amber iris textures, and
 dark beak. Each new clip starts and settles in the neutral pose.
+
+The space edition recesses the eyes under the upper lids and embeds the iris
+catchlights in the GLB. Compare the [eye close-up](preview/eyes/compare-eye-closeup.png),
+[three-quarter view](preview/eyes/compare-three-quarter.png), and
+[side profile](preview/eyes/compare-side-profile.png).
 
 | GLB clip | Preview clip | Stills |
 | --- | --- | --- |
@@ -22,8 +27,9 @@ duplicate vertices stayed coincident through the turn. There is local plumage
 stretch around the neck at the extreme poses. No Muse space was changed, and
 playback in the target space has not been tested.
 
-To export and review this edition with Blender 4.5 LTS (and FFmpeg with
-`libx264` for the clips), run from this directory:
+To export and review this edition, use Blender 4.5 LTS with
+`requirements-build.txt` installed (and FFmpeg with `libx264` for the clips).
+Run from this directory:
 
 ```sh
 blender -b --python-exit-code 1 --python build_motions.py

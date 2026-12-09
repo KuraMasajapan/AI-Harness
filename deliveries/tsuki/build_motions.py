@@ -12,6 +12,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from build_tsuki import NECK, TSUKI_HEIGHT
 from feathers import smooth
+from motion_eyes import fit_motion_eyes
 
 WORK = HERE / "work"
 SOURCE = HERE / "Tsuki_Rigged_Owl_2026-11-28.zip"
@@ -49,8 +50,9 @@ def import_canonical():
     WORK.mkdir(exist_ok=True)
     with zipfile.ZipFile(SOURCE) as archive:
         original = archive.read("models/tsuki.glb")
-    glb = WORK / "tsuki.glb"
-    glb.write_bytes(original)
+    (WORK / "tsuki.glb").write_bytes(original)
+    glb = WORK / "tsuki-motion-base.glb"
+    glb.write_bytes(fit_motion_eyes(original))
     print(f"Canonical GLB SHA-256: {hashlib.sha256(original).hexdigest()}", flush=True)
     bpy.ops.import_scene.gltf(filepath=str(glb), disable_bone_shape=True)
     rig, = (ob for ob in scene.objects if ob.type == "ARMATURE")
