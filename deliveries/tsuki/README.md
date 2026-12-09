@@ -1,5 +1,47 @@
 # ツキ — rigged snowy owl
 
+## Space motion edition
+
+Import [`tsuki-space.glb`](tsuki-space.glb) (3.42 MB) for five new named clips
+plus the original turn/tilt/blink demo. This edition starts from the delivered
+rig and keeps the white, dark-spotted plumage, amber iris textures, and
+dark beak. Each new clip starts and settles in the neutral pose.
+
+The space edition recesses the eyes under the upper lids and embeds the iris
+catchlights in the GLB. Compare the [eye close-up](preview/eyes/compare-eye-closeup.png),
+[three-quarter view](preview/eyes/compare-three-quarter.png), and
+[side profile](preview/eyes/compare-side-profile.png).
+
+| GLB clip | Preview clip | Stills |
+| --- | --- | --- |
+| Tilt small · 首のかしげ（小） | [MP4](preview/motions/tilt-small.mp4) | [−12°](preview/motions/tilt-small.png) |
+| Tilt large · 首のかしげ（大） | [MP4](preview/motions/tilt-large.mp4) | [+27°](preview/motions/tilt-large.png) |
+| Tilt curious double · 首のかしげ（左右） | [MP4](preview/motions/tilt-curious.mp4) | [First tilt](preview/motions/tilt-curious-first.png) · [Second tilt](preview/motions/tilt-curious-second.png) |
+| Feather puff · 羽をふわっと膨らませる | [MP4](preview/motions/feather-puff.mp4) | [Neutral](preview/motions/puff-neutral.png) · [Puffed](preview/motions/puff-raised.png) |
+| Turn +/-90 · 振り向き ±90° | [MP4](preview/motions/turn-90.mp4) | [+90°](preview/motions/turn-plus-90.png) · [−90°](preview/motions/turn-minus-90.png) |
+
+The puff blends a contour-feather morph with a small opening of both wings.
+The turn distributes yaw over the three neck joints and the head. On re-import,
+the head held +90° at frames 21–33 and −90° at frames 69–81 (24 fps), and
+duplicate vertices stayed coincident through the turn. There is local plumage
+stretch around the neck at the extreme poses. No Muse space was changed, and
+playback in the target space has not been tested.
+
+To export and review this edition, use Blender 4.5 LTS with
+`requirements-build.txt` installed (and FFmpeg with `libx264` for the clips).
+Run from this directory:
+
+```sh
+blender -b --python-exit-code 1 --python build_motions.py
+blender -b --python-exit-code 1 --python review_motions.py
+```
+
+Use `-- --check-only` with the review script to verify without rendering.
+Use `-- --save-master` with the export script to also save the editable Blender
+scene under ignored `work/`. Neither script updates the original ZIP.
+
+## Original rig delivery
+
 Unzip [Tsuki_Rigged_Owl_2026-11-28.zip](Tsuki_Rigged_Owl_2026-11-28.zip)
 and import `models/tsuki.glb`. The self-contained GLB includes plumage and iris
 textures and one 3-second clip, **Tsuki • head turn, tilt & blink**. At 24 fps,
