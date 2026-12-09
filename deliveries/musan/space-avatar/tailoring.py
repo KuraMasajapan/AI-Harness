@@ -69,7 +69,7 @@ def weave(material, node, satin=False):
     h = warp * (.33 + .67 * pattern) + weft * (1 - .67 * pattern)
     fleck = .45 * np.sin(x * 1.5 + y * 2.125) + .35 * np.cos(x * 2.25 - y * 1.125)
     contrast = 2.1 if satin else 8.0
-    colors = np.array([22, 20, 19] if satin else [34, 31, 28])
+    colors = np.array([17, 17, 18] if satin else [19, 19, 20])
     pixels = colors + (contrast * (h - .45) + fleck)[:, :, None]
     h = h * (.43 if satin else .83)
     dx = (np.roll(h, -1, axis=1) - np.roll(h, 1, axis=1)) * .5
@@ -93,20 +93,31 @@ def weave(material, node, satin=False):
             graph.links.new(normal_map.outputs["Normal"], node.inputs[target])
         else:
             graph.links.new(tex.outputs["Color"], node.inputs[target])
-    node.inputs["Roughness"].default_value = .43 if satin else .79
+    node.inputs["Roughness"].default_value = .46 if satin else .84
     node.inputs["Sheen Weight"].default_value = .12 if satin else .24
-    node.inputs["Sheen Tint"].default_value = (.061, .043, .032, 1) if satin else (.087, .063, .047, 1)
+    node.inputs["Sheen Tint"].default_value = (.021, .021, .022, 1) if satin else (.031, .031, .033, 1)
     node.inputs["Sheen Roughness"].default_value = .55 if satin else .87
     node.inputs["Specular IOR Level"].default_value = .28
 
 
+def curve(x, knots, values):
+    i = int(np.clip(np.searchsorted(knots, x) - 1, 0, len(knots) - 2))
+    span = knots[i + 1] - knots[i]
+    t = float(np.clip((x - knots[i]) / span, 0, 1))
+    a, b = max(i - 1, 0), min(i + 2, len(knots) - 1)
+    m0 = span * (values[i + 1] - values[a]) / (knots[i + 1] - knots[a])
+    m1 = span * (values[b] - values[i]) / (knots[b] - knots[i])
+    return ((2*t**3 - 3*t*t + 1) * values[i] + (t**3 - 2*t*t + t) * m0
+            + (-2*t**3 + 3*t*t) * values[i+1] + (t**3 - t*t) * m1)
+
+
 def torso(theta, z, loosen=0):
-    rx = np.interp(z, [.055, .14, .245, .33, .43, .52, .61, .655],
-                   [.218, .26, .286, .279, .272, .26, .245, .239])
+    rx = curve(z, [.055, .14, .245, .33, .43, .52, .61, .655],
+                [.196, .213, .251, .262, .269, .259, .243, .235])
     front = np.interp(z, [.07, .17, .28, .38, .50, .61, .655],
                       [.125, .225, .262, .261, .247, .230, .226])
-    back = np.interp(z, [.055, .14, .22, .31, .45, .58, .655],
-                     [.202, .233, .263, .254, .244, .239, .236])
+    back = curve(z, [.055, .14, .22, .31, .45, .58, .655],
+                 [.170, .195, .225, .244, .251, .241, .229])
     c = math.cos(theta)
     y = -(front + loosen if c >= 0 else back + loosen) * c
     x = (rx + loosen) * math.sin(theta)
@@ -114,42 +125,40 @@ def torso(theta, z, loosen=0):
 
 
 def hem(theta):
-    return float(np.interp(theta, [.37, .64, 1.04, 1.39, 1.69, 2.14, 2.51, 2.78, PI],
-                           [.325, .29, .15, .105, .11, .145, .22, .30, .323]))
+    return curve(theta, [.37, .64, 1.04, 1.39, 1.69, 2.14, 2.51, 2.78, PI],
+                 [.309, .282, .185, .143, .128, .172, .259, .325, .346])
 
 
 def panel(u, v):
     theta0 = .37 + (TAU - .74) * v
     a = min(theta0, TAU - theta0)
     # A higher, wider neckline, opening down toward the fastening line.
-    theta = theta0 + (.32 * (1 - (a - .37) / (PI - .37))**6 * u**2
+    theta = theta0 + ((.38 * u**3 + .115 * (1 - u)**3) * (1 - (a - .37) / (PI - .37))**6
                       * (1 if theta0 <= PI else -1))
     bottom = hem(a)
-    top = .646 - .020 * math.sin(theta)**2
+    top = .641 - .021 * math.sin(theta)**2
     z = bottom + (top - bottom) * u
-    flutter = .004 * (1 - u)**2 * math.cos(5 * theta)
-    shoulder = .019 * math.sin(theta)**4 * u**5
-    return torso(theta, z, .006 + shoulder + flutter)
+    return torso(theta, z, .007 + math.sin(theta)**4 * (.010 * u**5 + .009 * (1 - u)**2))
 
 
 def collar(u, v):
     theta = .85 + (TAU - 1.70) * v
-    taper = math.sin(PI * v)**.23
-    z = .644 - .026 * math.sin(theta)**2 - taper * (.081 - .017 * math.sin(theta)**2) * u
-    shoulder = .016 * math.sin(theta)**4
-    roll = .009 * math.sin(PI * u) + .009 * u
+    taper = .28 + .72 * math.sin(PI * v)**.68
+    z = .638 - .025 * math.sin(theta)**2 - taper * (.081 - .014 * math.sin(theta)**2) * u
+    shoulder = .020 * math.sin(theta)**4
+    roll = .012 * math.sin(PI * u) + .003 * u
     x, y, _ = torso(theta, z, .008 + roll + shoulder)
     return x, y, z
 
 
 def swallowtail(side, u, v):
     across = 2 * v - 1
-    center = .079 + .009 * (1 - u)
-    width = .046 * (1 - .87 * (1 - u)**2.1)
+    center = .074 + .017 * (1 - u)
+    width = .006 + .051 * math.sin(PI * u * .55)**.85
     x = side * (center + across * width)
-    z = .029 + .337 * u + .022 * across**2 * (1 - u)**5
-    back = np.interp(z, [.02, .10, .18, .25, .37], [.194, .214, .237, .259, .261])
-    y = back + .009 * (1 - across**2) - .011 * across * u - .047 * u**4
+    z = .024 + .365 * u + .009 * across**2 * (1 - u)**7
+    back = curve(z, [.02, .10, .18, .25, .39], [.201, .207, .222, .237, .231])
+    y = back + .008 * (1 - across**2) - .012 * across * u - .024 * u**7
     return x, y, z
 
 
@@ -165,6 +174,17 @@ def move_button(obj, center, vertices, replace):
     xyz = vertices(obj)
     mid = (xyz.max(axis=0) + xyz.min(axis=0)) * .5
     replace(obj, xyz - mid + center)
+
+
+def towel(u, v):
+    # From the inner hanging edge, over the forearm, to the longer front drop.
+    across = 2 * v - 1
+    x = -.298 + .052 * across + .017 * math.sin(PI*u) + .011 * (1 - 2*u)
+    y = curve(u, [0, .25, .46, .60, .76, 1], [-.106, -.101, -.143, -.210, -.247, -.259])
+    z = curve(u, [0, .25, .46, .60, .76, 1], [.254, .398, .463, .451, .372, .233])
+    y += .018 * math.cos(PI * across) + .007 * math.cos(2*PI*across + 4*u) + .011 * across
+    z += .018 * math.cos(PI * across) * math.sin(PI*u) + .010 * across
+    return x, y, z
 
 
 def tailor(vertices, replace, shader):
@@ -185,19 +205,19 @@ def tailor(vertices, replace, shader):
     shader(thread).inputs["Base Color"].default_value = (.014, .011, .009, 1)
     for obj in list(bpy.context.scene.objects):
         if obj.name.startswith(("Black tailcoat body", "Flat tailored back collar",
-                                "Long pointed coat tail", "Tailcoat back center seam")):
+                                "Long pointed coat tail", "Tailcoat back center seam")) or "towel" in obj.name.lower():
             bpy.data.objects.remove(obj, do_unlink=True)
+    cotton = bpy.data.materials["Ivory cotton"]
+    grid("Draped service towel", cotton, towel, 40, 28, (3, 7), .0027)
+    for end in (0, 1):
+        piping(f"Towel folded hem {end}", cotton, lambda t: towel(end, t), .0018, 24)
     coat = grid("Continuous cut wool coat", wool, panel, 28, 120, (26, 7))
-    grid("Rolled stand collar", wool, collar, 10, 72, (21, 1.2), .004, reverse=True)
-    piping("Collar turned edge", wool, lambda t: collar(1, t), .0022, 82)
-    piping("Curved coat hem", wool, lambda t: panel(0, t), .0017, 120)
+    grid("Rolled shawl collar", wool, collar, 14, 92, (20, 1.4), .002, reverse=True)
     grid("Jacquard back inset", damask, back_insert, 22, 14, (1.1, 2.2), reverse=True)
+    tails = {}
     for side, lapel in ((-1, "Left"), (1, "Right")):
-        grid(f"Draped swallowtail {side:+}", wool, lambda u, v: swallowtail(side, u, v),
-             24, 10, (2, 6), .003, reverse=side == 1)
-        for edge in (0, 1):
-            piping(f"Bound tail edge {side:+}/{edge}", wool,
-                   lambda t: swallowtail(side, t, edge), .0014, 36)
+        tails[side] = grid(f"Draped swallowtail {side:+}", wool, lambda u, v: swallowtail(side, u, v),
+                           32, 16, (2, 6), .0026, reverse=side == 1)
         obj = bpy.data.objects[f"{lapel} satin notched lapel"]
         xyz = vertices(obj)
         xyz[:, 1] -= .013 - .030 * np.clip((.63 - xyz[:, 2]) / .23, 0, 1)
@@ -217,7 +237,7 @@ def tailor(vertices, replace, shader):
                            key=lambda o: (vertices(o).mean(axis=0)[0] > 0, -vertices(o).mean(axis=0)[2]))
     for index, obj in enumerate(front_buttons):
         side = -1 if index < 2 else 1
-        x, z = side * .132, (.372, .317)[index % 2]
+        x, z = side * .139, (.372, .326)[index % 2]
         hit, at, _, _ = coat.ray_cast(Vector((x, -1, z)), Vector((0, 1, 0)))
         assert hit
         move_button(obj, (x, at.y - .005, z), vertices, replace)
@@ -225,7 +245,8 @@ def tailor(vertices, replace, shader):
                           key=lambda o: (vertices(o).mean(axis=0)[0] > 0, -vertices(o).mean(axis=0)[2]))
     for index, obj in enumerate(back_buttons):
         side = -1 if index < 3 else 1
-        x, z = side * .079, (.423, .371, .319)[index % 3]
-        hit, at, _, _ = coat.ray_cast(Vector((x, 1, z)), Vector((0, -1, 0)))
-        assert hit
-        move_button(obj, (x, at.y + .005, z), vertices, replace)
+        x, z = side * .079, (.433, .389, .346)[index % 3]
+        contacts = [surface.ray_cast(Vector((x, 1, z)), Vector((0, -1, 0)))
+                    for surface in (coat, tails[side])]
+        y = max(at.y for hit, at, _, _ in contacts if hit)
+        move_button(obj, (x, y + .0025, z), vertices, replace)

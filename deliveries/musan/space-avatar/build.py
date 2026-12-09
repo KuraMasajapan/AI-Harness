@@ -11,6 +11,7 @@ from tailoring import tailor
 LATEST = Path(__file__).resolve().parents[1] / "latest"
 SOURCE = LATEST / "models/musan-butler-detail-v12.glb"
 OUTPUT = LATEST / "models/musan-butler-refined.glb"
+PILE_COUNT = 49_000
 
 
 def smooth(a, b, value):
@@ -32,14 +33,26 @@ def deform(points):
     cheek = smooth(.62, .73, z) * (1 - smooth(.85, .94, z)) * (1 - smooth(-.20, -.11, y))
     crown = smooth(.83, 1, z)
     lift = np.where(x < 0, .125, .055)
-    rear_bulge = (1 - smooth(.058, .174, abs(x))) * smooth(.065, .25, y) * (
-        smooth(.015, .063, z) * (1 - smooth(.155, .252, z))
-    )
-    foot = (1 - smooth(.04, .145, z)) * smooth(.057, .15, abs(x))
+    lower_body = smooth(.023, .071, z) * (1 - smooth(.17, .30, z))
+    rear = .80 * (1 - smooth(.065, .195, abs(x))) * lower_body
+    front = (.16 + .56 * np.exp(-(x / .145)**2)) * lower_body
+    hip = smooth(.12, .24, abs(x)) * (1 - smooth(.28, .33, abs(x))) * (1 - smooth(.17, .30, z))
+    leg = (1 - smooth(.095, .205, z)) * (1 - smooth(.26, .33, abs(x)))
+    center = np.copysign(.126, x)
+    radial_x, radial_y = x - center, y + .022
+    radial = np.sqrt((radial_x / .105)**2 + (radial_y / .132)**2)
+    tuck = leg * smooth(.75, 1.5, radial) * smooth(.028, .071, abs(x))
+    crown_round = smooth(.76, .92, z) * (1 - smooth(.92, 1.10, z))
+    jowl = smooth(.61, .67, z) * (1 - smooth(.68, .83, z))
+    forward = np.maximum(0, -.086 - y)
+    aft = np.maximum(0, y - .036)
+    y = y + front * (forward - .065 * np.tanh(forward / .065)) - rear * (aft - .048 * np.tanh(aft / .048))
     return np.column_stack((
-        x * (.96 - .065 * waist - .085 * arm + .035 * crown + .015 * cheek) - np.sign(x) * foot * .017,
-        y * (1 - .23 * waist - .035 * arm - .20 * foot) - .050 * arm * np.where(x < 0, 1, .4) - .127 * rear_bulge,
-        z + lift * arm - .018 * cheek + .016 * crown,
+        x * (.96 - .08 * waist - .085 * arm + .025 * crown + .015 * cheek - .044 * jowl - .025 * crown_round)
+        - .25 * radial_x * tuck - .035 * np.sign(x) * hip,
+        (y + .022) * (1 - .23 * waist - .035 * arm - .27 * tuck) - .022
+        - .050 * arm * np.where(x < 0, 1, .4),
+        z + lift * arm - .018 * cheek + .020 * crown,
     ))
 
 
@@ -90,11 +103,11 @@ def plush(body):
             skin[face.loop_start:face.loop_start + face.loop_total] = True
     blush = .87 * np.exp(-((abs(x) - .126) / .058)**2 - ((z - .723) / .046)**2)
     blush *= 1 - smooth(-.170, -.125, y)
-    edge = smooth(.14, .202, abs(x)) + smooth(.855, .91, z) + (1 - smooth(.618, .654, z))
+    edge = np.sqrt((x / .193)**2 + ((z - .751) / .145)**2)
     skin_tone = np.array([1., .75, .445])
     cheek_tone = np.array([1., .285, .19])
     fur_tone = np.array([.88, .545, .268])
-    t = np.clip(edge, 0, 1)[:, None] * .42
+    t = smooth(.75, 1.02, edge)[:, None] * .88
     colored = skin_tone + blush[:, None] * (cheek_tone - skin_tone)
     c[skin, :3] = (colored * (1 - t) + fur_tone * t)[skin]
     c[~skin, :3] = 1
@@ -109,20 +122,64 @@ def plush(body):
         node.inputs["Sheen Weight"].default_value = .23
         node.inputs["Sheen Tint"].default_value = (.32, .20, .10, 1)
         node.inputs["Sheen Roughness"].default_value = .83
+    skin_material = mesh.materials[0]
+    fur = mesh.materials[1]
+    fur_normal = next(n for n in fur.node_tree.nodes if n.type == "TEX_IMAGE")
+    graph = skin_material.node_tree
+    tex = graph.nodes.new("ShaderNodeTexImage")
+    tex.image = fur_normal.image
+    normal = graph.nodes.new("ShaderNodeNormalMap")
+    normal.inputs["Strength"].default_value = .34
+    graph.links.new(tex.outputs["Color"], normal.inputs["Color"])
+    graph.links.new(normal.outputs["Normal"], shader(skin_material).inputs["Normal"])
 
 
-def groom(fibres):
-    xyz = world_vertices(fibres)
-    groups = xyz.reshape(-1, 10, 3)
-    rings = groups[:, :9].reshape(-1, 3, 3, 3)
-    centers = rings.mean(axis=2, keepdims=True)
-    root = centers[:, :1]
+def groom(body, original):
+    material = original.data.materials[0]
+    name = original.name
+    bpy.data.objects.remove(original, do_unlink=True)
+    mesh = body.data
+    mesh.calc_loop_triangles()
+    xyz = world_vertices(body)
+    indices = np.asarray([t.vertices[:] for t in mesh.loop_triangles])
+    triangle = xyz[indices]
+    center = triangle.mean(axis=1)
+    x, y, z = center.T
+    skin = np.asarray([t.material_index == 0 for t in mesh.loop_triangles])
+    face_radius = np.sqrt((x / .194)**2 + ((z - .750) / .146)**2)
+    rim = np.where(skin, .48 * smooth(.85, 1.01, face_radius), 1.)
+    legs = smooth(.013, .042, z) * (1 - smooth(.235, .335, z))
+    hands = smooth(.277, .345, abs(x)) * (1 - smooth(.423, .518, z))
+    visible = np.maximum.reduce([smooth(.609, .680, z), .80 * legs, .70 * hands])
+    area = np.linalg.norm(np.cross(triangle[:, 1] - triangle[:, 0], triangle[:, 2] - triangle[:, 0]), axis=1)
+    probabilities = area * visible * rim
     rng = np.random.default_rng(17)
-    lengths = rng.uniform(1.1, 1.54, (len(groups), 1, 1, 1))
-    widths = rng.uniform(2.5, 3.8, (len(groups), 1, 1, 1))
-    rings[:] = root + (centers - root) * lengths + (rings - centers) * widths
-    groups[:, 9] = root[:, 0, 0] + (groups[:, 9] - root[:, 0, 0]) * lengths[:, 0, 0]
-    set_world_vertices(fibres, xyz)
+    count = PILE_COUNT
+    selected = rng.choice(len(triangle), count, p=probabilities / probabilities.sum())
+    uv = rng.random((count, 2))
+    uv[uv.sum(axis=1) > 1] = 1 - uv[uv.sum(axis=1) > 1]
+    bary = np.column_stack((1 - uv.sum(axis=1), uv))
+    roots = (triangle[selected] * bary[:, :, None]).sum(axis=1)
+    vertex_normals = np.asarray([v.normal[:] for v in mesh.vertices])
+    normal = (vertex_normals[indices[selected]] * bary[:, :, None]).sum(axis=1)
+    normal /= np.maximum(np.linalg.norm(normal, axis=1, keepdims=True), 1e-8)
+    direction = np.cross(normal, rng.normal(size=(count, 3)))
+    direction /= np.maximum(np.linalg.norm(direction, axis=1, keepdims=True), 1e-8)
+    length = rng.uniform(.0018, .0038, (count, 1))
+    width = rng.uniform(.00024, .00057, (count, 1))
+    tangent = np.cross(direction, normal)
+    pile = np.stack((roots - width * direction - normal * .00055,
+                     roots + width * direction - normal * .00055,
+                     roots + length * (.62 * normal + .79 * tangent)), axis=1)
+    fibre_mesh = bpy.data.meshes.new(name)
+    fibre_mesh.from_pydata(pile.reshape(-1, 3).tolist(), [], np.arange(3 * count).reshape(-1, 3).tolist())
+    fibre_mesh.materials.append(material)
+    fibre_mesh.normals_split_custom_set_from_vertices(np.repeat(normal, 3, axis=0).tolist())
+    for polygon in fibre_mesh.polygons:
+        polygon.use_smooth = True
+    fibre_mesh.update()
+    fibres = bpy.data.objects.new(name, fibre_mesh)
+    bpy.context.collection.objects.link(fibres)
 
 
 def expression(body):
@@ -133,7 +190,10 @@ def expression(body):
         x, z = side * .103, .773
         hit, at, _, _ = body.ray_cast(Vector((x, -1, z)), Vector((0, 1, 0)))
         assert hit
-        set_world_vertices(obj, (xyz - center) * [1.12, 1.05, 1.04] + [x, at.y - .006, z])
+        set_world_vertices(obj, (xyz - center) * [1.19, 1.12, 1.108] + [x, at.y - .007, z])
+    eyes = shader(bpy.data.materials["Glossy black round eyes"])
+    eyes.inputs["Roughness"].default_value = .09
+    eyes.inputs["Coat Weight"].default_value = .42
     obj = bpy.data.objects["Small smile"]
     xyz = world_vertices(obj)
     x, y, z = xyz.T
@@ -156,9 +216,9 @@ def soften_accessories():
                 xyz = world_vertices(obj)
                 x, y, z = xyz.T
                 slope = smooth(.531, .620, z)
-                x *= 1 - .33 * slope
-                z -= .014 * slope * smooth(.20, .32, abs(x))
-                z += .015 * slope * (1 - smooth(.19, .30, abs(x)))
+                x *= 1 - .36 * slope
+                z -= .036 * slope * smooth(.20, .31, abs(x))
+                z += .023 * slope * (1 - smooth(.19, .30, abs(x)))
                 set_world_vertices(obj, xyz)
                 for uv in obj.data.uv_layers.active.data:
                     uv.uv *= 5
@@ -170,16 +230,11 @@ def build(output):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=str(SOURCE))
     body, = [obj for obj in bpy.context.scene.objects if obj.name.startswith("tripo")]
-    groom(bpy.data.objects["Short plush silhouette fibres"])
     for obj in list(bpy.context.scene.objects):
-        if obj.type == "MESH":
-            if "towel" in obj.name.lower():
-                center = np.array([[-.367, -.166, .35]])
-                offset = deform(center)[0] - center[0]
-                set_world_vertices(obj, world_vertices(obj) + offset)
-            else:
-                set_world_vertices(obj, world_vertices(obj), deform)
+        if obj.type == "MESH" and "towel" not in obj.name.lower() and not obj.name.startswith("Short plush"):
+            set_world_vertices(obj, world_vertices(obj), deform)
     plush(body)
+    groom(body, bpy.data.objects["Short plush silhouette fibres"])
     expression(body)
     soften_accessories()
     tailor(world_vertices, set_world_vertices, shader)

@@ -6,7 +6,7 @@ from pathlib import Path
 import struct
 from zipfile import ZipFile
 
-from build import LATEST, OUTPUT, SOURCE
+from build import LATEST, OUTPUT, PILE_COUNT, SOURCE
 from review import ARCHIVE
 
 PREVIEWS = ("turnaround", "before-after", "silhouette", "face", "fabric")
@@ -46,14 +46,17 @@ def verify(update):
     original = primitives(old, "tripo")
     assert triangle_count(new, body) == triangle_count(old, original)
     assert all({"POSITION", "NORMAL", "COLOR_0", "TEXCOORD_0"} <= part["attributes"].keys() for part in body)
-    assert triangle_count(new, primitives(new, "Short plush silhouette fibres")) == triangle_count(
-        old, primitives(old, "Short plush silhouette fibres")
-    )
+    fibres = primitives(new, "Short plush silhouette fibres")
+    assert triangle_count(new, fibres) == PILE_COUNT
     wool = find_material(new, "Midnight black wool")
     assert "normalTexture" in wool and "baseColorTexture" in wool["pbrMetallicRoughness"]
     assert all(primitives(new, name) for name in (
-        "Continuous cut wool coat", "Rolled stand collar", "Draped swallowtail -1", "Draped swallowtail +1",
+        "Continuous cut wool coat", "Rolled shawl collar", "Draped swallowtail -1",
+        "Draped swallowtail +1", "Draped service towel",
     ))
+    assert not any(n.get("name", "").startswith(("Bound tail edge", "Collar turned edge"))
+                   for n in new["nodes"])
+    assert find_material(new, "Glossy black round eyes")["pbrMetallicRoughness"]["roughnessFactor"] < .10
     placement_path = LATEST / "scene-placement.json"
     placed = json.loads(placement_path.read_text())
     assert LATEST / placed["avatar"]["file"] == OUTPUT

@@ -96,33 +96,33 @@
       "source_entry": "models/musan-butler-detail-v12.glb"
     },
     "models/musan-butler-refined.glb": {
-      "bytes": 8289352,
-      "sha256": "9db3c4cd3c9497a3ca777f5e445723e761dd5d85206f19cda215eb663e37521d",
+      "bytes": 8773816,
+      "sha256": "d6c818dfbef7c6a26d883f7a0f6840e95d716548d712b04055113cd3290de8e4",
       "generated_by": "space-avatar/build.py"
     },
     "previews/space-turnaround.jpg": {
-      "bytes": 289575,
-      "sha256": "0010a3cf5c800850c931bf29d154611593a07cbb7fc3d033333df0be8ed54a2b",
+      "bytes": 288828,
+      "sha256": "fc0ca9fa957f970d3897cb26f46fb568e6f07441426b06ef2aad56adfd676827",
       "generated_by": "space-avatar/review.py"
     },
     "previews/space-before-after.jpg": {
-      "bytes": 199334,
-      "sha256": "208e88231084bbceba9b6593a37b26d8bf3c3e737d610277d628c13c527be4bb",
+      "bytes": 198560,
+      "sha256": "76bc3916b687aac806ed7b1844ac2bb468e1325e9ff99a560882d36d36b1abf5",
       "generated_by": "space-avatar/review.py"
     },
     "previews/space-silhouette.jpg": {
-      "bytes": 214566,
-      "sha256": "402bf1cbb96a9624013aea385488e1fbf3fff20e2c3265b3db395f001baf06eb",
+      "bytes": 214242,
+      "sha256": "8655937a096ae37fbc84bdc9e75d9f365be3bbd185714aebe6ae98275bb6133d",
       "generated_by": "space-avatar/review.py"
     },
     "previews/space-face.jpg": {
-      "bytes": 195261,
-      "sha256": "0bb34483b20b8f02c950023dc8df1004344595464805c4554b338dcd79c83d18",
+      "bytes": 203895,
+      "sha256": "86090fe95bb9cbfdfa68403f546101f6b2e17462b1ff1977a9d3895d94a665ca",
       "generated_by": "space-avatar/review.py"
     },
     "previews/space-fabric.jpg": {
-      "bytes": 199822,
-      "sha256": "766e4b4a95199fc15895c397484c5d9b80323311513af6902ff4e67e9cbf1cf7",
+      "bytes": 198971,
+      "sha256": "5763ab777ae87806dfd7ff7dbbbeb71947df4c14ec3effd054f5705903e0c254",
       "generated_by": "space-avatar/review.py"
     }
   },
