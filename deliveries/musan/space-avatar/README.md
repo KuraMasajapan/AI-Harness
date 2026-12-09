@@ -1,0 +1,28 @@
+# スペース用・執事むーさんの調整
+
+元の軽量版 v12 の Tripo 素体を変形し、お腹・脇・足まわりを絞り、頭の輪郭を丸くしました。目と口は元のメッシュを使い、目の位置と大きさ、光沢、笑みの曲線、頬のピンクを三面図に合わせて調整しています。顔の縁と露出した素体には、短い立体毛を高密度に配置しました。燕尾服は黒いウール、丸みのあるショールカラー、体に沿う前身頃、細長い左右の燕尾に仕立て、ウールの織り目を GLB 内の色・法線マップに収録しています。白いタオルは前腕に沿って折り返し、前に垂れる形に調整しました。
+
+| 確認する箇所 | 画像 |
+| --- | --- |
+| 元の三面図と調整版・正面／側面／背面 | [三面比較](../latest/previews/space-turnaround.jpg) |
+| 同じ照明・カメラでの v12 と調整版 | [前後比較](../latest/previews/space-before-after.jpg) |
+| 接地位置と高さを揃えた外形 | [シルエット重ね合わせ](../latest/previews/space-silhouette.jpg) |
+| 目・口・頬・毛並み | [顔の寄り](../latest/previews/space-face.jpg) |
+| 背面の襟・織り目・燕尾の付け根 | [生地の寄り](../latest/previews/space-fabric.jpg) |
+
+[スペース用 GLB](../latest/models/musan-butler-refined.glb) は 10 MB 以下で、テクスチャはすべて内包しています。v12 と足元原点・配置・縮尺を共有します。着せ替え用モデルと衣装、旧 v12 は変更していません。
+
+参照は執事服 ZIP 内の `reference/IMG_4914.png` です。シルエットはタオルなどの小物を含む目安で、顔や生地の一致率ではありません。元絵の密な長い毛と完全に同じではなく、GLB は軽量な短い立体毛とノーマルマップで表現しています。印象は照明とビューアーに依存します。Muse・iPhone 上での表示や歩行リグは未検証・未実装です。
+
+## 再制作
+
+このディレクトリで Python 3.11 と Linux の DejaVu Sans フォントを使用します。
+
+```sh
+python -m pip install -r ../butler-outfit/requirements-build.txt
+OPENBLAS_NUM_THREADS=1 python build.py
+python review.py --work /path/to/review-work --samples 20
+python verify.py --update-manifest
+```
+
+`build.py` は v12 を直接読み込みます。`review.py` は旧版・調整版の配布 GLB を再インポートしてレンダーします。`verify.py` は容量、自己完結性、元の素体の三角形数、新しい毛の三角形数、マテリアル、配置、マニフェストを検査します。マニフェストを更新せず検査する場合は `python verify.py` を実行します。

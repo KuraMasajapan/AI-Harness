@@ -3,8 +3,9 @@
 ## 差し替えるもの
 
 `models/kitchen-study-props.glb` は部屋だけです（約8.1 MB、10 MiB未満）。既存の部屋GLBと置き換えてください。
-むーさん本体は含みません。表示には引き続き元の `musan-butler-detail-v12.glb`（変更なし）を使います。
-配置・縮尺は [`latest/scene-placement.json`](../latest/scene-placement.json) のままで使えます。中央の空き領域は維持しています。
+むーさん本体は含みません。キャラクターは [`latest/scene-placement.json`](../latest/scene-placement.json) の指定どおりに重ねます。
+プレビューの縮尺確認には元の `musan-butler-detail-v12.glb` を使っています。調整版 `musan-butler-refined.glb` も同じ配置・縮尺です。
+配置・縮尺はそのままで使えます。中央の空き領域は維持しています。
 
 ベースは [`latest/models/kitchen-study.glb`](../latest/models/kitchen-study.glb)（refined版、SHA-256 `f9d2ec80…`）です。
 部屋の構造・家具・材質・4灯はそのまま残し、小物だけを足しています。
