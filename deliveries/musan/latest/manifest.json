@@ -46,12 +46,12 @@
       "source_entry": "models/kitchen-study.glb"
     },
     "scene-placement.json": {
-      "bytes": 1504,
-      "sha256": "7bc17963a5010dcbfdcc042a2ba266129522485adf2687b4bedbdbb3e355641d",
+      "bytes": 1501,
+      "sha256": "d43785c43ef7a73a3b22d9f7a364021e5a86b9241616dd24610de43421d7674d",
       "source_zip": "kitchen-study-refined/Musan_Kitchen_Study_Refined_2026-11-28.zip",
       "source_entry": "muse/scene-placement.json",
       "source_sha256": "28904eac1b41b6a3e20fc05dbff297e5657463e8a5ca74c05a1c33015c849567",
-      "adaptation": "Resolve model paths from latest/; wearer included in combined directory only."
+      "adaptation": "Resolve paths from latest/ and use the refined space avatar at the unchanged transform."
     },
     "lighting-evening.json": {
       "bytes": 3549,
@@ -94,6 +94,36 @@
       "sha256": "a656295b226adb614281acfc2e6f61faeba9f1b66abe28dd6b9cdbd4dd11b84d",
       "source_zip": "Musan_Current_Summary_2026-11-27.zip",
       "source_entry": "models/musan-butler-detail-v12.glb"
+    },
+    "models/musan-butler-refined.glb": {
+      "bytes": 8289352,
+      "sha256": "9db3c4cd3c9497a3ca777f5e445723e761dd5d85206f19cda215eb663e37521d",
+      "generated_by": "space-avatar/build.py"
+    },
+    "previews/space-turnaround.jpg": {
+      "bytes": 289575,
+      "sha256": "0010a3cf5c800850c931bf29d154611593a07cbb7fc3d033333df0be8ed54a2b",
+      "generated_by": "space-avatar/review.py"
+    },
+    "previews/space-before-after.jpg": {
+      "bytes": 199334,
+      "sha256": "208e88231084bbceba9b6593a37b26d8bf3c3e737d610277d628c13c527be4bb",
+      "generated_by": "space-avatar/review.py"
+    },
+    "previews/space-silhouette.jpg": {
+      "bytes": 214566,
+      "sha256": "402bf1cbb96a9624013aea385488e1fbf3fff20e2c3265b3db395f001baf06eb",
+      "generated_by": "space-avatar/review.py"
+    },
+    "previews/space-face.jpg": {
+      "bytes": 195261,
+      "sha256": "0bb34483b20b8f02c950023dc8df1004344595464805c4554b338dcd79c83d18",
+      "generated_by": "space-avatar/review.py"
+    },
+    "previews/space-fabric.jpg": {
+      "bytes": 199822,
+      "sha256": "766e4b4a95199fc15895c397484c5d9b80323311513af6902ff4e67e9cbf1cf7",
+      "generated_by": "space-avatar/review.py"
     }
   },
   "archives": [
