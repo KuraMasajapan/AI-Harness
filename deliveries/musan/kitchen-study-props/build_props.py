@@ -206,48 +206,77 @@ def soil(zone, x, y, z, r):
     cyl(zone, flat("Potting soil", (.07, .05, .035), .95), (x, y, z), r, .012, verts=20, bevel=0)
 
 
-def rubber_plant(zone, x, y, z):
-    """Floor plant: three woody stems with broad, glossy alternate leaves; z is the soil height."""
-    rng = random.Random(7)
-    dark, young = mat("Plant leaves"), flat("Young leaves", (.20, .36, .12), .45)
-    stems, old, new = bmesh.new(), bmesh.new(), bmesh.new()
-    for k, (dx, dy, h) in enumerate(((-.06, -.02, .66), (.07, -.06, .56), (.0, .05, .5), (-.09, -.08, .4),
-                                     (.08, .03, .34))):
-        pts = curve((x + dx * .15, y + dy * .15, z), (x + dx * .35, y + dy * .35, z + h * .5), (x + dx, y + dy, z + h), 8)
-        add_tube(stems, pts, .01, .006, sides=6)
-        leaves = 9 - k
-        for i in range(leaves):
-            t = .25 + .75 * i / (leaves - 1)
-            p = pts[round(t * 8)]
-            yaw = -PI / 2 + ((i * 2.4 + k * 1.3) % 3.8 - 1.9)
-            top = i == leaves - 1
-            length = rng.uniform(.14, .18) * (.75 if top else 1)
-            add_leaf(new if top or rng.random() < .25 else old, p, yaw,
-                     math.radians(65 if top else rng.uniform(10, 40)), length, length * .68,
-                     droop=.15 if top else .35, fold=.28, roll=rng.uniform(-.3, .3), n=9)
-    for bm, m, name in ((stems, flat("Woody stem", (.20, .13, .07), .8), "stem"), (old, dark, "leaf"),
-                        (new, young, "young leaf")):
-        finish(mesh_obj("rubber plant " + name, bm), zone, m, smooth=True)
+def add_monstera_leaf(bm, rib, base, yaw, pitch, length, width, droop=.25, fold=.18, roll=0.0, split=True):
+    """Monstera deliciosa leaf: broad cordate blade with lobes swept back at the petiole,
+    margin slits running out along the lateral veins and a row of small holes near the midrib."""
+    rot = Matrix.Rotation(yaw, 3, "Z") @ Matrix.Rotation(-pitch, 3, "Y") @ Matrix.Rotation(roll, 3, "X")
+    base, n, m, per = Vector(base), 28, 8, 4
+    grid = {}
+    for i in range(n + 1):
+        for j in range(-m, m + 1):
+            s = j / m
+            # Rows slant toward the tip like the lateral veins, so slits and holes follow them.
+            t = min(1.0, i / n + .14 * abs(s) * min(1.0, 4 * i / n))
+            w = width * math.sin(PI * (.1 + .9 * t) ** .85) ** .55
+            x = length * (t - .14) - .1 * length * abs(s) * (1 - t) ** 3
+            z = fold * abs(s) * w / 2 - droop * length * (t * t + .35 * s * s * t) + .015 * w * math.sin(5 * PI * s)
+            grid[i, j] = bm.verts.new(base + rot @ Vector((x, s * w / 2, z)))
+    for i in range(n):
+        for j in range(-m, m):
+            s = abs(j + .5) / m
+            vein_gap = split and 4 <= i <= n - 4 and i % per == 2
+            if vein_gap and (s > .45 or (.2 < s < .33 and i % (2 * per) == 2)):
+                continue
+            bm.faces.new((grid[i, j], grid[i, j + 1], grid[i + 1, j + 1], grid[i + 1, j]))
+    add_tube(rib, [grid[i, 0].co.copy() + rot @ Vector((0, 0, .0015)) for i in range(4, n - 1, 3)], .0035, .0012, sides=4)
+
+
+def monstera(zone, x, y, z):
+    """Floor plant: Monstera deliciosa with split leaves on long arching petioles; z is the soil height."""
+    rng = random.Random(5)
+    stems, ribs, old, alt, young = bmesh.new(), bmesh.new(), bmesh.new(), bmesh.new(), bmesh.new()
+    # (yaw from the pot, petiole reach, petiole height, leaf length, blade pitch)
+    for k, (yaw, reach, h, length, pitch) in enumerate((
+            (-1.57, .16, .55, .3, -10), (-2.35, .14, .62, .27, 0), (-.75, .15, .5, .28, -5),
+            (-1.95, .2, .36, .25, -20), (-1.1, .2, .34, .26, -18), (-2.9, .1, .72, .22, 15),
+            (-.25, .1, .7, .22, 12), (1.57, .06, .82, .2, 35), (-1.4, .05, .86, .16, 40))):
+        tip = Vector((x + reach * math.cos(yaw), y + reach * math.sin(yaw), z + h))
+        pts = curve((x + .02 * math.cos(yaw), y + .02 * math.sin(yaw), z),
+                    (x + reach * .3 * math.cos(yaw), y + reach * .3 * math.sin(yaw), z + h * 1.05), tip, 8)
+        add_tube(stems, pts, .0065, .004, sides=6)
+        target = young if k == 8 else (alt if k % 3 == 1 else old)
+        add_monstera_leaf(target, ribs, tip, yaw + rng.uniform(-.15, .15), math.radians(pitch), length, length * .9,
+                          droop=.22, fold=.2, roll=rng.uniform(-.2, .2), split=k != 8)
+    # One brown aerial root curling down into the soil.
+    add_tube(stems, curve((x - .03, y - .02, z + .2), (x - .09, y - .07, z + .08), (x - .07, y - .09, z - .004), 6),
+             .004, .003, sides=5)
+    finish(mesh_obj("monstera petioles", stems), zone, flat("Monstera petiole", (.16, .26, .07), .55))
+    finish(mesh_obj("monstera veins", ribs), zone, flat("Monstera vein", (.28, .40, .12), .5))
+    finish(mesh_obj("monstera leaves", old), zone, flat("Monstera leaf", (.035, .13, .03), .32))
+    finish(mesh_obj("monstera leaves b", alt), zone, flat("Monstera leaf light", (.05, .17, .04), .34))
+    finish(mesh_obj("monstera young leaf", young), zone, flat("Monstera young leaf", (.16, .34, .06), .4))
 
 
 def pothos(zone, x, y, z, front_y, drop):
-    """Trailing plant: heart-shaped leaves on the pot plus vines hanging over the front edge."""
+    """Golden pothos: heart-shaped leaves, some marbled yellow-green, on the pot plus vines hanging over the front edge."""
     rng = random.Random(3)
-    vines, leaves = bmesh.new(), bmesh.new()
+    vines, leaves, gold = bmesh.new(), bmesh.new(), bmesh.new()
+    pick = lambda: gold if rng.random() < .35 else leaves
     for i in range(14):
         a = i * 2.39996
         r = .015 + .035 * (i % 3) / 2
-        add_leaf(leaves, (x + r * math.cos(a), y + r * math.sin(a), z + .01 * (i % 2)), a,
-                 math.radians(rng.uniform(20, 65)), rng.uniform(.055, .075), .05, droop=.35, fold=.25, heart=True)
+        add_leaf(pick(), (x + r * math.cos(a), y + r * math.sin(a), z + .01 * (i % 2)), a,
+                 math.radians(rng.uniform(0, 35)), rng.uniform(.06, .08), .05, droop=.5, fold=.2, heart=True)
     for dx, dz in ((-.07, drop), (-.01, drop * .65), (.05, drop * .85)):
         pts = curve((x + dx * .5, y - .05, z), (x + dx, front_y - .05, z + .03), (x + dx * 1.3, front_y - .03, z + dz), 10)
         add_tube(vines, pts, .003, .0025, sides=4)
         for k in range(2, 11, 2):
             side = 1 if k % 4 else -1
-            add_leaf(leaves, pts[k], -PI / 2 + side * 1.1, math.radians(rng.uniform(-5, 20)),
+            add_leaf(pick(), pts[k], -PI / 2 + side * 1.1, math.radians(rng.uniform(-5, 20)),
                      rng.uniform(.04, .052), .038, droop=.3, fold=.25, heart=True, roll=side * .3)
     finish(mesh_obj("pothos vines", vines), zone, flat("Plant stem", (.22, .30, .10), .6))
-    finish(mesh_obj("pothos leaves", leaves), zone, flat("Young leaves", (.20, .36, .12), .45))
+    finish(mesh_obj("pothos leaves", leaves), zone, flat("Pothos leaf", (.10, .27, .06), .35))
+    finish(mesh_obj("pothos marbled leaves", gold), zone, flat("Pothos marbled leaf", (.36, .45, .12), .35))
 
 
 def herb(zone, x, y, z, seed):
@@ -340,7 +369,7 @@ def add_back_wall():
     cyl("decoration", mat("PBR unglazed terracotta"), (-.12, 1.96, fz + .15), .15, .3, r2=.12, verts=24)
     cyl("decoration", mat("Refined warm-walnut"), (-.12, 1.96, fz + .015), .13, .03, verts=24)
     soil("decoration", -.12, 1.96, fz + .285, .115)
-    rubber_plant("decoration", -.12, 1.96, fz + .29)
+    monstera("decoration", -.12, 1.96, fz + .29)
     # Wall clock above the plant.
     cz, wy = 1.72, 2.205
     cyl("decoration", mat("Warm white porcelain"), (-.12, wy - .012, cz), .15, .02, rot=(PI / 2, 0, 0), verts=32)
