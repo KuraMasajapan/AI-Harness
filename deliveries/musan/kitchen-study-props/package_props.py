@@ -11,6 +11,7 @@ WORK = ROOT / "work"
 VIEWS = [
     "wide-room", "musan-scale", "interior", "evening-interior", "floor-clearance",
     "back-wall-detail", "bed-tea-corner", "kitchen-detail", "study-detail", "desk-detail",
+    "plant-detail", "lavender-shelf",
 ]
 
 

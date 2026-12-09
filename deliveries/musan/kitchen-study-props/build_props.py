@@ -8,12 +8,13 @@ Requires bpy==4.5.4 (Python 3.11).
 import hashlib
 import json
 import math
+import random
 import struct
 from pathlib import Path
 
 import bpy
-import bmesh  # noqa: F401  (pip bpy: bmesh must follow bpy)
-from mathutils import Vector
+import bmesh  # pip bpy: bmesh must follow bpy
+from mathutils import Matrix, Vector
 
 ROOT = Path(__file__).resolve().parent
 LATEST = ROOT.parent / "latest"
@@ -141,14 +142,155 @@ def book_stack(zone, x, y, z, books, turn=0.0):
     return z
 
 
-def leaves(zone, x, y, z, spread, height, count, size):
-    green = mat("Plant leaves")
-    for i in range(count):
+def mesh_obj(name, bm):
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    obj = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(obj)
+    return obj
+
+
+def curve(p0, p1, p2, n):
+    p0, p1, p2 = Vector(p0), Vector(p1), Vector(p2)
+    return [(1 - t) ** 2 * p0 + 2 * (1 - t) * t * p1 + t * t * p2 for t in (i / n for i in range(n + 1))]
+
+
+def add_tube(bm, pts, r0, r1, sides=5):
+    rings = []
+    for k, p in enumerate(pts):
+        d = (pts[min(k + 1, len(pts) - 1)] - pts[max(k - 1, 0)]).normalized()
+        a = d.cross(Vector((0, 0, 1)) if abs(d.z) < .95 else Vector((1, 0, 0))).normalized()
+        b = d.cross(a)
+        r = r0 + (r1 - r0) * k / (len(pts) - 1)
+        rings.append([bm.verts.new(p + r * (math.cos(q) * a + math.sin(q) * b))
+                      for q in (2 * PI * j / sides for j in range(sides))])
+    for r_a, r_b in zip(rings, rings[1:]):
+        for j in range(sides):
+            bm.faces.new((r_a[j], r_a[(j + 1) % sides], r_b[(j + 1) % sides], r_b[j]))
+
+
+def add_leaf(bm, base, yaw, pitch, length, width, droop=.3, fold=.35, roll=0.0, heart=False, n=8):
+    """A single curved leaf: tapered outline, V-folded along the midrib, drooping toward the tip."""
+    rot = Matrix.Rotation(yaw, 3, "Z") @ Matrix.Rotation(-pitch, 3, "Y") @ Matrix.Rotation(roll, 3, "X")
+    base, rows = Vector(base), []
+    for i in range(n + 1):
+        t = i / n
+        w = width * math.sin(PI * t ** (.55 if heart else .75)) ** (.8 if heart else .7)
+        row = []
+        for s in (-1, -.5, 0, .5, 1):
+            local = Vector((length * t, s * w / 2, fold * abs(s) * w / 2 - droop * length * t * t
+                            + .04 * w * math.sin(9 * t) * s))
+            row.append(bm.verts.new(base + rot @ local))
+        rows.append(row)
+    for r_a, r_b in zip(rows, rows[1:]):
+        for j in range(4):
+            bm.faces.new((r_a[j], r_a[j + 1], r_b[j + 1], r_b[j]))
+
+
+def remove_faces(name, lo, hi):
+    """Delete the faces of a room mesh lying entirely inside a world-space box."""
+    obj = bpy.data.objects[name]
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    inside = lambda v: all(lo[i] <= (obj.matrix_world @ v.co)[i] <= hi[i] for i in range(3))
+    faces = [f for f in bm.faces if all(inside(v) for v in f.verts)]
+    assert faces, "Nothing to remove in " + name
+    bmesh.ops.delete(bm, geom=faces, context="FACES")
+    bm.to_mesh(obj.data)
+    bm.free()
+
+
+def soil(zone, x, y, z, r):
+    cyl(zone, flat("Potting soil", (.07, .05, .035), .95), (x, y, z), r, .012, verts=20, bevel=0)
+
+
+def rubber_plant(zone, x, y, z):
+    """Floor plant: three woody stems with broad, glossy alternate leaves; z is the soil height."""
+    rng = random.Random(7)
+    dark, young = mat("Plant leaves"), flat("Young leaves", (.20, .36, .12), .45)
+    stems, old, new = bmesh.new(), bmesh.new(), bmesh.new()
+    for k, (dx, dy, h) in enumerate(((-.06, -.02, .66), (.07, -.06, .56), (.0, .05, .5), (-.09, -.08, .4),
+                                     (.08, .03, .34))):
+        pts = curve((x + dx * .15, y + dy * .15, z), (x + dx * .35, y + dy * .35, z + h * .5), (x + dx, y + dy, z + h), 8)
+        add_tube(stems, pts, .01, .006, sides=6)
+        leaves = 9 - k
+        for i in range(leaves):
+            t = .25 + .75 * i / (leaves - 1)
+            p = pts[round(t * 8)]
+            yaw = -PI / 2 + ((i * 2.4 + k * 1.3) % 3.8 - 1.9)
+            top = i == leaves - 1
+            length = rng.uniform(.14, .18) * (.75 if top else 1)
+            add_leaf(new if top or rng.random() < .25 else old, p, yaw,
+                     math.radians(65 if top else rng.uniform(10, 40)), length, length * .68,
+                     droop=.15 if top else .35, fold=.28, roll=rng.uniform(-.3, .3), n=9)
+    for bm, m, name in ((stems, flat("Woody stem", (.20, .13, .07), .8), "stem"), (old, dark, "leaf"),
+                        (new, young, "young leaf")):
+        finish(mesh_obj("rubber plant " + name, bm), zone, m, smooth=True)
+
+
+def pothos(zone, x, y, z, front_y, drop):
+    """Trailing plant: heart-shaped leaves on the pot plus vines hanging over the front edge."""
+    rng = random.Random(3)
+    vines, leaves = bmesh.new(), bmesh.new()
+    for i in range(14):
         a = i * 2.39996
-        rr = spread * (.35 + .65 * ((i * 37) % 11) / 10)
-        h = z + height * (.45 + .55 * ((i * 53) % 9) / 8)
-        ball(zone, green, (x + rr * math.cos(a), y + rr * math.sin(a), h), size,
-             scale=(1, .45, 1.6), rot=(.5 * math.sin(a), .5 * math.cos(a), a), seg=8, rings=5)
+        r = .015 + .035 * (i % 3) / 2
+        add_leaf(leaves, (x + r * math.cos(a), y + r * math.sin(a), z + .01 * (i % 2)), a,
+                 math.radians(rng.uniform(20, 65)), rng.uniform(.055, .075), .05, droop=.35, fold=.25, heart=True)
+    for dx, dz in ((-.07, drop), (-.01, drop * .65), (.05, drop * .85)):
+        pts = curve((x + dx * .5, y - .05, z), (x + dx, front_y - .05, z + .03), (x + dx * 1.3, front_y - .03, z + dz), 10)
+        add_tube(vines, pts, .003, .0025, sides=4)
+        for k in range(2, 11, 2):
+            side = 1 if k % 4 else -1
+            add_leaf(leaves, pts[k], -PI / 2 + side * 1.1, math.radians(rng.uniform(-5, 20)),
+                     rng.uniform(.04, .052), .038, droop=.3, fold=.25, heart=True, roll=side * .3)
+    finish(mesh_obj("pothos vines", vines), zone, flat("Plant stem", (.22, .30, .10), .6))
+    finish(mesh_obj("pothos leaves", leaves), zone, flat("Young leaves", (.20, .36, .12), .45))
+
+
+def herb(zone, x, y, z, seed):
+    """Small basil-like herb: a few upright stems with opposite leaf pairs."""
+    rng = random.Random(seed)
+    stems, leaves = bmesh.new(), bmesh.new()
+    for i in range(7):
+        a = i * 2.4 + seed
+        lean = rng.uniform(.008, .028)
+        top = (x + lean * math.cos(a), y + lean * math.sin(a), z + rng.uniform(.08, .125))
+        pts = curve((x + .006 * math.cos(a), y + .006 * math.sin(a), z), (x, y, z + .04), top, 4)
+        add_tube(stems, pts, .0022, .0015, sides=4)
+        for k, size in ((2, .04), (3, .034), (4, .024)):
+            for side in (0, PI):
+                add_leaf(leaves, pts[k], a + k * PI / 2 + side, math.radians(30), size, size * .62,
+                         droop=.25, fold=.4, n=5)
+    finish(mesh_obj("herb stems", stems), zone, flat("Plant stem", (.22, .30, .10), .6))
+    finish(mesh_obj("herb leaves", leaves), zone, mat("Plant leaves"))
+
+
+def lavender(zone, x, y, z, away=PI):
+    """Lavender: thin upright stems with whorled bud spikes and narrow grey-green leaves at the base."""
+    rng = random.Random(11)
+    stems, leaves = bmesh.new(), bmesh.new()
+    buds = flat("Lavender buds", (.30, .20, .50), .8)
+    grey = flat("Grey-green leaves", (.25, .32, .20), .7)
+    for i in range(20):
+        a = away + rng.uniform(-1.4, 1.4)
+        lean = rng.uniform(.0, .09)
+        h = rng.uniform(.26, .36)
+        pts = curve((x + .01 * math.cos(a), y + .01 * math.sin(a), z), (x + lean * .3 * math.cos(a), y + lean * .3 * math.sin(a), z + h * .5),
+                    (x + lean * math.cos(a), y + lean * math.sin(a), z + h), 6)
+        add_tube(stems, pts, .002, .0015, sides=4)
+        tip = pts[-1]
+        for k in range(6):
+            q = pts[-3].lerp(tip, k / 5)
+            ball(zone, buds, (q.x, q.y, q.z), .0085 - .0008 * k, scale=(1, 1, 1.5), seg=6, rings=4)
+    for i in range(16):
+        a = away + (i - 7.5) * .3
+        add_leaf(leaves, (x, y, z), a, math.radians(rng.uniform(50, 75)), rng.uniform(.07, .1), .01,
+                 droop=.25, fold=.5, n=5)
+    finish(mesh_obj("lavender stems", stems), zone, grey)
+    finish(mesh_obj("lavender leaves", leaves), zone, grey)
 
 
 def add_rug():
@@ -179,10 +321,8 @@ def add_back_wall():
     top = z0 + h + .02
     # Trailing plant (left), books and candle (middle), vase with stems (right).
     cyl("decoration", mat("PBR unglazed terracotta"), (.48, 2.03, top + .07), .085, .14, r2=.07, verts=20)
-    leaves("decoration", .48, 2.0, top + .12, .12, .14, 9, .05)
-    for i in range(4):
-        ball("decoration", mat("Plant leaves"), (.36 - .02 * i, 1.93 - .01 * i, top - .02 - .06 * i), .035,
-             scale=(1, .45, 1.5), seg=8, rings=5)
+    soil("decoration", .48, 2.03, top + .128, .066)
+    pothos("decoration", .48, 2.03, top + .134, y0 - .04, -.3)
     b = book_stack("decoration", 1.08, 2.03, top, [
         (.24, .17, .035, flat("Dusty blue cloth", (.22, .30, .40), .8)),
         (.21, .15, .03, flat("Mustard cloth", (.62, .43, .13), .8)),
@@ -199,10 +339,8 @@ def add_back_wall():
     fz = surface(-.12, 1.95, .3)
     cyl("decoration", mat("PBR unglazed terracotta"), (-.12, 1.96, fz + .15), .15, .3, r2=.12, verts=24)
     cyl("decoration", mat("Refined warm-walnut"), (-.12, 1.96, fz + .015), .13, .03, verts=24)
-    for a in (-.18, .05, .22):
-        cyl("decoration", mat("Plant leaves"), (-.12 + .08 * math.sin(a), 1.96, fz + .48), .01, .4,
-            rot=(0, a, 0), verts=6, bevel=0)
-    leaves("decoration", -.12, 1.94, fz + .34, .2, .5, 22, .08)
+    soil("decoration", -.12, 1.96, fz + .285, .115)
+    rubber_plant("decoration", -.12, 1.96, fz + .29)
     # Wall clock above the plant.
     cz, wy = 1.72, 2.205
     cyl("decoration", mat("Warm white porcelain"), (-.12, wy - .012, cz), .15, .02, rot=(PI / 2, 0, 0), verts=32)
@@ -231,6 +369,13 @@ def add_bed_corner():
             bevel=0, smooth=False)
         cyl("bed", sun, (cx - w * .18, wy - .033, cz + (h - .06) * .22), min(w, h) * .09, .004,
             rot=(PI / 2, 0, 0), verts=20, bevel=0)
+    # Replace the room's two-blob lavender on the wall shelf with stems and bud spikes.
+    bpy.data.objects.remove(bpy.data.objects["bed - Plant leaves"])
+    remove_faces("bed - Refined woven plum-linen", (3.6, 1.28, 1.38), (3.95, 1.58, 2.0))
+    bpy.context.view_layer.update()
+    pz = surface(3.76, 1.42, 2.0)
+    soil("bed", 3.76, 1.42, pz + .004, .105)
+    lavender("bed", 3.76, 1.42, pz + .01)
     # Nightstand: small book and a reading candle.
     nz = surface(2.17, 1.45, 1.0)
     b = book_stack("bed", 2.18, 1.42, nz, [(.16, .12, .03, flat("Dusty blue cloth", (.22, .30, .40), .8))], turn=.3)
@@ -284,9 +429,10 @@ def add_kitchen():
             box("kitchen", walnut, (x, ry - .03, rz - .25), (.06, .008, .08), bevel=.004)
     # Herbs on the window sill.
     wz = surface(-2.85, 2.08)
-    for x in (-3.1, -2.92, -2.24):
+    for i, x in enumerate((-3.1, -2.92, -2.24)):
         cyl("kitchen", mat("PBR unglazed terracotta"), (x, 2.09, wz + .04), .045, .08, r2=.036, verts=16)
-        leaves("kitchen", x, 2.08, wz + .07, .04, .07, 6, .03)
+        soil("kitchen", x, 2.09, wz + .074, .034)
+        herb("kitchen", x, 2.09, wz + .078, i + 1)
 
 
 def add_desk():

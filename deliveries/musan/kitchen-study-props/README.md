@@ -2,7 +2,7 @@
 
 ## 差し替えるもの
 
-`models/kitchen-study-props.glb` は部屋だけです（約8.1 MB、10 MiB未満）。既存の部屋GLBと置き換えてください。
+`models/kitchen-study-props.glb` は部屋だけです（約8.5 MB、10 MiB未満）。既存の部屋GLBと置き換えてください。
 むーさん本体は含みません。キャラクターは [`latest/scene-placement.json`](../latest/scene-placement.json) の指定どおりに重ねます。
 プレビューの縮尺確認には元の `musan-butler-detail-v12.glb` を使っています。調整版 `musan-butler-refined.glb` も同じ配置・縮尺です。
 配置・縮尺はそのままで使えます。中央の空き領域は維持しています。
@@ -22,6 +22,8 @@
 - **書斎:** 机に本の山とお茶の入ったマグ、ペン立てを追加しました。
 
 新しい小物は既存の材質（木・リネン・釉薬・真鍮）を共有し、色は部屋にある紫・セージ・からし色に揃えています。
+- **植物:** 観葉植物は茎と1枚ずつ曲がった葉（先細りの輪郭・中央の折れ・先端の垂れ）で作り直しました。床はゴムの木風の5本立ち、サイドボードは鉢から垂れるポトス、窓辺は対生葉のハーブ、ベッド棚のラベンダーは元の部屋の葉の塊と花穂を取り除き、細い茎と粒の花穂・細葉で置き換えています。
+
 大きさはむーさん（縮尺1.15）と既存家具に合わせ、下書きで大きすぎた床の植物を縮め、スリッパは外しました。
 小物はすべて実メッシュへのレイキャストで天板・床の上に置いています。
 
@@ -29,9 +31,9 @@
 
 | 項目 | 値 |
 | --- | --- |
-| 部屋GLB | 8,083,692 bytes（約8.1 MB） |
-| 追加した小物の三角形 | 17,588 |
-| 部屋全体の三角形 | 116,017 |
+| 部屋GLB | 8,466,672 bytes（約8.5 MB） |
+| 追加した小物の三角形 | 29,672 |
+| 部屋全体の三角形 | 125,889 |
 | メッシュ / 材質 / 画像 | 86 / 40 / 26 |
 | 外部参照URI | 0 |
 
@@ -54,6 +56,7 @@
 | [bed-tea-corner](previews/bed-tea-corner.jpg) | ベッドとお茶の角 |
 | [kitchen-detail](previews/kitchen-detail.jpg) | キッチン |
 | [study-detail](previews/study-detail.jpg) / [desk-detail](previews/desk-detail.jpg) | 書斎 |
+| [plant-detail](previews/plant-detail.jpg) / [lavender-shelf](previews/lavender-shelf.jpg) | 植物の寄り |
 
 ![全景](previews/wide-room.jpg)
 ![むーさんとの縮尺](previews/musan-scale.jpg)
