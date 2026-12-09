@@ -7,9 +7,8 @@ import struct
 from zipfile import ZipFile
 
 from build import LATEST, OUTPUT, PILE_COUNT, SOURCE
-from review import ARCHIVE
+from review import ARCHIVE, PREVIEWS
 
-PREVIEWS = ("turnaround", "before-after", "silhouette", "face", "fabric")
 MANIFEST = LATEST / "manifest.json"
 
 

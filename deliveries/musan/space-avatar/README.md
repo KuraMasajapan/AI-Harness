@@ -9,6 +9,8 @@
 | 接地位置と高さを揃えた外形 | [シルエット重ね合わせ](../latest/previews/space-silhouette.jpg) |
 | 目・口・頬・毛並み | [顔の寄り](../latest/previews/space-face.jpg) |
 | 背面の襟・織り目・燕尾の付け根 | [生地の寄り](../latest/previews/space-fabric.jpg) |
+| PR #21 と比較した側面輪郭 | [側面輪郭](../latest/previews/space-side-contour.jpg) |
+| 目・口・頬の測定値と側面位置 | [顔のランドマーク](../latest/previews/space-face-landmarks.jpg) |
 
 [スペース用 GLB](../latest/models/musan-butler-refined.glb) は 10 MB 以下で、テクスチャはすべて内包しています。v12 と足元原点・配置・縮尺を共有します。着せ替え用モデルと衣装、旧 v12 は変更していません。
 
@@ -21,8 +23,9 @@
 ```sh
 python -m pip install -r ../butler-outfit/requirements-build.txt
 OPENBLAS_NUM_THREADS=1 python build.py
-python review.py --work /path/to/review-work --samples 20
+git show 7455486:deliveries/musan/latest/models/musan-butler-refined.glb > /path/to/pr21.glb
+python review.py --work /path/to/review-work --samples 20 --merged /path/to/pr21.glb
 python verify.py --update-manifest
 ```
 
-`build.py` は v12 を直接読み込みます。`review.py` は旧版・調整版の配布 GLB を再インポートしてレンダーします。`verify.py` は容量、自己完結性、元の素体の三角形数、新しい毛の三角形数、マテリアル、配置、マニフェストを検査します。マニフェストを更新せず検査する場合は `python verify.py` を実行します。
+`build.py` は v12 を直接読み込みます。袖・身頃・燕尾は固定点を設けて素体の上で布シミュレーションを行い、結果を静的メッシュとして出力します。`review.py` は配布 GLB を再インポートしてレンダーします。`--merged` は側面輪郭と顔の測定画像を生成するための比較元です。`verify.py` は容量、自己完結性、元の素体の三角形数、新しい毛の三角形数、マテリアル、配置、マニフェストを検査します。マニフェストを更新せず検査する場合は `python verify.py` を実行します。

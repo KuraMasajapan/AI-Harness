@@ -12,7 +12,10 @@ from tailoring import tailor
 LATEST = Path(__file__).resolve().parents[1] / "latest"
 SOURCE = LATEST / "models/musan-butler-detail-v12.glb"
 OUTPUT = LATEST / "models/musan-butler-refined.glb"
-PILE_COUNT = 60_000
+PILE_COUNT = 58_000
+PROFILE_Z = (0, .07, .15, .23, .32, .44, .55, .64, .74, .84, .94, 1.02)
+PROFILE_FRONT = (0, -.001, -.033, -.041, .026, -.009, .020, .031, .010, .003, 0, 0)
+PROFILE_BACK = (.002, .003, .006, -.016, -.047, -.059, -.060, -.050, -.033, -.020, -.006, 0)
 
 
 def smooth(a, b, value):
@@ -81,6 +84,21 @@ def set_world_vertices(obj, xyz, field=None):
             mesh.normals_split_custom_set(result.tolist())
         else:
             mesh.normals_split_custom_set_from_vertices(result.tolist())
+
+
+def fit_side_profile(points):
+    x, y, z = points.T
+    front = np.interp(z, PROFILE_Z, PROFILE_FRONT)
+    back = np.interp(z, PROFILE_Z, PROFILE_BACK)
+    orbit = .024 * np.exp(-((abs(x) - .10) / .049)**2 - ((z - .768) / .053)**2)
+    head = .023 * smooth(.67, .83, z) * (1 - smooth(.91, 1.0, z)) * smooth(.14, .23, abs(x))
+    return np.column_stack((x * (1 + head), y + (front + orbit) * smooth(.025, .17, -y)
+                            + back * smooth(.02, .19, y), z))
+
+
+def fit_towel_profile(points):
+    x, y, z = points.T
+    return np.column_stack((x, y + .055 * smooth(.10, .24, -y), z))
 
 
 def shader(material):
@@ -154,7 +172,7 @@ def plush(body):
     for face in mesh.polygons:
         if face.material_index == 0:
             skin[face.loop_start:face.loop_start + face.loop_total] = True
-    blush = .87 * np.exp(-((abs(x) - .126) / .058)**2 - ((z - .723) / .046)**2)
+    blush = .87 * np.exp(-((abs(x) - .113) / .053)**2 - ((z - .743) / .043)**2)
     blush *= 1 - smooth(-.170, -.125, y)
     edge = np.sqrt((x / .193)**2 + ((z - .751) / .145)**2)
     skin_tone = np.array([1., .75, .445])
@@ -244,10 +262,10 @@ def expression(body):
         obj = bpy.data.objects[f"Black button eye {suffix}"]
         xyz = world_vertices(obj)
         center = (xyz.max(axis=0) + xyz.min(axis=0)) * .5
-        x, z = side * .103, .773
+        x, z = side * .099, .777
         hit, at, _, _ = body.ray_cast(Vector((x, -1, z)), Vector((0, 1, 0)))
         assert hit
-        set_world_vertices(obj, (xyz - center) * [1.19, 1.12, 1.108] + [x, at.y - .007, z])
+        set_world_vertices(obj, (xyz - center) * [1.13, 1.08, 1.04] + [x, at.y - .006, z])
     eyes = shader(bpy.data.materials["Glossy black round eyes"])
     eyes.inputs["Roughness"].default_value = .09
     eyes.inputs["Coat Weight"].default_value = .42
@@ -255,8 +273,13 @@ def expression(body):
     xyz = world_vertices(obj)
     x, y, z = xyz.T
     t = np.clip(x / .030, -1, 1)
-    z = .714 + .014 * t**2 + 1.64 * (z - (.714 + .008 * t**2))
-    set_world_vertices(obj, np.column_stack((x * 1.08, y - .004, z)))
+    z = .753 + .011 * t**2 + 1.45 * (z - (.714 + .008 * t**2))
+    x = x * 1.02
+    for i, (horizontal, height) in enumerate(zip(x, z)):
+        hit, at, _, _ = body.ray_cast(Vector((horizontal, -1, height)), Vector((0, 1, 0)))
+        assert hit
+        y[i] = at.y - .003
+    set_world_vertices(obj, np.column_stack((x, y, z)))
 
 
 def soften_accessories():
@@ -292,10 +315,14 @@ def build(output):
             set_world_vertices(obj, world_vertices(obj), deform)
     soften_body(body)
     plush(body)
-    groom(body, bpy.data.objects["Short plush silhouette fibres"])
     expression(body)
     soften_accessories()
-    tailor(world_vertices, set_world_vertices, shader)
+    tailor(body, world_vertices, set_world_vertices, shader)
+    for obj in list(bpy.context.scene.objects):
+        if obj.type == "MESH" and not obj.name.startswith("Short plush"):
+            profile = fit_towel_profile if obj.name.startswith(("Draped service towel", "Towel folded hem")) else fit_side_profile
+            set_world_vertices(obj, world_vertices(obj), profile)
+    groom(body, bpy.data.objects["Short plush silhouette fibres"])
     output.parent.mkdir(exist_ok=True)
     bpy.ops.export_scene.gltf(filepath=str(output), export_format="GLB", export_apply=True,
                               export_vertex_color="ACTIVE", export_all_vertex_colors=False)
