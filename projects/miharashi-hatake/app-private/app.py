@@ -189,6 +189,13 @@ def ins(sql, args):
 
 app = FastAPI(title="みはらし畑 private")
 
+@app.middleware("http")
+async def no_store_api(request: Request, call_next):
+    resp = await call_next(request)
+    if request.url.path.startswith("/api/"):
+        resp.headers["Cache-Control"] = "no-store"
+    return resp
+
 class Region(BaseModel):
     map_id: int = 1
     name: str
