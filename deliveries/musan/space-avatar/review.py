@@ -12,24 +12,25 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from build import LATEST, OUTPUT, SOURCE
 
 ARCHIVE = LATEST.parent / "butler-outfit/Musan_Butler_Outfit_Refined_2026-11-28.zip"
+FRONT_REFERENCE = Path(__file__).resolve().parent / "reference/IMG_4941.webp"
 VIEWS = ("Front", "Side", "Back")
 REFERENCE = ((30, 117, 326, 495), (339, 117, 542, 495), (548, 117, 807, 495))
 PAPER, INK = "#f7f4ee", "#302b25"
 PREVIEWS = ("turnaround", "before-after", "silhouette", "face", "fabric", "side-contour", "face-landmarks")
 
-# Search windows are annotated in native IMG_4914 and orthographic-render pixels.
+# Search windows are annotated in native reference and orthographic-render pixels.
 FACE_WINDOWS = {
     "reference": {
-        "eyes": ((127, 189, 164, 226), (202, 189, 238, 226)),
-        "mouth": (168, 214, 207, 241),
-        "cheeks": ((117, 214, 165, 248), (206, 214, 252, 249)),
+        "eyes": ((608, 379, 681, 467), (927, 379, 995, 467)),
+        "mouth": (748, 467, 858, 525),
+        "cheeks": ((571, 443, 690, 547), (922, 443, 1051, 547)),
         "side_eye": (366, 191, 384, 211), "side_cheek": (356, 208, 389, 239),
     },
     "render": {
-        "eyes": ((240, 148, 285, 196), (352, 148, 398, 196)),
-        "mouth": (291, 187, 349, 230),
-        "cheeks": ((219, 170, 284, 226), (351, 170, 421, 226)),
-        "side_eye": (181, 147, 221, 193), "side_cheek": (184, 174, 224, 229),
+        "eyes": ((240, 139, 285, 196), (352, 139, 398, 196)),
+        "mouth": (291, 174, 349, 230),
+        "cheeks": ((219, 160, 284, 221), (351, 160, 421, 221)),
+        "side_eye": (181, 130, 225, 193), "side_cheek": (184, 164, 228, 225),
     },
 }
 
@@ -98,7 +99,7 @@ def put(canvas, img, center, size):
     canvas.paste(img, (center[0] - img.width // 2, center[1] - img.height // 2), img)
 
 
-def grid_sheet(title, note, original, refined, output):
+def grid_sheet(title, note, original, refined, output, alternate_front=None):
     canvas = Image.new("RGB", (1500, 1050), PAPER)
     draw = banner(canvas, title, note)
     for i, view in enumerate(VIEWS):
@@ -106,6 +107,9 @@ def grid_sheet(title, note, original, refined, output):
         draw.text((x, 128), view, anchor="mt", font=font(24, True), fill=INK)
         put(canvas, original[i], (x, 376), (438, 405))
         put(canvas, refined[i], (x, 815), (438, 424))
+    if alternate_front is not None:
+        put(canvas, alternate_front, (442, 511), (106, 134))
+        draw.text((442, 583), "IMG_4914", anchor="mt", font=font(13), fill=INK)
     canvas.save(output, quality=95, subsampling=0)
 
 
@@ -219,8 +223,8 @@ def face_landmarks(reference, merged, refined, output):
     draw = banner(canvas, "Musan | Face landmarks", "Black-pixel centroids and weighted cheek colour; percentages of each view’s head width")
     measurements = {}
     for i, (label, (front, side), crops) in enumerate(zip(
-            ("IMG_4914", "Merged PR #21", "Refined"), (reference, merged, refined),
-            (((79, 117, 283, 268), (350, 117, 524, 261)), ((170, 34, 470, 260), (179, 34, 458, 257)),
+            ("IMG_4941 front / IMG_4914 side", "Merged PR #21", "Refined"), (reference, merged, refined),
+            (((377, 76, 1220, 686), (350, 117, 524, 261)), ((170, 34, 470, 260), (179, 34, 458, 257)),
              ((170, 33, 470, 260), (180, 33, 447, 257))))):
         windows = FACE_WINDOWS["reference" if i == 0 else "render"]
         eyes = [landmark(front, box) for box in windows["eyes"]]
@@ -278,19 +282,21 @@ def review(work, output, refined, samples, reuse_base, merged):
     with ZipFile(ARCHIVE) as archive, archive.open("reference/IMG_4914.png") as f:
         ref = Image.open(f).convert("RGB")
     assert ref.size == (1122, 1402)
-    original = [ref.crop(box) for box in REFERENCE]
+    front = Image.open(FRONT_REFERENCE).convert("RGB")
+    assert front.size == (1600, 1600)
+    original = [front, *(ref.crop(box) for box in REFERENCE[1:])]
     baseline, after = ([Image.open(work / name / f"{view}.png") for view in VIEWS]
                        for name in ("before", "after"))
     output.mkdir(parents=True, exist_ok=True)
     grid_sheet("Musan | Original turnaround and refined GLB",
-               "Top: supplied turnaround  /  Bottom: exported GLB under neutral studio lights",
-               original, after, output / "space-turnaround.jpg")
+               "Top: IMG_4941 front and IMG_4914 side/back  /  Bottom: exported GLB",
+               original, after, output / "space-turnaround.jpg", alternate_front=ref.crop(REFERENCE[0]))
     grid_sheet("Musan | Before and after", "Top: v12  /  Bottom: refinement  /  Same cameras and lighting",
                baseline, after, output / "space-before-after.jpg")
     scores = overlay(original, baseline, after, output / "space-silhouette.jpg")
-    for view, title, crop in [("Face", "Face and cream plush", (65, 117, 293, 291)),
-                               ("Fabric", "Woven wool and folded collar", (545, 255, 790, 448))]:
-        detail(ref, Image.open(work / "before" / f"{view}.png"), Image.open(work / "after" / f"{view}.png"),
+    for view, title, photo, crop in [("Face", "Face and cream plush", front, (355, 70, 1240, 685)),
+                                      ("Fabric", "Woven wool and folded collar", ref, (545, 255, 790, 448))]:
+        detail(photo, Image.open(work / "before" / f"{view}.png"), Image.open(work / "after" / f"{view}.png"),
                output / f"space-{view.lower()}.jpg", title, crop)
     print("Rough silhouette IoU (height aligned, includes accessories):", json.dumps(scores))
     if merged:
@@ -303,7 +309,7 @@ def review(work, output, refined, samples, reuse_base, merged):
             for view, ref, actual in zip(VIEWS, original, previous)
         }))
         side_contour(original[1], previous[1], after[1], output / "space-side-contour.jpg")
-        face_landmarks((ref, ref), previous[:2], after[:2], output / "space-face-landmarks.jpg")
+        face_landmarks((front, ref), previous[:2], after[:2], output / "space-face-landmarks.jpg")
 
 
 if __name__ == "__main__":

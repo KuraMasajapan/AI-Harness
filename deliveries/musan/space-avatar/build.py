@@ -3,6 +3,7 @@ import argparse
 from pathlib import Path
 
 import bpy
+import bmesh
 import numpy as np
 from mathutils import Vector
 from mathutils.kdtree import KDTree
@@ -92,8 +93,11 @@ def fit_side_profile(points):
     back = np.interp(z, PROFILE_Z, PROFILE_BACK)
     orbit = .024 * np.exp(-((abs(x) - .10) / .049)**2 - ((z - .768) / .053)**2)
     head = .023 * smooth(.67, .83, z) * (1 - smooth(.91, 1.0, z)) * smooth(.14, .23, abs(x))
-    return np.column_stack((x * (1 + head), y + (front + orbit) * smooth(.025, .17, -y)
-                            + back * smooth(.02, .19, y), z))
+    legs = .060 * smooth(.025, .070, z) * (1 - smooth(.085, .135, z))
+    hips = .043 * smooth(.135, .205, z) * (1 - smooth(.23, .28, z))
+    crown_shift = .004 * smooth(.70, .88, z)
+    return np.column_stack((x * (1 + head + legs - hips), y + (front + orbit) * smooth(.025, .17, -y)
+                            + back * smooth(.02, .19, y) + crown_shift, z))
 
 
 def fit_towel_profile(points):
@@ -136,12 +140,16 @@ def soften_body(body):
     count = np.bincount(src, minlength=len(xyz))[:, None]
     x, y, z = xyz.T
     rim = np.sqrt((x / .193)**2 + ((z - .751) / .145)**2)
-    face_rim = smooth(.71, .94, rim) * (1 - smooth(1.03, 1.21, rim)) * (1 - smooth(-.158, -.070, y))
+    face_rim = smooth(.65, .87, rim) * (1 - smooth(1.10, 1.28, rim)) * (1 - smooth(-.145, -.058, y))
     lower = (1 - smooth(.249, .339, z)) * (1 - smooth(.27, .32, abs(x)))
     strength = np.maximum(face_rim, lower)[:, None]
     for factor in [.49, -.44] * 14:
         total = np.column_stack([np.bincount(src, weights=axis[dst], minlength=len(xyz)) for axis in xyz.T])
         xyz = xyz + (total / np.maximum(count, 1) - xyz) * strength * factor
+    for _ in range(16):
+        depth = xyz[:, 1]
+        average = np.bincount(src, weights=depth[dst], minlength=len(xyz)) / np.maximum(count[:, 0], 1)
+        xyz[:, 1] += .68 * face_rim * (average - depth)
     set_world_vertices(body, xyz[lookup])
     mesh.calc_loop_triangles()
     triangles = lookup[np.asarray([t.vertices[:] for t in mesh.loop_triangles])]
@@ -172,13 +180,13 @@ def plush(body):
     for face in mesh.polygons:
         if face.material_index == 0:
             skin[face.loop_start:face.loop_start + face.loop_total] = True
-    blush = .87 * np.exp(-((abs(x) - .113) / .053)**2 - ((z - .743) / .043)**2)
+    blush = .91 * np.exp(-((abs(x) - .118) / .058)**2 - ((z - .761) / .046)**2)
     blush *= 1 - smooth(-.170, -.125, y)
     edge = np.sqrt((x / .193)**2 + ((z - .751) / .145)**2)
     skin_tone = np.array([1., .75, .445])
     cheek_tone = np.array([1., .285, .19])
     fur_tone = np.array([.88, .60, .345])
-    t = smooth(.69, .96, edge)[:, None]
+    t = smooth(.61, 1.02, edge)[:, None]
     colored = skin_tone + blush[:, None] * (cheek_tone - skin_tone)
     c[skin, :3] = (colored * (1 - t) + fur_tone * t)[skin]
     c[~skin, :3] = 1
@@ -194,6 +202,9 @@ def plush(body):
         node.inputs["Sheen Tint"].default_value = (.32, .20, .10, 1)
         node.inputs["Sheen Roughness"].default_value = .83
     skin_material = mesh.materials[0]
+    skin_node = shader(skin_material)
+    skin_node.inputs["Emission Color"].default_value = (*fur_tone, 1)
+    skin_node.inputs["Emission Strength"].default_value = .085
     fibre = shader(bpy.data.materials["Matte cream fibre"])
     fibre.inputs["Emission Color"].default_value = (*fur_tone, 1)
     fibre.inputs["Emission Strength"].default_value = .22
@@ -205,7 +216,42 @@ def plush(body):
     normal = graph.nodes.new("ShaderNodeNormalMap")
     normal.inputs["Strength"].default_value = .26
     graph.links.new(tex.outputs["Color"], normal.inputs["Color"])
-    graph.links.new(normal.outputs["Normal"], shader(skin_material).inputs["Normal"])
+    graph.links.new(normal.outputs["Normal"], skin_node.inputs["Normal"])
+
+
+def seal_face_rim(body):
+    mesh = body.data
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bm.transform(body.matrix_world)
+    bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=.00001)
+    edges = [e for e in bm.edges if e.is_boundary
+             and all(v.co.y < -.11 and .79 < v.co.z < .95 for v in e.verts)]
+    filled = bmesh.ops.holes_fill(bm, edges=edges, sides=12)["faces"]
+    assert filled
+    vertices = list({v for face in filled for v in face.verts})
+    vertices.sort(key=lambda v: tuple(v.co))
+    ids = {v: i for i, v in enumerate(vertices)}
+    patch = bpy.data.meshes.new("Sealed Tripo face rim")
+    patch.from_pydata([v.co[:] for v in vertices], [], [[ids[v] for v in f.verts] for f in filled])
+    bm.free()
+    patch.materials.append(mesh.materials[0])
+    colors = patch.color_attributes.new(name=mesh.color_attributes.active_color.name, type="FLOAT_COLOR", domain="CORNER")
+    patch.color_attributes.active_color = colors
+    source = world_vertices(body)
+    tree = KDTree(len(source))
+    for i, co in enumerate(source):
+        tree.insert(co, i)
+    tree.balance()
+    source_colors = {loop.vertex_index: mesh.color_attributes.active_color.data[loop.index].color[:]
+                     for loop in mesh.loops}
+    for loop in patch.loops:
+        _, i, _ = tree.find(patch.vertices[loop.vertex_index].co)
+        colors.data[loop.index].color = source_colors[i]
+    for polygon in patch.polygons:
+        polygon.use_smooth = True
+    obj = bpy.data.objects.new(patch.name, patch)
+    bpy.context.scene.collection.objects.link(obj)
 
 
 def groom(body, original):
@@ -221,7 +267,10 @@ def groom(body, original):
     x, y, z = center.T
     skin = np.asarray([t.material_index == 0 for t in mesh.loop_triangles])
     face_radius = np.sqrt((x / .194)**2 + ((z - .750) / .146)**2)
-    rim = np.where(skin, .90 * smooth(.77, 1.005, face_radius), 1.)
+    front_face = (1 - smooth(-.15, -.07, y)) * smooth(.59, .66, z)
+    feather = smooth(.89, 1.21, face_radius)
+    rim = 1 - front_face * (1 - feather)
+    rim = np.where(skin, rim * .8, rim)
     legs = smooth(.002, .017, z) * (1 - smooth(.235, .335, z))
     hands = smooth(.277, .345, abs(x)) * (1 - smooth(.423, .518, z))
     visible = np.maximum.reduce([smooth(.585, .652, z), 1.28 * legs, .55 * hands])
@@ -240,7 +289,7 @@ def groom(body, original):
     direction = np.cross(normal, rng.normal(size=(count, 3)))
     direction /= np.maximum(np.linalg.norm(direction, axis=1, keepdims=True), 1e-8)
     length = rng.uniform(.0048, .0086, (count, 1))
-    length *= np.where(skin[selected], .45 + .55 * rim[selected], 1.)[:, None]
+    length *= (.40 + .60 * rim[selected])[:, None]
     width = rng.uniform(.00031, .00064, (count, 1))
     tangent = np.cross(direction, normal)
     pile = np.stack((roots - width * direction - normal * .00165,
@@ -261,19 +310,30 @@ def expression(body):
     for side, suffix in [(-1, "L"), (1, "R")]:
         obj = bpy.data.objects[f"Black button eye {suffix}"]
         xyz = world_vertices(obj)
-        center = (xyz.max(axis=0) + xyz.min(axis=0)) * .5
-        x, z = side * .099, .777
+        x, z = side * .102, .800
         hit, at, _, _ = body.ray_cast(Vector((x, -1, z)), Vector((0, 1, 0)))
         assert hit
-        set_world_vertices(obj, (xyz - center) * [1.13, 1.08, 1.04] + [x, at.y - .006, z])
+        radius = np.ptp(xyz, axis=0) * [.53, .60, .49]
+        hit_center = fit_side_profile(np.array([[x, at.y - .006, z]]))[0]
+        material = obj.data.materials[0]
+        name = obj.name
+        bpy.data.objects.remove(obj, do_unlink=True)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=24, location=hit_center)
+        eye = bpy.context.object
+        eye.name = name
+        eye.scale = radius
+        eye.data.materials.append(material)
+        for face in eye.data.polygons:
+            face.use_smooth = True
     eyes = shader(bpy.data.materials["Glossy black round eyes"])
-    eyes.inputs["Roughness"].default_value = .09
-    eyes.inputs["Coat Weight"].default_value = .42
+    eyes.inputs["Roughness"].default_value = .065
+    eyes.inputs["Coat Weight"].default_value = .80
+    eyes.inputs["Coat Roughness"].default_value = .045
     obj = bpy.data.objects["Small smile"]
     xyz = world_vertices(obj)
     x, y, z = xyz.T
     t = np.clip(x / .030, -1, 1)
-    z = .753 + .011 * t**2 + 1.45 * (z - (.714 + .008 * t**2))
+    z = .781 + .011 * t**2 + 1.45 * (z - (.714 + .008 * t**2))
     x = x * 1.02
     for i, (horizontal, height) in enumerate(zip(x, z)):
         hit, at, _, _ = body.ray_cast(Vector((horizontal, -1, height)), Vector((0, 1, 0)))
@@ -319,10 +379,11 @@ def build(output):
     soften_accessories()
     tailor(body, world_vertices, set_world_vertices, shader)
     for obj in list(bpy.context.scene.objects):
-        if obj.type == "MESH" and not obj.name.startswith("Short plush"):
+        if obj.type == "MESH" and not obj.name.startswith(("Short plush", "Black button eye")):
             profile = fit_towel_profile if obj.name.startswith(("Draped service towel", "Towel folded hem")) else fit_side_profile
             set_world_vertices(obj, world_vertices(obj), profile)
     groom(body, bpy.data.objects["Short plush silhouette fibres"])
+    seal_face_rim(body)
     output.parent.mkdir(exist_ok=True)
     bpy.ops.export_scene.gltf(filepath=str(output), export_format="GLB", export_apply=True,
                               export_vertex_color="ACTIVE", export_all_vertex_colors=False)

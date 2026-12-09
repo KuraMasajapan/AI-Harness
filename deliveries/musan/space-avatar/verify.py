@@ -7,7 +7,7 @@ import struct
 from zipfile import ZipFile
 
 from build import LATEST, OUTPUT, PILE_COUNT, SOURCE
-from review import ARCHIVE, PREVIEWS
+from review import ARCHIVE, FRONT_REFERENCE, PREVIEWS
 
 MANIFEST = LATEST / "manifest.json"
 
@@ -45,6 +45,8 @@ def verify(update):
     original = primitives(old, "tripo")
     assert triangle_count(new, body) == triangle_count(old, original)
     assert all({"POSITION", "NORMAL", "COLOR_0", "TEXCOORD_0"} <= part["attributes"].keys() for part in body)
+    rim = primitives(new, "Sealed Tripo face rim")
+    assert all({"POSITION", "NORMAL", "COLOR_0"} <= part["attributes"].keys() for part in rim)
     fibres = primitives(new, "Short plush silhouette fibres")
     assert triangle_count(new, fibres) == PILE_COUNT
     wool = find_material(new, "Midnight black wool")
@@ -56,7 +58,12 @@ def verify(update):
     ))
     assert not any(n.get("name", "").startswith(("Bound tail edge", "Collar turned edge"))
                    for n in new["nodes"])
-    assert find_material(new, "Glossy black round eyes")["pbrMetallicRoughness"]["roughnessFactor"] < .10
+    eyes = find_material(new, "Glossy black round eyes")
+    assert eyes["pbrMetallicRoughness"]["roughnessFactor"] < .08
+    assert eyes["extensions"]["KHR_materials_clearcoat"]["clearcoatFactor"] >= .75
+    assert sum(n.get("name", "").startswith("Black shirt placket button") for n in new["nodes"]) == 2
+    assert sum(n.get("name", "").startswith("Waistcoat button") for n in new["nodes"]) == 2
+    assert "KHR_materials_sheen" in find_material(new, "Burgundy velvet bow")["extensions"]
     placement_path = LATEST / "scene-placement.json"
     placed = json.loads(placement_path.read_text())
     assert LATEST / placed["avatar"]["file"] == OUTPUT
@@ -69,6 +76,7 @@ def verify(update):
     with ZipFile(ARCHIVE) as archive:
         ref_sha = hashlib.sha256(archive.read("reference/IMG_4914.png")).hexdigest()
     assert ref_sha == "3fd46f8b9114f3d490ea9215f5b58ee1389198d31079f013b84657cfa860a16f"
+    assert receipt(FRONT_REFERENCE)["sha256"] == "32111bb542e64635c5cefef133f89d22f1ae04635c6717c1d4ef6c749b803a60"
     fields = {
         "scene-placement.json": receipt(placement_path, **{
             **{key: previous[key] for key in ("source_zip", "source_entry", "source_sha256")},

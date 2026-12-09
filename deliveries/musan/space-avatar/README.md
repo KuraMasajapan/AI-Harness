@@ -4,7 +4,7 @@
 
 | 確認する箇所 | 画像 |
 | --- | --- |
-| 元の三面図と調整版・正面／側面／背面 | [三面比較](../latest/previews/space-turnaround.jpg) |
+| IMG_4941 の正面・IMG_4914 の三面図と調整版 | [三面比較](../latest/previews/space-turnaround.jpg) |
 | 同じ照明・カメラでの v12 と調整版 | [前後比較](../latest/previews/space-before-after.jpg) |
 | 接地位置と高さを揃えた外形 | [シルエット重ね合わせ](../latest/previews/space-silhouette.jpg) |
 | 目・口・頬・毛並み | [顔の寄り](../latest/previews/space-face.jpg) |
@@ -14,7 +14,7 @@
 
 [スペース用 GLB](../latest/models/musan-butler-refined.glb) は 10 MB 以下で、テクスチャはすべて内包しています。v12 と足元原点・配置・縮尺を共有します。着せ替え用モデルと衣装、旧 v12 は変更していません。
 
-参照は執事服 ZIP 内の `reference/IMG_4914.png` です。シルエットはタオルなどの小物を含む目安で、顔や生地の一致率ではありません。元絵の密な長い毛と完全に同じではなく、GLB は軽量な短い立体毛とノーマルマップで表現しています。印象は照明とビューアーに依存します。Muse・iPhone 上での表示や歩行リグは未検証・未実装です。
+正面は [IMG_4941](reference/IMG_4941.webp)、側面と背面は執事服 ZIP 内の `reference/IMG_4914.png` を参照しています。シルエットはタオルなどの小物を含む目安で、顔や生地の一致率ではありません。元絵の密な長い毛と完全に同じではなく、GLB は軽量な短い立体毛とノーマルマップで表現しています。印象は照明とビューアーに依存します。Muse・iPhone 上での表示や歩行リグは未検証・未実装です。
 
 ## 再制作
 
