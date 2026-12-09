@@ -9,6 +9,7 @@ GLBの直接ダウンロード用は [`latest/models/`](latest/models/)、確認
 | 執事服一式（フィット・丈・素材の調整版） | [musan-butler-outfit.glb](latest/models/musan-butler-outfit.glb) | [ZIP](butler-outfit/Musan_Butler_Outfit_Refined_2026-11-28.zip) / [詳細](butler-outfit/README.md) |
 | 書斎・台所の部屋（窓の夕景を含む） | [kitchen-study.glb](latest/models/kitchen-study.glb) | [ZIP](kitchen-study-refined/Musan_Kitchen_Study_Refined_2026-11-28.zip) / [詳細](kitchen-study-refined/README.md) |
 | 元の軽量執事むーさん v12（変更なし） | [musan-butler-detail-v12.glb](latest/models/musan-butler-detail-v12.glb) | 元のSummary ZIPと同じバイト列 |
+| むーさんの執事服 3 種（素体込みのスペース用 GLB） | [Midnight Service](latest/models/musan-butler-midnight-service.glb) / [Garden Reception](latest/models/musan-butler-garden-reception.glb) / [Ivory Gala](latest/models/musan-butler-ivory-gala.glb) | [比較画像](latest/previews/butler-outfit-variations.png) / [詳細・再制作](outfit-variations/README.md) |
 
 ## 組み合わせ
 
