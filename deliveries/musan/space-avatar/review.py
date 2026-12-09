@@ -17,6 +17,7 @@ VIEWS = ("Front", "Side", "Back")
 REFERENCE = ((30, 117, 326, 495), (339, 117, 542, 495), (548, 117, 807, 495))
 PAPER, INK = "#f7f4ee", "#302b25"
 PREVIEWS = ("turnaround", "before-after", "silhouette", "face", "fabric", "side-contour", "face-landmarks")
+FACE_ANGLES = ("Face three-quarter", "Face side")
 
 # Search windows are annotated in native reference and orthographic-render pixels.
 FACE_WINDOWS = {
@@ -69,6 +70,8 @@ def render(path, destination, samples, views=None):
         ("Side", (3, 0, .51), (0, 0, .51), 1.15, 640),
         ("Back", (0, 3, .51), (0, 0, .51), 1.15, 640),
         ("Face", (.23, -3, .78), (0, -.07, .788), .51, 680),
+        (FACE_ANGLES[0], (-2.03, -2.24, .87), (0, -.085, .80), .54, 740),
+        (FACE_ANGLES[1], (3, 0, .80), (0, -.06, .80), .51, 740),
         ("Fabric", (1.15, 3, 1.08), (.04, .19, .44), .54, 760),
     ]:
         if views is not None and name not in views:
@@ -160,13 +163,18 @@ def overlay(reference, baseline, refined, output):
     return result
 
 
-def detail(ref, before, after, output, subject, crop):
-    canvas = Image.new("RGB", (1500, 610), PAPER)
-    draw = banner(canvas, f"Musan | {subject}", "Original turnaround crop  /  v12 GLB  /  refined GLB")
+def detail(ref, before, after, output, subject, crop, angles=()):
+    canvas = Image.new("RGB", (1500, 1190 if angles else 610), PAPER)
+    note = "IMG_4941 front  /  v12 GLB  /  refined GLB" if angles else "IMG_4914 crop  /  v12 GLB  /  refined GLB"
+    draw = banner(canvas, f"Musan | {subject}", note)
     for i, (img, label) in enumerate(zip((ref.crop(crop), before, after), ("Reference", "Before", "Refined"))):
         x = 250 + i * 500
         draw.text((x, 127), label, anchor="mt", font=font(23, True), fill=INK)
         put(canvas, img, (x, 378), (456, 437))
+    for i, (img, label) in enumerate(zip(angles, ("Refined · three-quarter", "Refined · side"))):
+        x = 375 + i * 750
+        draw.text((x, 630), label, anchor="mt", font=font(23, True), fill=INK)
+        put(canvas, img, (x, 912), (510, 510))
     canvas.save(output, quality=96, subsampling=0)
 
 
@@ -278,7 +286,8 @@ def review(work, output, refined, samples, reuse_base, merged):
         folder = work / name
         folder.mkdir(parents=True, exist_ok=True)
         if name != "before" or not reuse_base:
-            render(model, folder, samples)
+            views = (*VIEWS, "Face", "Fabric")
+            render(model, folder, samples, views + FACE_ANGLES if name == "after" else views)
     with ZipFile(ARCHIVE) as archive, archive.open("reference/IMG_4914.png") as f:
         ref = Image.open(f).convert("RGB")
     assert ref.size == (1122, 1402)
@@ -296,8 +305,9 @@ def review(work, output, refined, samples, reuse_base, merged):
     scores = overlay(original, baseline, after, output / "space-silhouette.jpg")
     for view, title, photo, crop in [("Face", "Face and cream plush", front, (355, 70, 1240, 685)),
                                       ("Fabric", "Woven wool and folded collar", ref, (545, 255, 790, 448))]:
+        angles = [Image.open(work / "after" / f"{angle}.png") for angle in FACE_ANGLES] if view == "Face" else ()
         detail(photo, Image.open(work / "before" / f"{view}.png"), Image.open(work / "after" / f"{view}.png"),
-               output / f"space-{view.lower()}.jpg", title, crop)
+               output / f"space-{view.lower()}.jpg", title, crop, angles)
     print("Rough silhouette IoU (height aligned, includes accessories):", json.dumps(scores))
     if merged:
         folder = work / "merged"

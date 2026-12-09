@@ -164,6 +164,15 @@ def soften_body(body):
     ids = np.asarray([loop.vertex_index for loop in mesh.loops])
     blend = strength[lookup[ids]]
     normals = normals * (1 - blend) + welded[ids] * blend
+    plate = (1 - smooth(.82, 1.08, rim)) * (1 - smooth(-.145, -.058, y))
+    for _ in range(5):
+        average = np.column_stack([np.bincount(src, weights=axis[dst], minlength=len(xyz))
+                                   for axis in sums.T]) / np.maximum(count, 1)
+        sums += .7 * plate[:, None] * (average - sums)
+    plate_normals = sums[lookup[ids]]
+    plate_normals /= np.maximum(np.linalg.norm(plate_normals, axis=1, keepdims=True), 1e-10)
+    feather = plate[lookup[ids], None]
+    normals = normals * (1 - feather) + plate_normals * feather
     normals /= np.maximum(np.linalg.norm(normals, axis=1, keepdims=True), 1e-10)
     mesh.normals_split_custom_set(normals.tolist())
 
@@ -180,7 +189,7 @@ def plush(body):
     for face in mesh.polygons:
         if face.material_index == 0:
             skin[face.loop_start:face.loop_start + face.loop_total] = True
-    blush = .91 * np.exp(-((abs(x) - .118) / .058)**2 - ((z - .761) / .046)**2)
+    blush = .97 * np.exp(-((abs(x) - .119) / .064)**2 - ((z - .757) / .050)**2)
     blush *= 1 - smooth(-.170, -.125, y)
     edge = np.sqrt((x / .193)**2 + ((z - .751) / .145)**2)
     skin_tone = np.array([1., .75, .445])
@@ -214,7 +223,7 @@ def plush(body):
     tex = graph.nodes.new("ShaderNodeTexImage")
     tex.image = fur_normal.image
     normal = graph.nodes.new("ShaderNodeNormalMap")
-    normal.inputs["Strength"].default_value = .26
+    normal.inputs["Strength"].default_value = .16
     graph.links.new(tex.outputs["Color"], normal.inputs["Color"])
     graph.links.new(normal.outputs["Normal"], skin_node.inputs["Normal"])
 
@@ -306,25 +315,53 @@ def groom(body, original):
     bpy.context.collection.objects.link(fibres)
 
 
+def face_depth(body, x, z):
+    hit, at, _, _ = body.ray_cast(Vector((x, -1, z)), Vector((0, 1, 0)))
+    assert hit
+    return at.y
+
+
+def seat_eye(body, name, material, x, z, rx, rz):
+    segments, rings = 48, 12
+    points = [(0., 0.)]
+    faces = []
+    for ring in range(1, rings + 1):
+        for i in range(segments):
+            angle = i * np.pi * 2 / segments
+            points.append((ring / rings * np.cos(angle), ring / rings * np.sin(angle)))
+            start = 1 + (ring - 1) * segments
+            a, b = start + i, start + (i + 1) % segments
+            faces.append((0, a, b) if ring == 1 else (a - segments, a, b, b - segments))
+    u, v = np.array(points).T
+    horizontal, height = x + rx * u, z + rz * v
+    surface = np.array([face_depth(body, a, b) for a, b in zip(horizontal, height)])
+    dome = .0040
+    optical_dome = .012
+    depth = surface - .00055 - dome * (1 - u**2 - v**2)
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(np.column_stack((horizontal, depth, height)).tolist(), [], faces)
+    basis = np.column_stack((np.ones_like(u), u, v, u**2, u*v, v**2))
+    _, du, dv, duu, duv, dvv = np.linalg.lstsq(basis, surface, rcond=None)[0]
+    normals = np.column_stack(((du + 2 * (duu + optical_dome) * u + duv * v) / rx,
+                               -np.ones_like(u), (dv + duv * u + 2 * (dvv + optical_dome) * v) / rz))
+    normals /= np.linalg.norm(normals, axis=1, keepdims=True)
+    for face in mesh.polygons:
+        face.use_smooth = True
+    mesh.normals_split_custom_set_from_vertices(normals.tolist())
+    mesh.materials.append(material)
+    bpy.context.collection.objects.link(bpy.data.objects.new(name, mesh))
+
+
 def expression(body):
     for side, suffix in [(-1, "L"), (1, "R")]:
         obj = bpy.data.objects[f"Black button eye {suffix}"]
         xyz = world_vertices(obj)
         x, z = side * .102, .800
-        hit, at, _, _ = body.ray_cast(Vector((x, -1, z)), Vector((0, 1, 0)))
-        assert hit
-        radius = np.ptp(xyz, axis=0) * [.53, .60, .49]
-        hit_center = fit_side_profile(np.array([[x, at.y - .006, z]]))[0]
+        rx, _, rz = np.ptp(xyz, axis=0) * [.53, .60, .49]
         material = obj.data.materials[0]
         name = obj.name
         bpy.data.objects.remove(obj, do_unlink=True)
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=24, location=hit_center)
-        eye = bpy.context.object
-        eye.name = name
-        eye.scale = radius
-        eye.data.materials.append(material)
-        for face in eye.data.polygons:
-            face.use_smooth = True
+        seat_eye(body, name, material, x, z, rx, rz)
     eyes = shader(bpy.data.materials["Glossy black round eyes"])
     eyes.inputs["Roughness"].default_value = .065
     eyes.inputs["Coat Weight"].default_value = .80
@@ -333,12 +370,10 @@ def expression(body):
     xyz = world_vertices(obj)
     x, y, z = xyz.T
     t = np.clip(x / .030, -1, 1)
-    z = .781 + .011 * t**2 + 1.45 * (z - (.714 + .008 * t**2))
-    x = x * 1.02
+    z = .781 + .011 * t**2 + 1.58 * (z - (.714 + .008 * t**2))
+    x = x * 1.05
     for i, (horizontal, height) in enumerate(zip(x, z)):
-        hit, at, _, _ = body.ray_cast(Vector((horizontal, -1, height)), Vector((0, 1, 0)))
-        assert hit
-        y[i] = at.y - .003
+        y[i] = face_depth(body, horizontal, height) - .0014
     set_world_vertices(obj, np.column_stack((x, y, z)))
 
 
@@ -375,15 +410,15 @@ def build(output):
             set_world_vertices(obj, world_vertices(obj), deform)
     soften_body(body)
     plush(body)
-    expression(body)
     soften_accessories()
     tailor(body, world_vertices, set_world_vertices, shader)
     for obj in list(bpy.context.scene.objects):
-        if obj.type == "MESH" and not obj.name.startswith(("Short plush", "Black button eye")):
+        if obj.type == "MESH" and not obj.name.startswith(("Short plush", "Black button eye", "Small smile")):
             profile = fit_towel_profile if obj.name.startswith(("Draped service towel", "Towel folded hem")) else fit_side_profile
             set_world_vertices(obj, world_vertices(obj), profile)
     groom(body, bpy.data.objects["Short plush silhouette fibres"])
     seal_face_rim(body)
+    expression(body)
     output.parent.mkdir(exist_ok=True)
     bpy.ops.export_scene.gltf(filepath=str(output), export_format="GLB", export_apply=True,
                               export_vertex_color="ACTIVE", export_all_vertex_colors=False)

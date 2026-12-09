@@ -6,7 +6,9 @@ from pathlib import Path
 import struct
 from zipfile import ZipFile
 
-from build import LATEST, OUTPUT, PILE_COUNT, SOURCE
+import bpy
+
+from build import LATEST, OUTPUT, PILE_COUNT, SOURCE, face_depth, world_vertices
 from review import ARCHIVE, FRONT_REFERENCE, PREVIEWS
 
 MANIFEST = LATEST / "manifest.json"
@@ -34,6 +36,17 @@ def triangle_count(doc, mesh):
 
 def receipt(path, **fields):
     return {"bytes": path.stat().st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), **fields}
+
+
+def verify_eye_seating():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.import_scene.gltf(filepath=str(OUTPUT))
+    body, = [obj for obj in bpy.context.scene.objects if obj.name.startswith("tripo")]
+    for suffix in ("L", "R"):
+        eye = bpy.data.objects[f"Black button eye {suffix}"]
+        relief = [face_depth(body, x, z) - y for x, y, z in world_vertices(eye)]
+        assert .0002 <= min(relief) <= .001 and .003 <= max(relief) <= .005, suffix
+        print(f"PASS: eye {suffix} sits {min(relief)*1000:.2f}–{max(relief)*1000:.2f} mm above the face.")
 
 
 def verify(update):
@@ -64,6 +77,7 @@ def verify(update):
     assert sum(n.get("name", "").startswith("Black shirt placket button") for n in new["nodes"]) == 2
     assert sum(n.get("name", "").startswith("Waistcoat button") for n in new["nodes"]) == 2
     assert "KHR_materials_sheen" in find_material(new, "Burgundy velvet bow")["extensions"]
+    verify_eye_seating()
     placement_path = LATEST / "scene-placement.json"
     placed = json.loads(placement_path.read_text())
     assert LATEST / placed["avatar"]["file"] == OUTPUT
