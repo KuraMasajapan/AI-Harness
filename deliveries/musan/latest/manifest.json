@@ -94,6 +94,24 @@
       "sha256": "a656295b226adb614281acfc2e6f61faeba9f1b66abe28dd6b9cdbd4dd11b84d",
       "source_zip": "Musan_Current_Summary_2026-11-27.zip",
       "source_entry": "models/musan-butler-detail-v12.glb"
+    },
+    "models/musan-butler-motion.glb": {
+      "bytes": 9580904,
+      "sha256": "4d5d36d920f7070a755cfc3831142400e0032e67b10eefa76166580cf7647ebe",
+      "source_model": "models/musan-butler-detail-v12.glb",
+      "generator": "motion/build.py"
+    },
+    "previews/musan-butler-motion-poses.png": {
+      "bytes": 308677,
+      "sha256": "4d8398b3d34cbec844fb3f624a3aba4a20a04a7dfa7bf791870c4fe08be4c915",
+      "source_model": "models/musan-butler-motion.glb",
+      "generator": "motion/review.py"
+    },
+    "previews/musan-butler-motion.mp4": {
+      "bytes": 105438,
+      "sha256": "c4d25a03fc93da052eded06b277fbb296dd5f7e910915c4bc824e6fd35f60e6d",
+      "source_model": "models/musan-butler-motion.glb",
+      "generator": "motion/review.py"
     }
   },
   "archives": [
