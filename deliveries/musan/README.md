@@ -9,6 +9,7 @@ GLBの直接ダウンロード用は [`latest/models/`](latest/models/)、確認
 | 執事服一式（フィット・丈・素材の調整版） | [musan-butler-outfit.glb](latest/models/musan-butler-outfit.glb) | [ZIP](butler-outfit/Musan_Butler_Outfit_Refined_2026-11-28.zip) / [詳細](butler-outfit/README.md) |
 | 書斎・台所の部屋（窓の夕景を含む） | [kitchen-study.glb](latest/models/kitchen-study.glb) | [ZIP](kitchen-study-refined/Musan_Kitchen_Study_Refined_2026-11-28.zip) / [詳細](kitchen-study-refined/README.md) |
 | 軽量スペース用・執事むーさん（体型・表情・燕尾服の調整版） | [musan-butler-refined.glb](latest/models/musan-butler-refined.glb) | [制作手順と比較画像](space-avatar/README.md) |
+| 部屋＋小物・バランス調整（レビュー中） | [kitchen-study-props.glb](kitchen-study-props/models/kitchen-study-props.glb) | [詳細](kitchen-study-props/README.md) |
 | 元の軽量執事むーさん v12（変更なし） | [musan-butler-detail-v12.glb](latest/models/musan-butler-detail-v12.glb) | 元のSummary ZIPと同じバイト列 |
 
 ## 組み合わせ

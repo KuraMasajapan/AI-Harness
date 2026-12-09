@@ -1,0 +1,70 @@
+{
+  "source_room_sha256": "f9d2ec80f048ff5655f01241d64be1600f9c24a9e86827ae88fbb719e05dcc88",
+  "files": {
+    "models/kitchen-study-props.glb": {
+      "bytes": 8645360,
+      "sha256": "ce07054bb86c40b98781cb5699d2912105039fc55a67b81139fd2eba11bb6503"
+    },
+    "previews/back-wall-detail.jpg": {
+      "bytes": 177860,
+      "sha256": "4c2062383ac564301044a41c99b061e9cb635ec1910d412240dfae67a27f88af"
+    },
+    "previews/bed-tea-corner.jpg": {
+      "bytes": 161942,
+      "sha256": "056ae94f3ea700e768defeb1edba06eda67f6233a36be5c59945b74800a80904"
+    },
+    "previews/desk-detail.jpg": {
+      "bytes": 151844,
+      "sha256": "bc27036b32e39a419c403fcd68fbbdb13e06855332a7949a7bc00d1366ae3e11"
+    },
+    "previews/evening-interior.jpg": {
+      "bytes": 186738,
+      "sha256": "5fe0077c38557a9a1283a00e5f936332434acaa924b865c677bef58c14c634d8"
+    },
+    "previews/floor-clearance.jpg": {
+      "bytes": 148056,
+      "sha256": "ff1159afafae4c6e8adf3b5bfcdcc305475119c5f8f4a70058bef083f6fea133"
+    },
+    "previews/interior.jpg": {
+      "bytes": 152194,
+      "sha256": "b2193733692d95267e52ea976bb7e93d0d03777ebcefd2c9220b9ca5b5143bb2"
+    },
+    "previews/kitchen-detail.jpg": {
+      "bytes": 162013,
+      "sha256": "3df069f3de771e7733190936e1a3dcdc42f47090d938029b79fa654e2ce4b1ef"
+    },
+    "previews/lavender-shelf.jpg": {
+      "bytes": 91425,
+      "sha256": "a0ae06e65b6278763c1cd195073b21d9fd61143172df97d84e2e7854c117fea0"
+    },
+    "previews/musan-scale.jpg": {
+      "bytes": 162701,
+      "sha256": "33376ae4c2459f3ef0599baea6adc16745f33da3a034d989e22752b035e102ea"
+    },
+    "previews/plant-detail.jpg": {
+      "bytes": 144523,
+      "sha256": "eada565e47ce639321db0be85f9299f5298b03ad69d0aadb149724280bc04a4e"
+    },
+    "previews/study-detail.jpg": {
+      "bytes": 177814,
+      "sha256": "095d7f095bd82ae2aa2381584ef6100cd808998bc99e27a7042f131e9b87706d"
+    },
+    "previews/wide-room.jpg": {
+      "bytes": 153893,
+      "sha256": "15a2f7a6cf4dd7d1ab3d3a462aaedfdb9c4b475e4df686d0837eb0cf66c92087"
+    }
+  },
+  "room": {
+    "meshes": 99,
+    "materials": 51,
+    "images": 26,
+    "external_uris": 0,
+    "prop_triangles": 35362,
+    "lights_preserved": true
+  },
+  "room_triangles": 131579,
+  "furniture_intrusions": [],
+  "avatar_sha256": "a656295b226adb614281acfc2e6f61faeba9f1b66abe28dd6b9cdbd4dd11b84d",
+  "avatar_unchanged": true,
+  "runtime_test": "Not run in Muse or on iPhone"
+}
