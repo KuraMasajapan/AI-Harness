@@ -40,3 +40,31 @@ developmentのファイルツリー、関連Proposal、技術判断台帳、Airt
 
 Implementation: NOT IMPLEMENTED
 Installation: NONE
+
+### 2026-12-11 — Footer Design
+
+- Source: https://footer.design/
+- Intake: Human-submitted
+- Stage 1: A
+- Stage 2: B
+- Evidence: CONFIRMED
+- Dedup: UNCONFIRMED
+- Decision: HOLD
+
+公開フッターデザイン事例集。無料閲覧可能。用途が限定的で既存デザイン参照手段と重なるため独立導入は保留する。作品の複製・素材再利用には権利確認が必要。具体的なフッター改善案件が生じた場合に再評価する。
+
+### 2026-12-11 — MotionSites Studio
+
+- Source: https://studio.motionsites.ai/
+- Pricing: https://studio.motionsites.ai/pricing
+- Intake: Human-submitted
+- Stage 1: A
+- Stage 2: B
+- Evidence: CONFIRMED
+- Dedup: UNCONFIRMED
+- Decision: HOLD
+
+AIによるWebデザイン編集・コード出力サービス。有料プランがあり、既存Codex開発環境との重複が大きい。正確な無料枠、コード品質、データ処理条件は未確認。既存手順より明確な制作時間短縮が期待できる具体的案件で再評価する。
+
+Implementation: NOT_IMPLEMENTED
+Installation: NONE
