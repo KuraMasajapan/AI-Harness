@@ -1,6 +1,6 @@
 ---
 name: research-dedup
-description: Preflight existing AI-Harness research records, run Stage 1 intake, verify primary sources, and complete Stage 2 research evaluation without duplicating prior work.
+description: Preflight existing AI-Harness research records, reuse existing Stage 1 evaluation (or perform it for direct Human submissions), verify primary sources, and complete environment-specific Stage 2 research evaluation without duplicating prior work.
 status: PILOT / NOT CORE
 ---
 
@@ -15,7 +15,7 @@ This is a reusable procedure, **not** an autonomous scheduler, a search index, o
 ## Governing sources and scope
 
 - Follow `HARNESS.md`, `core/RULES.md`, `core/WORKFLOW.md`, `core/ACCESS.md`, and `skills/README.md` on the current `development` branch as applicable.
-- Apply the existing **AI-Harness 外部情報調査・二段階評価・検証候補保存方針** (2026-10-13) as the research evaluation policy **when its text is available**. This Skill summarizes execution order; it does not replace that policy. If unavailable, disclose the limitation rather than claiming it was loaded. **Human's 2026-11-09 decision supersedes that policy only on research-record retention:** save a trace for all dispositions, with minimal retained evidence for explicit REJECT decisions.
+- Apply the existing **AI-Harness 外部情報調査・二段階評価・検証候補保存方針** (2026-10-13) as the research evaluation policy **when its text is available**. This Skill summarizes execution order; it does not replace that policy. If unavailable, disclose the limitation rather than claiming it was loaded. **Human's 2026-11-09 decision supersedes that policy on research-record retention, and Human's 2026-12-10 decision governs Stage 1/Stage 2 ownership:** save a trace for all dispositions, with minimal retained evidence for explicit REJECT decisions.
 - Evaluate usefulness for AI-Harness as a whole (Core, Memory, Skills, Evaluation/Trinity, tools, local AI, and relevant Projects); apply BBB-specific checks only where relevant.
 - Prefer minimal context loading, existing tools, and read-only operations.
 
@@ -49,7 +49,7 @@ For recurring Airtable Grok reports, keep all existing fields read-only. Human a
 
 ### 1. Stage 1 — Intake / provisional evaluation
 
-Based on the submitted post, summary, and immediately available context, classify claims as `FACT`, `IDEA`, or `ANOMALY` where helpful. Assign the policy's **provisional research priority** `A++ / A+ / A / B / C`, with a short rationale using relevance, novelty, potential value, specificity, verification feasibility, and investigation cost.
+For Grok-originated reports, Grok's original assessment is the formal Stage 1 evaluation. Retrieve and preserve its original importance, evidence assessment, recommended action, and rationale where available; do not repeat Stage 1 as ChatGPT or invent a missing score or convert scales without evidence. For direct Human submissions without Grok evaluation only, ChatGPT performs Stage 1: classify claims as `FACT`, `IDEA`, or `ANOMALY` where helpful and assign the policy's provisional research priority `A++ / A+ / A / B / C`, with a short rationale using relevance, novelty, potential value, specificity, verification feasibility, and investigation cost.
 
 Stage 1 is a *priority for further reading*, not confirmation of claims, approval to save, or approval to implement. For already evaluated candidates, show the existing Stage 1 assessment where available and focus on new claims.
 
@@ -61,7 +61,7 @@ Distinguish confirmation of a README or author's benchmark from independent repr
 
 ### 3. Stage 2 — Final research evaluation
 
-Compare with current Harness functions, previously installed Skills, prior proposals, and alternatives. Reassess independently of Stage 1 using `A++ / A+ / A / B / C`. Attach an evidence label:
+Use Stage 1 as input and independently assess practical value for the Human's actual development and operational environment and AI-Harness. Compare with current Harness functions, previously installed Skills, prior proposals, and simpler alternatives; consider official evidence, free usage limits, safety, integration and maintenance burden, concrete use cases, and minimal validation. Assign the Stage 2 rank using `A++ / A+ / A / B / C`. Attach an evidence label:
 `CONFIRMED / MULTIPLE REPORTS / SINGLE REPORT / UNVERIFIED / CONFLICTING`.
 State *what* is confirmed, not just the label.
 
@@ -74,9 +74,9 @@ For a previously completed Stage 2 with no new evidence, cite/reuse it instead o
 Report concisely:
 - Candidate and canonical source;
 - Dedup status, matched record(s), and search coverage/limitations;
-- Stage 1 priority and rationale (existing or newly assessed);
+- Stage 1 evaluator, original assessment and rationale (Grok for Grok reports; ChatGPT for direct submissions without Grok evaluation); explicitly identify missing information;
 - Primary-source findings and evidence gaps;
-- Stage 2 final rank, evidence label, and `CANDIDATE / HOLD / REJECT`;
+- Stage 2 final rank, evidence label, and `CANDIDATE / HOLD / REJECT`; explain differences from Stage 1 and their reasons;
 - Overlap, actual delta, minimal validation, and recommended next action.
 
 **Retention rule (Human decision, 2026-11-09):** Preserve a trace for **every evaluated technology**, including `REJECT`, so future research can detect overlap and reconsider prior decisions. This is a retention rule for **this Human's environment**, not a universal claim about a technology's worth.
@@ -118,18 +118,17 @@ A Skill file existing in GitHub does **not** prove it was loaded or automaticall
 
 Grok経由の情報については、以下を明確に分離する。
 
-- Grokの重要度、証拠判定、推奨行動
-- ChatGPT独自の一次評価と理由
-- ChatGPT独自の二次評価、証拠判定、保存判断
-- 両者の評価差とその理由
+- 一次評価：Grokの元の重要度、証拠判定、推奨行動、理由（取得できた範囲）。ChatGPTは一次評価を重複実施しない。
+- 二次評価：ChatGPTによる公式資料検証とAI-HarnessおよびHumanの開発・運用環境における実用価値の独立評価、証拠判定、保存判断。
+- 両者の評価差とその理由。
 
-Grokの評価をChatGPTの検証結果として扱ってはならない。
+Grokの評価をChatGPTの検証結果として扱ってはならない。不明な一次評価情報は捏造しない。
 
-Humanから直接提供された情報には、存在しないGrok評価を付与しない。
+Humanから直接提供された情報にGrok評価が存在しない場合のみChatGPTが一次評価と二次評価を担当する。存在しないGrok評価を付与しない。
 
 ### 3. 保存工程の強制
 
-二次評価後は、追加指示を待たずに保存文書の作成と承認請求へ進む。
+二次評価が完了した案件から、追加指示や他案件の完了を待たずに保存文書の作成と承認請求へ進む。
 
 保存先候補のみの提示は承認請求とみなさない。
 
@@ -165,7 +164,7 @@ Human承認後は、承認された内容と保存先を変更せず、GitHubへ
 
 1. 評価対象の特定
 2. 重複確認
-3. 一次評価
+3. 一次評価の取得・確認（Grok経由は再評価不要。Grok評価のない直接持ち込みはChatGPTが実施）
 4. 一次資料検証
 5. 二次評価
 6. 保存判断
