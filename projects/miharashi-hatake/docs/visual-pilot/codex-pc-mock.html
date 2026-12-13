@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>みはらし畑｜パイロット版</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #202923;
+    --muted: #4c5b52;
+    --green: #21523e;
+    --deep: #18392e;
+    --line: #cbd3c8;
+    --paper: #fffefa;
+    --ground: #f4f3eb;
+    --wash: #edf3e9;
+    --focus: #184db5;
+    --danger: #8b241b;
+    font: 100%/1.6 system-ui, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--ground); color: var(--ink); }
+  h1, h2, h3, p, figure, dl { margin: 0; }
+  h1, h2, h3 { line-height: 1.35; overflow-wrap: anywhere; }
+  h1 { font-size: clamp(1.8rem, 3vw, 2.65rem); letter-spacing: .02em; }
+  h2 { font-size: 1.3rem; }
+  h3 { font-size: 1.1rem; }
+  a { color: var(--green); text-underline-offset: .2em; }
+  button, select, input, textarea { font: inherit; color: inherit; }
+  button, select, summary { cursor: pointer; }
+  button, .button, select, input:not([type=checkbox]), textarea {
+    min-height: 48px; border: 1px solid #78897f; border-radius: .55rem; background: #fff;
+  }
+  button, .button {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: .55rem .85rem; color: var(--ink); text-decoration: none; font-weight: 650;
+    text-align: center; line-height: 1.35;
+  }
+  button:hover, .button:hover { background: var(--wash); }
+  button:disabled { cursor: default; opacity: .65; }
+  button.primary, .button.primary { background: var(--green); color: #fff; border-color: var(--green); }
+  .primary:hover { background: var(--deep); }
+  .danger { color: var(--danger); }
+  input:not([type=checkbox]), select, textarea { width: 100%; min-width: 0; padding: .55rem .65rem; }
+  textarea { min-height: 6rem; resize: vertical; }
+  input[type=checkbox] { width: 1.35rem; height: 1.35rem; flex: none; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  [tabindex="-1"]:focus { outline-offset: 5px; }
+  .skip { position: absolute; top: .5rem; left: .5rem; z-index: 8; transform: translateY(-150%); }
+  .skip:focus { transform: none; }
+  .shell { width: min(100% - 2.5rem, 100rem); margin-inline: auto; }
+  .top { background: var(--deep); color: #fff; }
+  .top-inner { display: flex; align-items: center; gap: .7rem 1.5rem; min-height: 78px; flex-wrap: wrap; padding-block: .65rem; }
+  .brand { display: inline-flex; gap: .65rem; min-height: 48px; align-items: center; font-size: 1.28rem; font-weight: 760; color: #fff; text-decoration: none; }
+  .brand-mark {
+    width: 2rem; height: 2rem; border: 2px solid #f1edce; border-radius: 50%;
+    background: repeating-linear-gradient(156deg, transparent 0 5px, #f1edce 6px 7px, transparent 8px 9px);
+  }
+  nav { display: flex; flex-wrap: wrap; gap: .25rem; }
+  nav a { display: inline-flex; align-items: center; min-height: 48px; padding: .4rem .75rem; color: #fff; text-decoration: none; border-radius: .4rem; }
+  nav a:hover { background: #2c5345; }
+  nav a[aria-current="page"] { background: #e5eddb; color: var(--deep); font-weight: 750; }
+  .top :focus-visible { outline-color: #ffe096; }
+  .identity { margin-inline-start: auto; display: flex; gap: .55rem; align-items: center; font-weight: 650; }
+  .identity select { width: auto; }
+  main { padding-block: 1.5rem 3rem; }
+  .scene, .stack { display: grid; align-content: start; gap: .85rem; min-width: 0; }
+  .scene { gap: 1.1rem; }
+  .head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: .65rem 1rem; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: .5rem .8rem; flex-wrap: wrap; }
+  .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; }
+  .muted, .meta { color: var(--muted); }
+  .meta { font-size: .95rem; }
+  .context { font-weight: 700; color: var(--green); }
+  .caption { padding: .8rem 1rem; border-inline-start: 4px solid #718260; border-radius: 0 .5rem .5rem 0; background: var(--wash); color: #34473b; }
+  .card { min-width: 0; padding: 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: .95rem; box-shadow: 0 2px 4px #24362a09; }
+  .dashboard { display: grid; grid-template-columns: minmax(17rem, .95fr) minmax(0, 2.2fr) minmax(19rem, 1.05fr); gap: 1rem; align-items: start; }
+  .columns { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .field { display: grid; gap: .3rem; font-weight: 650; }
+  .field :is(input, select, textarea) { font-weight: 450; }
+  .clean { list-style: none; margin: 0; padding: 0; }
+  .area-scroll { max-height: 31rem; overflow: auto; padding: .25rem; margin: -.25rem; scrollbar-gutter: stable; }
+  .area-list { display: grid; gap: .4rem; }
+  .area-row {
+    width: 100%; display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto;
+    gap: .6rem; align-items: center; text-align: start; padding: .55rem; min-height: 68px;
+    text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: .65rem;
+    background: #fff; line-height: 1.45;
+  }
+  .area-row[aria-pressed="true"] { background: var(--wash); border: 2px solid var(--green); padding: calc(.55rem - 1px); }
+  .area-row:hover { background: var(--wash); }
+  .area-name { overflow-wrap: anywhere; }
+  .area-row small { display: block; font-size: .92rem; font-weight: 450; color: var(--muted); }
+  .selected-word { display: none; font-size: .84rem; }
+  [aria-pressed="true"] .selected-word { display: inline; }
+  .number { display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 1px solid currentColor; border-radius: .3rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+  [data-kind="田んぼ"] .number { border-radius: 50%; color: #234e65; background: #e3eff4; }
+  [data-kind="畑"] .number { color: #633e21; background: #f4e8d7; }
+  [data-kind="竹やぶ"] .number { border-style: dashed; border-radius: .75rem .25rem; color: var(--green); background: #e6efdf; }
+  .pill { display: inline-block; padding: .12rem .55rem; border: 1px solid #798c7e; border-radius: 1rem; background: var(--wash); color: var(--deep); font-weight: 690; font-size: .92rem; }
+  .pill.fallow { background: #f7eddf; border-style: dashed; border-color: #9c7751; color: #624428; }
+  .map-card { padding: 0; overflow: clip; }
+  .map-head, .map-foot { padding: .8rem .9rem; }
+  .map-foot { display: grid; gap: .7rem; border-top: 1px solid var(--line); }
+  .map-controls button { min-width: 48px; }
+  .map-scroll { overflow: auto; max-height: min(70vh, 47rem); background: #eee6d9; }
+  .map-scroll:focus-visible { outline-offset: -4px; }
+  .map-world { position: relative; width: var(--zoom, 100%); aspect-ratio: 3 / 2; min-width: 100%; }
+  .map-world img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+  .outline, .map-target { position: absolute; inset: 0; }
+  .outline { background: #f9f5c347; pointer-events: none; }
+  .map-target { pointer-events: auto; background: transparent; }
+  .map-target:hover { background: #fffbd674; }
+  .map-hit.active .outline { background: #ffe17a70; }
+  .map-hit.active .map-label, .map-label[aria-pressed="true"] { background: #ffe6a0; color: #30230e; border-color: #362b11; }
+  .map-label {
+    position: absolute; translate: -50% -50%; z-index: 1;
+    display: inline-flex; align-items: center; gap: .28rem;
+    min-width: 46px; min-height: 46px; padding: .25rem .45rem;
+    border: 2px solid #fff; border-radius: .55rem; background: #203b30; color: #fff;
+    font-size: .88rem; line-height: 1.25; text-align: center; white-space: nowrap;
+    box-shadow: 0 2px 5px #142c26a3; text-decoration: none;
+  }
+  button.map-label:hover, a.map-label:hover { background: #ffe6a0; color: #30230e; }
+  .map-label:focus-visible { z-index: 3; outline: 3px solid #2059cb; box-shadow: 0 0 0 7px #fff; }
+  .map-label[data-kind="田んぼ"] { border-radius: 2rem; }
+  .map-label[data-kind="竹やぶ"] { border-style: dashed; }
+  .map-label[data-kind="拠点"] { border-radius: .35rem; background: #583a28; }
+  .pin-no { font-variant-numeric: tabular-nums; }
+  .map-message { padding: 1rem; background: #fff4df; }
+  .map-preview { width: min(100%, 375px); margin-inline: auto; border: 1px solid #78897f; border-radius: .55rem; overflow: hidden; }
+  .mini-logs { display: grid; }
+  .mini-logs > li { padding: .7rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+  .mini-logs > li:last-child { padding-bottom: 0; }
+  .record-name { font-weight: 730; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: .5rem; }
+  .facts div { background: var(--wash); padding: .6rem .75rem; border-radius: .5rem; }
+  dt { color: var(--muted); font-size: .92rem; }
+  dd { margin: 0; font-weight: 710; }
+  details { border-top: 1px solid var(--line); }
+  summary { min-height: 48px; padding: .65rem 0; color: var(--green); font-weight: 700; }
+  details[open] { padding-bottom: .4rem; }
+  fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  legend { padding: 0; margin-bottom: .35rem; font-weight: 700; }
+  .chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .chips label {
+    position: relative; display: inline-flex; align-items: center; gap: .4rem; min-height: 50px;
+    padding: .45rem .75rem; background: #fff; border: 1px solid #78897f; border-radius: 2rem; cursor: pointer;
+  }
+  .chips label:has(:checked) { background: var(--wash); border: 2px solid var(--green); padding: calc(.45rem - 1px) calc(.75rem - 1px); font-weight: 750; }
+  .chips label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .chips input { appearance: none; flex: none; width: 1.05rem !important; min-height: 1.05rem !important; height: 1.05rem; margin: 0; padding: 0 !important; border-radius: 50% !important; }
+  .chips input:checked { background: var(--green); box-shadow: inset 0 0 0 3px #fff; }
+  .check { display: flex; min-height: 48px; align-items: center; gap: .55rem; cursor: pointer; font-weight: 660; }
+  .feedback { min-height: 1.65em; color: var(--green); font-weight: 650; }
+  .feedback[data-error="true"] { color: var(--danger); }
+  .savebar { display: grid; gap: .35rem; }
+  .savebar .primary { min-height: 52px; }
+  .presets > button { flex: 1 1 7rem; }
+  .overview-link { width: 100%; }
+  .preview-key { overflow-wrap: anywhere; }
+  @media (max-width: 80rem) {
+    .dashboard { grid-template-columns: minmax(15rem, .9fr) minmax(0, 2fr); }
+    .dashboard > .today { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 57rem) {
+    .map-label .pin-name { display: none; }
+    .map-label { padding-inline: .35rem; }
+    .dashboard > .today { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 43rem) {
+    .shell { width: calc(100% - 1.25rem); }
+    .top-inner { justify-content: space-between; column-gap: .5rem; }
+    .identity { margin-inline-start: 0; }
+    nav { order: 3; width: 100%; }
+    nav a { padding-inline: .55rem; }
+    main { padding-block: 1rem 2rem; }
+    .columns, .dashboard { grid-template-columns: minmax(0, 1fr); }
+    .dashboard > .today { grid-column: auto; }
+    .area-scroll { max-height: 16rem; }
+    .work-layout > aside { grid-row: 1; }
+    .savebar {
+      position: sticky; bottom: 0; z-index: 4; background: var(--paper);
+      border-top: 1px solid var(--line); margin-inline: -1rem;
+      padding: .55rem 1rem max(.65rem, env(safe-area-inset-bottom));
+    }
+    .savebar .actions { display: grid; grid-template-columns: 1fr 2fr; }
+    .savebar .primary { grid-column: 2; grid-row: 1; }
+    .savebar .danger { grid-column: 1 / -1; }
+    html { scroll-padding-bottom: 10rem; }
+  }
+  @media (max-width: 24rem) {
+    .two { grid-template-columns: 1fr; }
+    .brand { font-size: 1.12rem; }
+    .brand-mark { display: none; }
+  }
+</style>
+</head>
+<body>
+<a class="button skip" href="#main" id="skip">本文へ移動</a>
+<header class="top">
+  <div class="shell top-inner">
+    <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"></span>みはらし畑</a>
+    <nav aria-label="主な画面">
+      <a href="#home">俯瞰図</a>
+      <a href="#areas">区画一覧</a>
+      <a href="#equipment">機具と点検</a>
+      <a href="#settings">地図の設定</a>
+    </nav>
+    <label class="identity">入力者
+      <select id="person"><option>山田 春子</option><option>山田 健一</option><option>佐藤 直樹</option></select>
+    </label>
+  </div>
+</header>
+<main class="shell" id="main" tabindex="-1">
+  <section class="scene" id="home" aria-labelledby="home-title">
+    <header class="head">
+      <div><p class="context">みはらし畑・家族の作業帳</p><h1 id="home-title" tabindex="-1">畑のようす</h1></div>
+      <p class="muted" id="today-date"></p>
+    </header>
+    <aside class="caption">左の一覧と俯瞰図から同じ区画を選べます。「今日の記録」では、選んだ区画に作業を記録し、家族や作業者が残した記録を確認できます。</aside>
+    <div class="dashboard">
+      <section class="card stack" aria-labelledby="finder-title">
+        <div class="row"><h2 id="finder-title">区画を探す</h2><span class="meta" id="home-count" role="status"></span></div>
+        <label class="field">区画名・作物名<input id="home-search" type="search" placeholder="例：二段、だいこん"></label>
+        <label class="field">区画の種類<select id="home-kind"></select></label>
+        <div class="area-scroll" tabindex="0" role="region" aria-label="区画の検索結果">
+          <ul class="clean area-list" id="home-list"></ul>
+        </div>
+        <a class="button overview-link" href="#areas">区画一覧を開く</a>
+      </section>
+
+      <figure class="card map-card" aria-labelledby="map-title">
+        <div class="row map-head">
+          <h2 id="map-title">俯瞰図</h2>
+          <label class="field" id="map-choice" hidden>表示する地図<select id="map-select"></select></label>
+          <div class="actions map-controls" aria-label="俯瞰図の拡大と縮小">
+            <button type="button" data-zoom="-25" aria-label="縮小">−</button>
+            <button type="button" data-zoom="25" aria-label="拡大">＋</button>
+            <button type="button" data-zoom="0">全体表示</button>
+          </div>
+        </div>
+        <div id="map-scroll" class="map-scroll" tabindex="0" role="region" aria-label="俯瞰図。拡大時は矢印キーで移動">
+          <div id="map-world" class="map-world"></div>
+        </div>
+        <p class="map-message" id="map-error" role="status" hidden>俯瞰図を表示できません。区画一覧から選べます。</p>
+        <figcaption class="map-foot">
+          <div class="row"><strong id="map-selection"></strong><span id="zoom-value" class="meta" role="status">表示倍率 100%</span></div>
+          <p class="meta">地図と一覧の番号は同じ区画を示します。家・納屋からは機具台帳を開けます。</p>
+        </figcaption>
+      </figure>
+
+      <div class="stack today">
+        <section class="card stack" aria-labelledby="quick-title">
+          <h2 id="quick-title">今日の記録</h2>
+          <div>
+            <p class="meta">記録する区画</p>
+            <h3 id="selected-name"></h3>
+            <p id="selected-meta" class="meta"></p>
+          </div>
+          <div id="home-presets" class="actions presets"></div>
+          <a id="home-add" class="button primary" href="#work">作業を追加</a>
+          <a id="home-detail" class="button" href="#detail">区画の詳細を開く</a>
+          <p class="feedback" id="home-feedback" role="status"></p>
+        </section>
+        <section class="card stack" aria-labelledby="latest-title">
+          <h2 id="latest-title">みんなの直近の記録</h2>
+          <ol class="clean mini-logs" id="recent"></ol>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="areas" aria-labelledby="areas-title" hidden>
+    <header class="head"><h1 id="areas-title" tabindex="-1">区画一覧</h1><a class="button" href="#home">俯瞰図へ戻る</a></header>
+    <aside class="caption">家族が普段呼んでいる区画名と、いま育てている作物が並びます。「二段」で探すと、畦で分かれた上段と下段が両方見つかります。</aside>
+    <div class="card stack">
+      <div class="two">
+        <label class="field">区画名・作物名<input id="areas-search" type="search" placeholder="例：二段、だいこん"></label>
+        <label class="field">区画の種類<select id="areas-kind"></select></label>
+      </div>
+      <p id="areas-count" class="meta" role="status"></p>
+      <ul class="clean area-list" id="areas-list"></ul>
+    </div>
+  </section>
+
+  <section class="scene" id="detail" aria-labelledby="detail-title" hidden>
+    <header class="head">
+      <div class="stack"><a href="#areas">区画一覧へ</a><h1 id="detail-title" tabindex="-1"></h1></div>
+      <a class="button primary" id="detail-add" href="#work">作業を追加</a>
+    </header>
+    <aside class="caption">面積、畝、水管理の有無と作付けを確認できます。作業や収穫の履歴には入力者が表示されます。作付けを終えたあとも履歴を開けます。</aside>
+    <div class="columns">
+      <div class="stack">
+        <section class="card stack" aria-labelledby="facts-title">
+          <div class="row"><h2 id="facts-title">区画の情報</h2><span id="detail-state" class="pill"></span></div>
+          <dl id="facts" class="facts"></dl>
+          <p id="area-note" class="muted"></p>
+        </section>
+        <section class="card stack" aria-labelledby="plant-title">
+          <h2 id="plant-title">作付け</h2>
+          <ul class="clean mini-logs" id="plant-active"></ul>
+          <details id="plant-past"><summary>終了した作付け</summary><ul class="clean mini-logs" id="plant-ended"></ul></details>
+          <details>
+            <summary>作付けを追加</summary>
+            <form class="stack" id="plant-form">
+              <label class="field">作物名<input name="cropName" required maxlength="60"></label>
+              <label class="field">植えた日<input name="planted" type="date" required></label>
+              <label class="field">収穫の目安など（任意）<input name="note" maxlength="120"></label>
+              <div><button class="primary" type="submit">作付けを保存</button></div>
+            </form>
+          </details>
+          <p class="feedback" id="plant-feedback" role="status"></p>
+        </section>
+      </div>
+      <div class="stack">
+        <section class="card stack">
+          <h2>すぐに記録</h2>
+          <div class="actions presets" id="detail-presets"></div>
+          <p class="feedback" id="detail-feedback" role="status"></p>
+        </section>
+        <section class="card stack">
+          <h2>作業・収穫の履歴</h2>
+          <ol class="clean mini-logs" id="detail-logs"></ol>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="work" aria-labelledby="work-title" hidden>
+    <header class="head"><h1 id="work-title" tabindex="-1">作業を記録</h1></header>
+    <div class="columns work-layout">
+      <form id="work-form" class="card stack">
+        <fieldset class="stack" id="work-fields">
+          <p id="work-author" class="context"></p>
+          <div class="two">
+            <label class="field">作業した日<input name="date" type="date" required></label>
+            <label class="field">区画<select name="area" required></select></label>
+          </div>
+          <fieldset>
+            <legend>作業の種類</legend>
+            <div id="work-types" class="chips"></div>
+          </fieldset>
+          <label class="field">作付け<select name="crop"></select></label>
+          <fieldset class="two" id="harvest-fields" hidden>
+            <label class="field">収穫量<input name="amount" type="number" min="0.001" step="any" inputmode="decimal"></label>
+            <label class="field">単位<select name="unit"><option>kg</option><option>g</option><option>本</option><option>個</option><option>束</option></select></label>
+          </fieldset>
+          <label class="field">メモ（任意）<textarea name="memo" maxlength="500" placeholder="例：道路側の畦を草刈り"></textarea></label>
+        </fieldset>
+        <div class="savebar">
+          <p id="work-feedback" class="feedback" role="status"></p>
+          <div class="actions">
+            <a class="button" id="work-back" href="#home">戻る</a>
+            <button class="primary" id="work-save" type="submit">保存する</button>
+            <button class="danger" id="work-delete" type="button" hidden>記録を削除</button>
+          </div>
+        </div>
+      </form>
+      <aside class="caption">今日の日付が入っています。まとめて記録するときは、実際に作業した日に変えられます。「収穫」を選ぶと量と単位の欄が開きます。履歴から内容を訂正できます。</aside>
+    </div>
+  </section>
+
+  <section class="scene" id="equipment" aria-labelledby="equipment-title" hidden>
+    <header class="head"><div><p class="context">家・納屋</p><h1 id="equipment-title" tabindex="-1">機具と点検</h1></div><a class="button" href="#home">俯瞰図へ戻る</a></header>
+    <aside class="caption">機具を選ぶと、型式、前回の点検、次回の目安が分かります。点検の履歴には入力者が残ります。</aside>
+    <div class="columns">
+      <section class="card stack">
+        <label class="field">機具<select id="machine-select"></select></label>
+        <dl class="facts" id="machine-facts"></dl>
+        <h2>点検の履歴</h2>
+        <ol class="clean mini-logs" id="machine-logs"></ol>
+        <details>
+          <summary>機具を登録</summary>
+          <form id="machine-form" class="stack">
+            <label class="field">機具名<input name="machineName" required maxlength="60"></label>
+            <label class="field">型式（任意）<input name="model" maxlength="80"></label>
+            <div><button class="primary" type="submit">機具を登録</button></div>
+          </form>
+        </details>
+      </section>
+      <form class="card stack" id="maintenance-form">
+        <h2 id="maintenance-title">点検を記録</h2>
+        <label class="field">点検日<input name="date" type="date" required></label>
+        <label class="field">点検したこと<input name="content" required maxlength="120"></label>
+        <label class="field">次回点検の目安（任意）<input name="next" maxlength="120" placeholder="例：春の耕うんを始める前"></label>
+        <label class="field">メモ（任意）<textarea name="memo" maxlength="500"></textarea></label>
+        <div><button class="primary" type="submit">点検を保存</button></div>
+        <p class="feedback" role="status" id="machine-feedback"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="scene" id="settings" aria-labelledby="settings-title" hidden>
+    <header class="head"><h1 id="settings-title" tabindex="-1">地図の設定とバックアップ</h1></header>
+    <aside class="caption">地図を差し替える前に、スマホ幅で区画名と枠の位置を確認できます。「反映する」で画像と位置が一緒に切り替わり、区画ごとの履歴は引き続き開けます。</aside>
+    <div class="columns">
+      <form class="card stack" id="image-form">
+        <h2>圃場の画像</h2>
+        <label class="field">操作<select id="image-mode"><option value="replace">拠点の地図を差し替える</option><option value="add">別の圃場の地図を追加する</option></select></label>
+        <label class="field" id="image-name-label" hidden>地図の名前<input id="image-name" maxlength="60"></label>
+        <label class="field">画像ファイル<input type="file" id="image-file" accept="image/*" required></label>
+        <div class="stack" id="image-review" hidden>
+          <h3>スマホ幅で確認</h3>
+          <figure class="stack">
+            <div class="map-preview"><div class="map-world" id="preview"></div></div>
+            <figcaption class="meta" id="preview-note"></figcaption>
+          </figure>
+          <div class="stack" id="image-adjust">
+            <label class="field">位置を合わせる区画<select id="image-area"></select></label>
+            <div class="actions">
+              <button type="button" data-move="-1,0" aria-label="区画を左へ移動">← 左</button>
+              <button type="button" data-move="1,0" aria-label="区画を右へ移動">右 →</button>
+              <button type="button" data-move="0,-1" aria-label="区画を上へ移動">↑ 上</button>
+              <button type="button" data-move="0,1" aria-label="区画を下へ移動">下 ↓</button>
+            </div>
+            <label class="check"><input id="image-check" type="checkbox">区画名と枠の位置を確認しました</label>
+          </div>
+        </div>
+        <div><button id="image-apply" class="primary" type="submit" disabled>反映する</button></div>
+        <p class="feedback" id="image-feedback" role="status"></p>
+      </form>
+      <section class="card stack">
+        <h2>バックアップ</h2>
+        <p class="muted">プライベート版を管理する方向けの手順です。</p>
+        <details>
+          <summary>控えを作る</summary>
+          <ol>
+            <li>プライベート版のアプリを停止します。</li>
+            <li><code>farm.db</code> と <code>static/maps</code> フォルダー一式を同じ場所にコピーします。</li>
+            <li>アプリを起動し、地図と最近の記録を開けることを確認します。</li>
+          </ol>
+        </details>
+        <details>
+          <summary>控えから戻す</summary>
+          <ol>
+            <li>アプリを停止し、現在のファイルを別の場所に控えます。</li>
+            <li>同じ控えに入っている <code>farm.db</code> と <code>static/maps</code> を、元の場所に戻します。</li>
+            <li>起動後、地図と区画の履歴を確認します。</li>
+          </ol>
+        </details>
+      </section>
+    </div>
+  </section>
+  <footer class="meta" style="padding-top:1.25rem">架空の区画と記録を使ったパイロット版の見本です。入力者を切り替えて共有画面を試せます。変更はこのページを開いている間だけ表示されます。</footer>
+</main>
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+const safe = value => String(value ?? "").replace(/[&<>"']/g, character =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
+const dateText = value => value ? value.split("-").map((part, index) => `${Number(part)}${["年", "月", "日"][index]}`).join("") : "";
+const now = new Date();
+const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(part => String(part).padStart(2, "0")).join("-");
+const person = () => $("person").value;
+let sequence = 0;
+const newId = () => `new-${++sequence}`;
+
+const areas = [
+  { id: "east", no: "01", name: "東の田んぼ", kind: "田んぼ", size: 820, water: true, note: "カーブの内側。水口は坂の上側です。", x: 28, y: 33, p: [[22,22],[33,25],[36,35],[39,42],[33,44],[19,37],[18,34]] },
+  { id: "terrace-up", no: "02", name: "二段田んぼ・上段", kind: "田んぼ", size: 410, water: true, note: "二段田んぼの上側。下段とは畦で分かれています。", x: 15.5, y: 71.5, p: [[6,68],[9,66],[22,67],[24,76],[13,77]] },
+  { id: "terrace-down", no: "03", name: "二段田んぼ・下段", kind: "田んぼ", size: 280, water: true, note: "道の突き当たりに近い下段です。", x: 19.5, y: 82, p: [[12,77],[24,77],[25,85],[16,85],[14,83]] },
+  { id: "back-rice", no: "04", name: "奥の田んぼ", kind: "田んぼ", size: 490, water: true, note: "右奥の石垣の下。道が狭いので小型機具で入ります。", x: 86, y: 67, p: [[76,64],[91,63],[95,66],[94,70],[79,70]] },
+  { id: "road", no: "05", name: "道路沿いの畑", kind: "畑", size: 320, ridges: 8, note: "横切る道路のすぐ上。道側から畝を数えます。", x: 54, y: 56, p: [[38,56],[50,54],[62,54],[72,56],[65,59],[45,59]] },
+  { id: "behind", no: "06", name: "裏の畑", kind: "畑", size: 140, ridges: 4, note: "家の右奥にある小さな畑です。", x: 89.5, y: 22, p: [[85,20],[88,17],[94,20],[95,25],[85,25]] },
+  { id: "stone", no: "07", name: "石垣の上の畑", kind: "畑", size: 270, ridges: 7, note: "納屋の下にある長い畑。西端に資材を置けます。", x: 69.5, y: 37, p: [[60,36],[65,33],[81,32],[83,37],[72,39],[61,45],[59,41]] },
+  { id: "shed-side", no: "08", name: "納屋横の畑", kind: "畑", size: 195, ridges: 6, note: "納屋から坂を右に曲がったところです。", x: 89.5, y: 30, p: [[83,26],[94,26],[97,32],[93,34],[84,33]] },
+  { id: "slope", no: "09", name: "坂の下の畑", kind: "畑", size: 210, ridges: 5, note: "下の小道沿い。上側に細い畝があります。", x: 40, y: 76, p: [[36,76],[40,69],[45,68],[47,72],[44,81],[39,85],[34,83]] },
+  { id: "bamboo", no: "10", name: "裏の竹やぶ", kind: "竹やぶ", size: 460, note: "家の裏手の斜面。竹の間引きもここに記録できます。", x: 43, y: 14, p: [[31,9],[38,3],[46,5],[51,12],[50,20],[43,20],[34,17]] }
+];
+const house = { id: "house", name: "家・納屋", kind: "拠点", x: 74, y: 16, p: [[65,11],[77,8],[83,11],[81,20],[73,24],[66,23]] };
+const defaultImage = "file:///home/ubuntu/repos/AI-Harness/projects/miharashi-hatake/app-private/static/farm.png";
+const maps = [{ id: "base", name: "拠点の地図", src: defaultImage, ratio: 1.5, shapes: [...areas, house] }];
+const plantings = [
+  { id: "p1", area: "east", name: "コシヒカリ", planted: "2026-05-17", ended: "2026-09-13", author: "山田 健一", note: "乾燥後の玄米を計量。" },
+  { id: "p2", area: "road", name: "だいこん", planted: "2026-09-19", author: "山田 春子", note: "道側の1〜3番畝。12月まで順に収穫。" },
+  { id: "p3", area: "stone", name: "はくさい", planted: "2026-09-26", author: "山田 春子", note: "結球した株から収穫。" },
+  { id: "p4", area: "behind", name: "ほうれん草", planted: "2026-11-01", author: "佐藤 直樹", note: "手前の2畝。" },
+  { id: "p5", area: "terrace-up", name: "ひとめぼれ", planted: "2026-05-24", ended: "2026-09-20", author: "山田 健一", note: "" },
+  { id: "p6", area: "bamboo", name: "たけのこ", planted: "", ended: "2026-05-06", author: "山田 春子", note: "春の採取が終了。" },
+  { id: "p7", area: "shed-side", name: "たまねぎ", planted: "2026-11-22", author: "佐藤 直樹", note: "来年6月が収穫の目安。" },
+  { id: "p8", area: "road", name: "枝豆", planted: "2026-06-06", ended: "2026-08-08", author: "山田 春子", note: "" }
+];
+const logs = [
+  { id: "r1", area: "road", date: "2026-12-01", type: "収穫", crop: "p2", amount: "12", unit: "本", author: "山田 春子", memo: "1番畝の手前から。", rev: 1 },
+  { id: "r2", area: "terrace-up", date: "2026-11-30", type: "圃場整備", author: "佐藤 直樹", memo: "畦の崩れを補修。下段への通り道を確保。", rev: 1 },
+  { id: "r3", area: "behind", date: "2026-11-29", type: "水やり", crop: "p4", author: "山田 健一", memo: "朝、手前の2畝に水やり。", rev: 1 },
+  { id: "r4", area: "east", date: "2026-09-13", type: "収穫", crop: "p1", amount: "320", unit: "kg", author: "山田 健一", memo: "乾燥後の玄米。", rev: 1 },
+  { id: "r5", area: "road", date: "2026-09-19", type: "植付け", crop: "p2", author: "山田 春子", memo: "道側の3畝に種をまいた。", rev: 1 },
+  { id: "r6", area: "road", date: "2026-11-28", type: "圃場整備", author: "佐藤 直樹", memo: "畝の端の排水溝をさらった。", rev: 1 }
+];
+const machines = [
+  { id: "m1", name: "管理機", model: "小型・後ろロータリー", entries: [
+    { date: "2026-11-21", content: "エアクリーナーの清掃", memo: "土ぼこりを除去。", next: "春の耕うんを始める前", author: "山田 健一" }
+  ] },
+  { id: "m2", name: "草刈り機", model: "肩掛け式", entries: [
+    { date: "2026-11-28", content: "刃と固定ねじを確認", memo: "", next: "次の草刈りの前", author: "佐藤 直樹" }
+  ] }
+];
+const workTypes = ["水やり", "水管理", "除草", "植付け", "圃場整備", "防除", "収穫", "その他"];
+
+let current = "home";
+let selected = "road";
+let currentMap = "base";
+let zoom = 100;
+let busy = false;
+let workContext = null;
+let candidate = null;
+let imageRequest = 0;
+
+const areaById = id => areas.find(area => area.id === id);
+const plantById = id => plantings.find(plant => plant.id === id);
+const activePlants = area => plantings.filter(plant => plant.area === area.id && !plant.ended);
+const areaState = area => activePlants(area).length ? "栽培中" :
+  (area.kind === "竹やぶ" ? "管理中" : "休閑");
+const areaCrop = area => activePlants(area).map(plant => plant.name).join("・") || areaState(area);
+const presets = area => area.kind === "田んぼ" ? ["水管理", "除草"] : area.kind === "畑" ? ["水やり", "除草"] : ["除草", "圃場整備"];
+const workUrl = (area, id, from) => `#work/${area}/${id || "new"}/${from}`;
+const normalize = value => value.normalize("NFKC").toLowerCase().replace(/[\s・　]/g, "");
+const caption = (id, value, error = false) => {
+  $(id).textContent = value;
+  $(id).dataset.error = String(error);
+};
+const go = hash => {
+  if (location.hash === hash) route();
+  else location.hash = hash;
+};
+const options = (element, entries, selectedValue) => {
+  element.replaceChildren(...entries.map(([value, label]) => new Option(label, value)));
+  if (entries.some(([value]) => value === selectedValue)) element.value = selectedValue;
+};
+
+function renderList(prefix) {
+  const raw = $(prefix + "-search").value;
+  const query = raw.trim().split(/\s+/).map(normalize).filter(Boolean);
+  const kind = $(prefix + "-kind").value;
+  const matches = areas.filter(area => {
+    const crops = plantings.filter(plant => plant.area === area.id).map(plant => plant.name);
+    const words = normalize([area.no, area.name, area.kind, ...crops].join(" "));
+    return (!kind || area.kind === kind) && query.every(word => words.includes(word));
+  });
+  $(prefix + "-count").textContent = `${matches.length} / ${areas.length} 区画`;
+  const inHome = prefix === "home";
+  $(prefix + "-list").innerHTML = matches.map(area => {
+    const status = areaState(area);
+    const content = `<span class="number">${area.no}</span><span class="area-name"><strong>${area.name}</strong>
+      <small>${area.kind} ／ ${safe(areaCrop(area))}${status === "栽培中" ? "（栽培中）" : ""}</small></span>
+      ${inHome ? '<span class="selected-word" aria-hidden="true">選択中</span>' : '<span aria-hidden="true">›</span>'}`;
+    return `<li>${inHome ?
+      `<button class="area-row" type="button" data-area="${area.id}" data-kind="${area.kind}" aria-pressed="${area.id === selected}">${content}</button>` :
+      `<a class="area-row" href="#detail/${area.id}" data-kind="${area.kind}">${content}</a>`}</li>`;
+  }).join("") || '<li class="muted">当てはまる区画がありません。検索語や種類を変えてください。</li>';
+}
+
+function mapImageError(image, map, feedbackId) {
+  if (map.src === defaultImage && !image.dataset.relative) {
+    image.dataset.relative = "true";
+    image.src = "../../app-private/static/farm.png";
+    return;
+  }
+  if (feedbackId) $(feedbackId).hidden = false;
+}
+
+function drawMap(container, map, mode, selectedId) {
+  const interactive = mode === "home";
+  container.style.aspectRatio = map.ratio;
+  const image = document.createElement("img");
+  image.alt = map.id === "base" ? "家、坂道、石垣を目印にした田畑の立体俯瞰図" : "追加した圃場の画像";
+  image.draggable = false;
+  if (interactive) $("map-error").hidden = true;
+  image.onerror = () => mapImageError(image, map, interactive ? "map-error" : "");
+  image.onload = () => { if (interactive) $("map-error").hidden = true; };
+  image.src = map.src;
+  container.replaceChildren(image);
+  map.shapes.forEach(shape => {
+    const region = document.createElement("div");
+    region.className = "map-hit";
+    region.dataset.shape = shape.id;
+    region.classList.toggle("active", shape.id === selectedId);
+    const polygon = `polygon(${shape.p.map(([x, y]) => `${x}% ${y}%`).join(",")})`;
+    const outline = document.createElement("span");
+    outline.className = "outline";
+    outline.style.clipPath = polygon;
+    region.append(outline);
+    if (interactive) {
+      const target = shape.id === "house" ? document.createElement("a") : document.createElement("span");
+      target.className = "map-target";
+      target.style.clipPath = polygon;
+      target.setAttribute("aria-hidden", "true");
+      if (shape.id === "house") {
+        target.href = "#equipment";
+        target.tabIndex = -1;
+      } else {
+        target.dataset.area = shape.id;
+      }
+      region.append(target);
+    }
+    const label = document.createElement(interactive ? (shape.id === "house" ? "a" : "button") : "span");
+    label.className = "map-label";
+    label.dataset.kind = shape.kind;
+    label.style.left = `${shape.x}%`;
+    label.style.top = `${shape.y}%`;
+    label.innerHTML = `<span class="pin-no">${shape.no || "⌂"}</span><span class="pin-name">${shape.name}</span>`;
+    if (interactive) {
+      label.setAttribute("aria-label", shape.no ? `${shape.no} ${shape.name}` : "家・納屋の機具台帳を開く");
+      if (shape.id === "house") label.href = "#equipment";
+      else {
+        label.type = "button";
+        label.dataset.area = shape.id;
+        label.setAttribute("aria-pressed", String(shape.id === selectedId));
+      }
+    } else {
+      label.classList.add("preview-pin");
+      label.querySelector(".pin-name").hidden = true;
+    }
+    region.append(label);
+    container.append(region);
+  });
+}
+
+function setZoom(value) {
+  zoom = Math.max(100, Math.min(250, value));
+  $("map-world").style.setProperty("--zoom", `${zoom}%`);
+  $("zoom-value").textContent = `表示倍率 ${zoom}%`;
+}
+
+function loadMap(id) {
+  const map = maps.find(entry => entry.id === id) || maps[0];
+  currentMap = map.id;
+  options($("map-select"), maps.map(entry => [entry.id, entry.name]), currentMap);
+  $("map-choice").hidden = maps.length < 2;
+  drawMap($("map-world"), map, "home", selected);
+  setZoom(100);
+  $("map-scroll").scrollTo(0, 0);
+  $("map-selection").textContent = currentMap === "base" ? `選択中　${areaById(selected).name}` : map.name;
+}
+
+function renderPresets(container, area) {
+  container.innerHTML = presets(area).map(type =>
+    `<button type="button" data-quick="${type}" data-region="${area.id}" ${busy ? "disabled" : ""}>${type}を記録</button>`
+  ).join("");
+}
+
+function renderSelection() {
+  const area = areaById(selected);
+  $("map-selection").textContent = currentMap === "base" ? `選択中　${area.name}` :
+    maps.find(map => map.id === currentMap).name;
+  $("selected-name").textContent = `${area.no}　${area.name}`;
+  $("selected-meta").textContent = `${area.kind} ／ ${areaCrop(area)}`;
+  $("home-detail").href = `#detail/${area.id}`;
+  $("home-add").href = workUrl(area.id, null, "home");
+  document.querySelectorAll("#home [data-area][aria-pressed]").forEach(control =>
+    control.setAttribute("aria-pressed", String(control.dataset.area === area.id)));
+  $("map-world").querySelectorAll(".map-hit").forEach(region =>
+    region.classList.toggle("active", region.dataset.shape === area.id));
+  renderPresets($("home-presets"), area);
+}
+
+function selectArea(id) {
+  if (!areaById(id)) return;
+  selected = id;
+  if (currentMap !== "base") loadMap("base");
+  caption("home-feedback", "");
+  renderSelection();
+}
+
+function recordHTML(log, from) {
+  const crop = plantById(log.crop);
+  const amount = log.type === "収穫" ? ` ${safe(log.amount)} ${safe(log.unit)}` : "";
+  return `<li>
+    <p class="meta"><time datetime="${safe(log.date)}">${dateText(log.date)}</time>　入力者 ${safe(log.author)}</p>
+    ${from === "home" ? `<a href="#detail/${log.area}">${areaById(log.area).name}</a>` : ""}
+    <div class="row"><span class="record-name">${safe(log.type)}${amount}</span>
+      <a class="button" aria-label="${dateText(log.date)}、${safe(log.author)}の${safe(log.type)}を編集"
+        href="${workUrl(log.area, log.id, from)}">編集</a></div>
+    ${crop ? `<p class="meta">${safe(crop.name)}</p>` : ""}
+    ${log.memo ? `<p>${safe(log.memo)}</p>` : ""}
+    ${log.editor ? `<p class="meta">最終更新 ${safe(log.editor)}</p>` : ""}
+  </li>`;
+}
+
+function renderRecords() {
+  const sorted = [...logs].reverse().sort((a, b) => b.date.localeCompare(a.date));
+  $("recent").innerHTML = sorted.slice(0, 3).map(log => recordHTML(log, "home")).join("") || "<li>記録はまだありません。</li>";
+  if (current === "detail") {
+    $("detail-logs").innerHTML = sorted.filter(log => log.area === selected).map(log => recordHTML(log, "detail")).join("") ||
+      "<li>この区画の作業記録はまだありません。</li>";
+  }
+}
+
+function factsHTML(pairs) {
+  return pairs.map(([label, value]) => `<div><dt>${safe(label)}</dt><dd>${safe(value)}</dd></div>`).join("");
+}
+
+function renderDetail() {
+  const area = areaById(selected);
+  const state = areaState(area);
+  $("detail-title").textContent = `${area.no}　${area.name}`;
+  $("detail-state").textContent = state;
+  $("detail-state").classList.toggle("fallow", state === "休閑");
+  $("detail-add").href = workUrl(area.id, null, "detail");
+  $("facts").innerHTML = factsHTML([
+    ["種類", area.kind], ["面積", `${area.size} m²`],
+    ...(area.ridges ? [["畝", `${area.ridges} 本`]] : []),
+    ...(area.kind === "竹やぶ" ? [] : [["水管理", area.water ? "あり" : "なし"]])
+  ]);
+  $("area-note").textContent = area.note;
+  const plants = plantings.filter(plant => plant.area === area.id);
+  const plantHTML = plant => `<li>
+    <div class="row"><strong>${safe(plant.name)}</strong><span class="pill${plant.ended ? " fallow" : ""}">${plant.ended ? "終了" : "栽培中"}</span></div>
+    ${plant.planted ? `<p>植付け ${dateText(plant.planted)}</p>` : ""}
+    ${plant.ended ? `<p>終了 ${dateText(plant.ended)}${plant.endedBy ? `　${safe(plant.endedBy)}` : ""}</p>` : ""}
+    <p class="meta">入力者 ${safe(plant.author)}</p>
+    ${plant.note ? `<p>${safe(plant.note)}</p>` : ""}
+    ${plant.ended ? "" : `<button type="button" data-end="${plant.id}" aria-label="${safe(plant.name)}の作付けを終了">作付けを終了</button>`}
+  </li>`;
+  $("plant-active").innerHTML = plants.filter(plant => !plant.ended).map(plantHTML).join("") || "<li>いま育てている作物はありません。</li>";
+  $("plant-ended").innerHTML = plants.filter(plant => plant.ended).map(plantHTML).join("") || "<li>終了した作付けはありません。</li>";
+  renderPresets($("detail-presets"), area);
+  renderRecords();
+}
+
+const workForm = $("work-form");
+const fields = workForm.elements;
+const updateWorkFields = (cropId = "") => {
+  const harvest = fields.type.value === "収穫";
+  $("harvest-fields").hidden = !harvest;
+  $("harvest-fields").disabled = !harvest;
+  fields.amount.required = harvest;
+  fields.crop.required = harvest;
+  const cropOptions = plantings.filter(plant => plant.area === fields.area.value).map(plant =>
+    [plant.id, plant.ended ? `${plant.name}（${dateText(plant.ended)} 終了）` : plant.name]);
+  options(fields.crop, [["", harvest ? "収穫した作物を選ぶ" : "区画全体"], ...cropOptions], cropId);
+};
+
+function showWorkAuthor() {
+  const existing = workContext && logs.find(log => log.id === workContext.id);
+  $("work-author").textContent = existing ?
+    `入力者 ${existing.author} ／ 今回の更新 ${person()}` : `入力者 ${person()}`;
+}
+
+function prepareWork(area, id, from) {
+  const log = logs.find(entry => entry.id === id && entry.area === area.id);
+  workContext = { id: log?.id, rev: log?.rev, token: newId(), from };
+  workForm.reset();
+  $("work-title").textContent = log ? "作業記録を編集" : "作業を記録";
+  $("work-back").href = from === "detail" ? `#detail/${area.id}` : "#home";
+  $("work-save").textContent = log ? "変更を保存" : "保存する";
+  $("work-delete").hidden = !log;
+  fields.date.value = log?.date || today;
+  fields.area.value = area.id;
+  fields.type.value = log?.type || presets(area)[0];
+  fields.amount.value = log?.amount ?? "";
+  fields.unit.value = log?.unit ?? "kg";
+  fields.memo.value = log?.memo ?? "";
+  updateWorkFields(log?.crop);
+  showWorkAuthor();
+  caption("work-feedback", id && id !== "new" && !log ? "記録が見つかりません。新しい記録を入力できます。" : "");
+}
+
+function setBusy(value) {
+  busy = value;
+  $("work-fields").disabled = value;
+  $("work-save").disabled = value;
+  $("work-delete").disabled = value;
+  document.querySelectorAll("[data-quick]").forEach(button => { button.disabled = value; });
+}
+
+function saveLog(draft, feedback, onSaved = () => {}) {
+  if (busy) return;
+  setBusy(true);
+  caption(feedback, "保存中…");
+  setTimeout(() => {
+    const index = logs.findIndex(log => log.id === draft.id);
+    const existing = logs[index];
+    if (draft.rev && existing?.rev !== draft.rev) {
+      caption(feedback, "先に別の変更が保存されました。履歴を開き直して内容を確認してください。", true);
+      setBusy(false);
+      return;
+    }
+    const saved = { ...draft, rev: (existing?.rev || 0) + 1 };
+    if (existing) logs[index] = saved;
+    else logs.push(saved);
+    renderRecords();
+    onSaved(saved);
+    caption(feedback, `保存済み　${areaById(saved.area).name}の${saved.type}`);
+    setBusy(false);
+  }, 280);
+}
+
+function renderMachines(id = $("machine-select").value) {
+  const machine = machines.find(entry => entry.id === id) || machines[0];
+  options($("machine-select"), machines.map(entry => [entry.id, entry.name]), machine.id);
+  const entries = [...machine.entries].sort((a, b) => b.date.localeCompare(a.date));
+  const latest = entries[0];
+  $("maintenance-title").textContent = `${machine.name}の点検を記録`;
+  $("machine-facts").innerHTML = factsHTML([
+    ["型式", machine.model || "記録なし"], ["前回の点検", dateText(latest?.date) || "記録なし"], ["次回の目安", latest?.next || "記録なし"]
+  ]);
+  $("machine-logs").innerHTML = entries.map(entry => `<li>
+    <p class="meta">${dateText(entry.date)}　入力者 ${safe(entry.author)}</p>
+    <strong>${safe(entry.content)}</strong>
+    ${entry.next ? `<p>次回の目安　${safe(entry.next)}</p>` : ""}
+    ${entry.memo ? `<p>${safe(entry.memo)}</p>` : ""}
+  </li>`).join("") || "<li>点検記録はまだありません。</li>";
+}
+
+function showImageReview() {
+  const replace = $("image-mode").value === "replace";
+  $("image-name-label").hidden = replace;
+  $("image-name").disabled = replace;
+  $("image-name").required = !replace;
+  $("image-review").hidden = !candidate;
+  $("image-adjust").hidden = !replace;
+  $("image-apply").disabled = !candidate || (replace && !$("image-check").checked);
+  if (!candidate) return;
+  const id = $("image-area").value;
+  const shape = candidate.shapes.find(entry => entry.id === id);
+  $("preview-note").textContent = replace && shape ?
+    `${shape.no || "⌂"}　${shape.name}の位置を表示しています。` : "追加する画像をスマホ幅で表示しています。";
+  drawMap($("preview"), { ...candidate, id: replace ? "base" : "extra", shapes: replace ? candidate.shapes : [] }, "preview", id);
+}
+
+function route() {
+  const [requested, id, record, from] = (location.hash.slice(1) || "home").split("/");
+  const page = ["home", "areas", "detail", "work", "equipment", "settings"].includes(requested) ? requested : "home";
+  current = page;
+  document.querySelectorAll(".scene").forEach(scene => { scene.hidden = scene.id !== page; });
+  const navPage = page === "detail" ? "areas" : page === "work" ? (from === "detail" ? "areas" : "home") : page;
+  document.querySelectorAll("nav a").forEach(link => {
+    if (link.hash === `#${navPage}`) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  if (page === "home") {
+    renderList("home");
+    renderSelection();
+    renderRecords();
+  }
+  if (page === "areas") renderList("areas");
+  if (page === "detail") {
+    selected = areaById(id)?.id || selected;
+    $("plant-form").reset();
+    $("plant-form").elements.planted.value = today;
+    $("plant-past").open = areaState(areaById(selected)) === "休閑";
+    caption("detail-feedback", "");
+    caption("plant-feedback", "");
+    renderDetail();
+  }
+  if (page === "work") prepareWork(areaById(id) || areaById(selected), record, from === "detail" ? "detail" : "home");
+  if (page === "equipment") renderMachines();
+  document.title = `${$(`${page}-title`).textContent}｜みはらし畑`;
+  window.scrollTo(0, 0);
+  $(`${page}-title`).focus({ preventScroll: true });
+}
+
+["home", "areas"].forEach(prefix => {
+  options($(prefix + "-kind"), [["", "すべての種類"], ...["田んぼ", "畑", "竹やぶ"].map(kind => [kind, kind])]);
+  $(prefix + "-search").addEventListener("input", () => renderList(prefix));
+  $(prefix + "-kind").addEventListener("change", () => renderList(prefix));
+});
+$("today-date").textContent = dateText(today);
+$("skip").onclick = event => { event.preventDefault(); $("main").focus(); };
+$("map-select").onchange = event => loadMap(event.target.value);
+$("person").onchange = showWorkAuthor;
+
+document.addEventListener("click", event => {
+  const control = event.target.closest("[data-area], [data-zoom], [data-quick], [data-end], [data-move]");
+  if (!control) return;
+  const data = control.dataset;
+  if (data.area) selectArea(data.area);
+  if (data.zoom !== undefined) {
+    setZoom(data.zoom === "0" ? 100 : zoom + Number(data.zoom));
+    if (zoom === 100) $("map-scroll").scrollTo(0, 0);
+  }
+  if (data.quick) {
+    saveLog({ id: newId(), area: data.region, date: today, type: data.quick, author: person(), memo: "" },
+      current === "detail" ? "detail-feedback" : "home-feedback");
+  }
+  if (data.end) {
+    const plant = plantById(data.end);
+    if (!plant || plant.ended || !confirm(`${plant.name}の作付けを今日で終了しますか？`)) return;
+    plant.ended = today;
+    plant.endedBy = person();
+    $("plant-past").open = true;
+    renderDetail();
+    $("plant-past").querySelector("summary").focus();
+    caption("plant-feedback", `${plant.name}の作付けを終了しました。`);
+  }
+  if (data.move && candidate) {
+    const [dx, dy] = data.move.split(",").map(Number);
+    const shape = candidate.shapes.find(entry => entry.id === $("image-area").value);
+    const points = shape.p.map(([x, y]) => [x + dx, y + dy]);
+    if (points.some(([x, y]) => x < 0 || x > 100 || y < 0 || y > 100)) {
+      caption("image-feedback", "画像の端に達しました。");
+      return;
+    }
+    Object.assign(shape, { x: shape.x + dx, y: shape.y + dy, p: points });
+    $("image-check").checked = false;
+    caption("image-feedback", `${shape.name}の位置を動かしました。`);
+    showImageReview();
+  }
+});
+
+options(fields.area, areas.map(area => [area.id, `${area.no}　${area.name}`]));
+$("work-types").innerHTML = workTypes.map(type =>
+  `<label><input type="radio" name="type" value="${type}" required><span>${type}</span></label>`).join("");
+fields.area.onchange = () => updateWorkFields();
+$("work-types").onchange = () => updateWorkFields(fields.crop.value);
+workForm.onsubmit = event => {
+  event.preventDefault();
+  const context = workContext;
+  const existing = logs.find(log => log.id === context.id);
+  const type = fields.type.value;
+  const draft = {
+    id: context.id || context.token, rev: context.rev, area: fields.area.value, date: fields.date.value,
+    type, crop: fields.crop.value, author: existing?.author || person(), memo: fields.memo.value.trim()
+  };
+  if (existing) draft.editor = person();
+  if (type === "収穫") Object.assign(draft, { amount: fields.amount.value, unit: fields.unit.value });
+  saveLog(draft, "work-feedback", saved => {
+    if (current !== "work" || workContext !== context) return;
+    Object.assign(context, { id: saved.id, rev: saved.rev });
+    history.replaceState(null, "", workUrl(saved.area, saved.id, context.from));
+    $("work-title").textContent = "作業記録を編集";
+    document.title = "作業記録を編集｜みはらし畑";
+    $("work-save").textContent = "変更を保存";
+    $("work-delete").hidden = false;
+    showWorkAuthor();
+    setTimeout(() => { if (current === "work" && workContext === context) $("work-save").focus(); }, 0);
+  });
+};
+$("work-delete").onclick = () => {
+  const index = logs.findIndex(log => log.id === workContext.id);
+  if (logs[index]?.rev !== workContext.rev) {
+    caption("work-feedback", "先に別の変更が保存されました。履歴を開き直してください。", true);
+    return;
+  }
+  if (index < 0 || !confirm("この作業記録を削除しますか？")) return;
+  logs.splice(index, 1);
+  go($("work-back").hash);
+};
+$("plant-form").onsubmit = event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const data = new FormData(form);
+  const name = data.get("cropName").trim();
+  if (!name) { caption("plant-feedback", "作物名を入力してください。", true); return; }
+  plantings.push({ id: newId(), area: selected, name, planted: data.get("planted"), note: data.get("note").trim(), author: person() });
+  form.reset();
+  form.elements.planted.value = today;
+  renderDetail();
+  caption("plant-feedback", `保存済み　${name}の作付け`);
+};
+
+$("machine-select").onchange = () => {
+  renderMachines();
+  caption("machine-feedback", "");
+};
+$("machine-form").onsubmit = event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const data = new FormData(form);
+  const name = data.get("machineName").trim();
+  if (!name) { caption("machine-feedback", "機具名を入力してください。", true); return; }
+  const id = newId();
+  machines.push({ id, name, model: data.get("model").trim(), entries: [] });
+  form.reset();
+  form.closest("details").open = false;
+  renderMachines(id);
+  $("machine-select").focus();
+  caption("machine-feedback", `登録済み　${name}`);
+};
+$("maintenance-form").elements.date.value = today;
+$("maintenance-form").onsubmit = event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const data = new FormData(form);
+  const machine = machines.find(entry => entry.id === $("machine-select").value);
+  const content = data.get("content").trim();
+  if (!content) { caption("machine-feedback", "点検したことを入力してください。", true); return; }
+  machine.entries.unshift({ date: data.get("date"), content, next: data.get("next").trim(), memo: data.get("memo").trim(), author: person() });
+  form.reset();
+  form.elements.date.value = today;
+  renderMachines(machine.id);
+  caption("machine-feedback", `保存済み　${machine.name}の点検`);
+};
+
+$("image-mode").onchange = () => {
+  $("image-check").checked = false;
+  showImageReview();
+};
+$("image-area").onchange = showImageReview;
+$("image-check").onchange = showImageReview;
+$("image-file").onchange = event => {
+  const request = ++imageRequest;
+  if (candidate) URL.revokeObjectURL(candidate.src);
+  candidate = null;
+  $("image-check").checked = false;
+  caption("image-feedback", "");
+  showImageReview();
+  const file = event.target.files[0];
+  if (!file) return;
+  const src = URL.createObjectURL(file);
+  const probe = new Image();
+  probe.onload = () => {
+    if (request !== imageRequest) { URL.revokeObjectURL(src); return; }
+    candidate = { src, ratio: probe.naturalWidth / probe.naturalHeight,
+      shapes: maps[0].shapes.map(shape => ({ ...shape, p: shape.p.map(point => [...point]) })) };
+    options($("image-area"), candidate.shapes.map(shape => [shape.id, `${shape.no || "⌂"}　${shape.name}`]), selected);
+    showImageReview();
+  };
+  probe.onerror = () => {
+    URL.revokeObjectURL(src);
+    if (request === imageRequest) caption("image-feedback", "画像を開けませんでした。別の画像を選んでください。", true);
+  };
+  probe.src = src;
+};
+$("image-form").onsubmit = event => {
+  event.preventDefault();
+  if (!candidate || $("image-apply").disabled) return;
+  const replace = $("image-mode").value === "replace";
+  let id = "base";
+  if (replace) {
+    if (maps[0].src.startsWith("blob:")) URL.revokeObjectURL(maps[0].src);
+    Object.assign(maps[0], candidate);
+  } else {
+    const name = $("image-name").value.trim();
+    if (!name) { caption("image-feedback", "地図の名前を入力してください。", true); return; }
+    id = newId();
+    maps.push({ id, name, src: candidate.src, ratio: candidate.ratio, shapes: [] });
+  }
+  candidate = null;
+  event.currentTarget.reset();
+  loadMap(id);
+  showImageReview();
+  caption("image-feedback", replace ? "反映済み　画像と区画の位置を更新しました。" : "追加済み　俯瞰図で表示する地図を選べます。");
+};
+
+loadMap("base");
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>

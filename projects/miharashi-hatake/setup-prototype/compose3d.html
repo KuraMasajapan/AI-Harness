@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>みはらし畑 — 3D形づくり試作</title>
+<style>
+  html, body { margin:0; height:100%; font-family: system-ui, sans-serif; display:flex; }
+  #sidebar { width:300px; padding:12px; background:#f6f4ef; overflow:auto; border-right:1px solid #ddd; }
+  #sidebar h1 { font-size:15px; margin:4px 0 8px; }
+  #sidebar .sec { font-size:12px; color:#666; margin:10px 0 4px; }
+  #sidebar button { margin:2px; padding:5px 9px; border:1px solid #999; border-radius:6px; background:#fff; cursor:pointer; font-size:13px; }
+  #sidebar button.primary { background:#2d6a4f; color:#fff; border-color:#2d6a4f; }
+  #sidebar input[type=text], #sidebar input[type=number] { padding:4px; font-size:13px; width:110px; }
+  #sidebar select { padding:4px; font-size:13px; }
+  #areas { font-size:12px; }
+  #areas .area { border:1px solid #ccc; border-radius:6px; padding:6px; margin:6px 0; background:#fff; }
+  #areas .area.active { border-color:#2d6a4f; box-shadow:0 0 0 2px #52b78855; }
+  #view { flex:1; position:relative; }
+  #view canvas { display:block; }
+  .hint { position:absolute; bottom:10px; left:12px; font-size:12px; color:#555; background:#fffd;
+    padding:5px 9px; border-radius:6px; z-index:5; }
+</style>
+<script type="importmap">
+{ "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="sidebar">
+  <h1>田畑 3D形づくり（試作）</h1>
+  <div class="sec">視点</div>
+  左ドラッグ=回転 / 右=移動 / ホイール=ズーム
+  <div class="sec">地形</div>
+  <button onclick="setTerrain('flat')">平地</button>
+  <button onclick="setTerrain('hill')">山間部</button>
+  <div class="sec">区画</div>
+  <div id="areas"></div>
+  <button onclick="addArea()">＋ 区画を追加</button>
+  <div class="sec">形を追加（選択中の区画に入る）</div>
+  <button onclick="addPiece('rect')">■ 四角</button>
+  <button onclick="addPiece('tri')">▲ 三角</button>
+  <button onclick="addPiece('trap')">⏢ 台形</button>
+  <div class="sec">選択中の形</div>
+  <div id="pieceInfo">なし</div>
+  <button onclick="setMode('translate')">移動</button>
+  <button onclick="setMode('rotate')">回転</button>
+  <button onclick="setMode('scale')">拡縮</button><br>
+  <button onclick="dupPiece()">複製</button>
+  <button onclick="delPiece()">削除</button>
+  <div class="sec"></div>
+  <button class="primary" onclick="finish()">完成（JSON出力）</button>
+</div>
+<div id="view">
+  <div class="hint">形をクリックで選択 → 移動/回転/拡縮ハンドル操作。中央の家が拠点。</div>
+</div>
+<script type="module" src="compose3d.js"></script>
+</body>
+</html>

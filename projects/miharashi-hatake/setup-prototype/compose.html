@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>みはらし畑 — 田畑の形づくり試作</title>
+<style>
+  html, body { margin:0; height:100%; font-family: system-ui, sans-serif; display:flex; }
+  #sidebar { width:300px; padding:12px; background:#f6f4ef; overflow:auto; border-right:1px solid #ddd; }
+  #sidebar h1 { font-size:15px; margin:4px 0 8px; }
+  #sidebar .sec { font-size:12px; color:#666; margin:10px 0 4px; }
+  #sidebar button { margin:2px; padding:6px 9px; border:1px solid #999; border-radius:6px; background:#fff; cursor:pointer; font-size:13px; }
+  #sidebar button.primary { background:#2d6a4f; color:#fff; border-color:#2d6a4f; }
+  #sidebar input[type=text], #sidebar input[type=number] { padding:4px; font-size:13px; width:110px; }
+  #sidebar select { padding:4px; font-size:13px; }
+  #areas { font-size:12px; }
+  #areas .area { border:1px solid #ccc; border-radius:6px; padding:6px; margin:6px 0; background:#fff; }
+  #areas .area.active { border-color:#2d6a4f; box-shadow:0 0 0 2px #52b78855; }
+  #canvas-wrap { flex:1; position:relative; background:#e9e5d8; }
+  svg { width:100%; height:100%; touch-action:none; }
+  .piece { cursor:move; }
+  .piece.sel { stroke:#e63946; stroke-width:2.5; }
+  .hnd { fill:#fff; stroke:#e63946; stroke-width:1.5; cursor:nwse-resize; }
+  .rot { fill:#fff; stroke:#1d4ed8; stroke-width:1.5; cursor:grab; }
+  .hint { position:absolute; bottom:10px; left:12px; font-size:12px; color:#555; background:#fffd;
+    padding:5px 9px; border-radius:6px; }
+</style>
+</head>
+<body>
+<div id="sidebar">
+  <h1>田畑の形づくり（試作）</h1>
+  <div class="sec">区画</div>
+  <div id="areas"></div>
+  <button onclick="addArea()">＋ 区画を追加</button>
+  <div class="sec">形を追加（選択中の区画に入る）</div>
+  <button onclick="addPiece('rect')">■ 四角</button>
+  <button onclick="addPiece('tri')">▲ 三角</button>
+  <button onclick="addPiece('trap')">⏢ 台形</button>
+  <div class="sec">選択中の形</div>
+  <div id="pieceInfo">なし</div>
+  <button onclick="dupPiece()">複製</button>
+  <button onclick="delPiece()">削除</button>
+  <div class="sec">縮尺の目安</div>
+  <div style="font-size:12px">1区画の実面積(任意): <input type="number" id="areaInput" placeholder="例: 300"> ㎡</div>
+  <div class="sec"></div>
+  <button class="primary" onclick="finish()">完成（JSON出力）</button>
+</div>
+<div id="canvas-wrap">
+  <svg id="cv" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet"></svg>
+  <div class="hint">形をドラッグで移動・右下の点で拡縮・上の点で回転。中心の家が拠点。</div>
+</div>
+<script src="compose.js"></script>
+</body>
+</html>

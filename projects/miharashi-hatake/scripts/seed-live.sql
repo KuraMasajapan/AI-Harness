@@ -1,0 +1,30 @@
+-- みはらし畑 ライブデータスナップショット (secrets excluded: member/session/invite/msg_read/change_log)
+-- 生成: devin session 2026-12-13, farm.db から secrets を除いた全データ
+PRAGMA foreign_keys=OFF;
+BEGIN TRANSACTION;
+INSERT OR REPLACE INTO map(id,name,image,pos_x,pos_y,pos_scale) VALUES(1,'拠点','farm.png',565.63,65.4344,1.0);
+INSERT OR REPLACE INTO map(id,name,image,pos_x,pos_y,pos_scale) VALUES(5,'道路沿いに広がる新しい畑','maps/map_3111510241_道路沿いに広がる新しい畑.png',-466.513,758.165,2.05);
+INSERT OR REPLACE INTO map(id,name,image,pos_x,pos_y,pos_scale) VALUES(6,'水田へ下る砂利道と斜面','maps/map_1109057222_水田へ下る砂利道と斜面.png',-796.121,-269.354,1.65);
+INSERT OR REPLACE INTO map(id,name,image,pos_x,pos_y,pos_scale) VALUES(7,'二段田んぼと下がった石垣道','maps/map_3874950473_二段田んぼと下がった石垣道.png',-1242.98,1177.73,1.0);
+INSERT OR REPLACE INTO region(id,name,kind,ridge_count,area_m2,polygon,map_id,memo,archived,archived_on) VALUES(7,'右の段々畑','hatake',8,NULL,'[[1150, 520], [1420, 560], [1380, 720], [1120, 700]]',1,NULL,0,NULL);
+INSERT OR REPLACE INTO region(id,name,kind,ridge_count,area_m2,polygon,map_id,memo,archived,archived_on) VALUES(8,'下の田んぼ','tanbo',NULL,NULL,'[[380, 660], [700, 640], [720, 840], [390, 870]]',1,NULL,0,NULL);
+INSERT OR REPLACE INTO crop(id,region_id,name,planted_on,expected_harvest_note,ended,ended_on,author,ended_by,created_at,status,reviewed_by,reviewed_at,review_note) VALUES(1,7,'テストネギ','2026-11-01',NULL,0,NULL,NULL,'あるじ',NULL,'ok',NULL,NULL,NULL);
+INSERT OR REPLACE INTO crop(id,region_id,name,planted_on,expected_harvest_note,ended,ended_on,author,ended_by,created_at,status,reviewed_by,reviewed_at,review_note) VALUES(2,7,'検証ダイコン','2026-12-02',NULL,0,NULL,'あるじ',NULL,NULL,'ok',NULL,NULL,NULL);
+INSERT OR REPLACE INTO work_log(id,date,region_id,crop_id,work_type,memo,author,amount,unit,updated_by,created_at,status,reviewed_by,reviewed_at,review_note) VALUES(2,'2026-12-02',7,NULL,'水やり',NULL,'あるじ',NULL,NULL,NULL,NULL,'ok',NULL,NULL,NULL);
+INSERT OR REPLACE INTO work_log(id,date,region_id,crop_id,work_type,memo,author,amount,unit,updated_by,created_at,status,reviewed_by,reviewed_at,review_note) VALUES(3,'2026-12-02',7,1,'収穫',NULL,NULL,12.0,'kg',NULL,NULL,'ok',NULL,NULL,NULL);
+INSERT OR REPLACE INTO work_log(id,date,region_id,crop_id,work_type,memo,author,amount,unit,updated_by,created_at,status,reviewed_by,reviewed_at,review_note) VALUES(5,'2026-12-02',7,1,'収穫',NULL,NULL,5.0,'kg',NULL,NULL,'ok',NULL,NULL,NULL);
+INSERT OR REPLACE INTO work_log(id,date,region_id,crop_id,work_type,memo,author,amount,unit,updated_by,created_at,status,reviewed_by,reviewed_at,review_note) VALUES(8,'2026-12-09',7,NULL,'水やり',NULL,'あるじ',NULL,NULL,NULL,'2026-12-09T13:22:27','ok',NULL,NULL,NULL);
+INSERT OR REPLACE INTO work_log(id,date,region_id,crop_id,work_type,memo,author,amount,unit,updated_by,created_at,status,reviewed_by,reviewed_at,review_note) VALUES(9,'2026-12-09',7,NULL,'水やり',NULL,'あるじ',NULL,NULL,NULL,'2026-12-09T13:22:29','ok',NULL,NULL,NULL);
+INSERT OR REPLACE INTO work_log(id,date,region_id,crop_id,work_type,memo,author,amount,unit,updated_by,created_at,status,reviewed_by,reviewed_at,review_note) VALUES(10,'2026-12-09',7,NULL,'除草',NULL,'あるじ',NULL,NULL,NULL,'2026-12-09T13:22:31','ok',NULL,NULL,NULL);
+INSERT OR REPLACE INTO work_log(id,date,region_id,crop_id,work_type,memo,author,amount,unit,updated_by,created_at,status,reviewed_by,reviewed_at,review_note) VALUES(11,'2026-12-09',7,NULL,'その他',NULL,'あるじ',NULL,NULL,'あるじ','2026-12-09T13:22:33','ok',NULL,NULL,NULL);
+INSERT OR REPLACE INTO harvest(id,date,crop_id,amount,unit,memo,work_log_id) VALUES(1,'2026-12-02',1,12.0,'kg',NULL,4);
+INSERT OR REPLACE INTO harvest(id,date,crop_id,amount,unit,memo,work_log_id) VALUES(2,'2026-12-02',1,5.0,'kg',NULL,5);
+INSERT OR REPLACE INTO equipment(id,name,model,acquired_on,note) VALUES(1,'草刈機','BK230',NULL,NULL);
+INSERT OR REPLACE INTO maintenance_log(id,date,equipment_id,work_content,memo,next_note,author,created_at,status,reviewed_by,reviewed_at,review_note) VALUES(1,'2026-11-20',1,'オイル交換',NULL,'春の耕うん前','あるじ',NULL,'ok',NULL,NULL,NULL);
+INSERT OR REPLACE INTO message(id,created_at,author_id,author,body,region_id,audience,to_member_id,urgent,kind) VALUES(4,'2026-12-09T13:22:27',NULL,'システム','あるじさんが右の段々畑で水やり',NULL,'all',NULL,0,'system');
+INSERT OR REPLACE INTO message(id,created_at,author_id,author,body,region_id,audience,to_member_id,urgent,kind) VALUES(5,'2026-12-09T13:22:29',NULL,'システム','あるじさんが右の段々畑で水やり',NULL,'all',NULL,0,'system');
+INSERT OR REPLACE INTO message(id,created_at,author_id,author,body,region_id,audience,to_member_id,urgent,kind) VALUES(6,'2026-12-09T13:22:31',NULL,'システム','あるじさんが右の段々畑で除草',NULL,'all',NULL,0,'system');
+INSERT OR REPLACE INTO message(id,created_at,author_id,author,body,region_id,audience,to_member_id,urgent,kind) VALUES(7,'2026-12-09T13:22:33',NULL,'システム','あるじさんが右の段々畑でその他',NULL,'all',NULL,0,'system');
+INSERT OR REPLACE INTO setting(key,value) VALUES('farm_lat','35.4');
+INSERT OR REPLACE INTO setting(key,value) VALUES('farm_lon','136.7');
+COMMIT;
