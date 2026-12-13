@@ -1,4 +1,4 @@
-import sqlite3, json, os, contextlib, shutil, hashlib, secrets, datetime
+import sqlite3, json, os, contextlib, shutil, hashlib, secrets, datetime, urllib.request
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form, Request, Response, Depends
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -6,8 +6,16 @@ from pydantic import BaseModel
 from typing import Optional
 
 BASE = os.path.dirname(__file__)
-DB = os.path.join(BASE, "farm.db")
+DATABASE_URL = os.environ.get("SUPABASE_DB_URL") or os.environ.get("DATABASE_URL")
+USE_PG = bool(DATABASE_URL)
+if USE_PG:
+    import psycopg2
+# Vercel's filesystem is read-only outside /tmp; sqlite is for local dev only.
+DB = "/tmp/farm.db" if os.environ.get("VERCEL") else os.path.join(BASE, "farm.db")
 SESSION_DAYS = 30
+SUPABASE_URL = os.environ.get("SUPABASE_URL", "").rstrip("/")
+SUPABASE_SERVICE_KEY = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "")
+SUPABASE_BUCKET = os.environ.get("SUPABASE_BUCKET", "maps")
 
 def now():
     return datetime.datetime.now().isoformat(timespec="seconds")
@@ -125,16 +133,102 @@ CREATE TABLE IF NOT EXISTS change_log (
 );
 """
 
+_ID_TABLES = {"map", "region", "crop", "work_log", "member", "harvest", "equipment", "maintenance_log", "message", "change_log"}
+
+# sqlite3.Row-compatible row for Postgres (index + key access, tuple unpacking)
+class _Row:
+    __slots__ = ("_d", "_t")
+    def __init__(self, cur, t):
+        self._d = {c.name: t[i] for i, c in enumerate(cur.description)}
+        self._t = t
+    def __getitem__(self, k):
+        return self._t[k] if isinstance(k, int) else self._d[k]
+    def keys(self):
+        return self._d.keys()
+    def __iter__(self):
+        return iter(self._t)
+    def __len__(self):
+        return len(self._t)
+
+def _pg_sql(sql):
+    s = sql.strip()
+    up = s.upper()
+    if up.startswith("PRAGMA TABLE_INFO"):
+        t = s.split("(", 1)[1].rstrip(")").strip().strip('"').strip("'")
+        return f"SELECT -1, column_name, '', 0, '', 0 FROM information_schema.columns WHERE table_name='{t}' AND table_schema='public'"
+    out, in_q = [], False
+    for ch in s:
+        if ch == "'":
+            in_q = not in_q
+        out.append("%s" if ch == "?" and not in_q else ch)
+    s = "".join(out)
+    up = s.upper()
+    if up.startswith("INSERT OR IGNORE"):
+        return "INSERT" + s[len("INSERT OR IGNORE"):] + " ON CONFLICT DO NOTHING"
+    if up.startswith("INSERT INTO") and "RETURNING" not in up:
+        tname = s.split(None, 3)[2].split("(")[0].strip('"').lower()
+        if tname in _ID_TABLES:
+            s += " RETURNING id"
+    return s
+
+class _PgCursor:
+    def __init__(self, cur):
+        self.c = cur
+        self._last = None
+    def execute(self, sql, args=()):
+        sql = _pg_sql(sql)
+        self.c.execute(sql, args)
+        if "RETURNING" in sql.upper():
+            r = self.c.fetchone()
+            self._last = r[0] if r else None
+        else:
+            self._last = None
+        return self
+    @property
+    def lastrowid(self):
+        return self._last
+    @property
+    def rowcount(self):
+        return self.c.rowcount
+    def fetchall(self):
+        return [_Row(self.c, t) for t in self.c.fetchall()]
+    def fetchone(self):
+        t = self.c.fetchone()
+        return _Row(self.c, t) if t else None
+
+class _PgCon:
+    def __init__(self, con):
+        self.c = con
+    def execute(self, sql, args=()):
+        return _PgCursor(self.c.cursor()).execute(sql, args)
+    def executescript(self, script):
+        for stmt in script.split(";"):
+            stmt = stmt.strip()
+            if stmt:
+                self.execute(stmt.replace("INTEGER PRIMARY KEY AUTOINCREMENT", "SERIAL PRIMARY KEY"))
+    def commit(self):
+        self.c.commit()
+    def close(self):
+        self.c.close()
+
 @contextlib.contextmanager
 def db():
-    con = sqlite3.connect(DB)
-    con.row_factory = sqlite3.Row
-    con.execute("PRAGMA foreign_keys=ON")
-    try:
-        yield con
-        con.commit()
-    finally:
-        con.close()
+    if USE_PG:
+        con = _PgCon(psycopg2.connect(DATABASE_URL))
+        try:
+            yield con
+            con.commit()
+        finally:
+            con.close()
+    else:
+        con = sqlite3.connect(DB)
+        con.row_factory = sqlite3.Row
+        con.execute("PRAGMA foreign_keys=ON")
+        try:
+            yield con
+            con.commit()
+        finally:
+            con.close()
 
 def audit(actor_name, entity, entity_id, action, detail=None):
     try:
@@ -434,7 +528,7 @@ def add_maintenance(b: MaintLog, request: Request):
 @app.get("/api/summary")
 def summary(request: Request):
     require(request)
-    regs = {r["id"]: r for r in regions()}
+    regs = {r["id"]: r for r in q("SELECT * FROM region WHERE archived=0 ORDER BY id")}
     for r in regs.values():
         r["polygon"] = r["polygon"] if isinstance(r["polygon"], list) else json.loads(r["polygon"])
         r["crops"] = q("SELECT * FROM crop WHERE region_id=?", (r["id"],))
@@ -512,6 +606,22 @@ def init():
 
 MAPS_DIR = os.path.join(BASE, "static", "maps")
 
+def store_image(fname: str, data: bytes) -> str:
+    """Returns the value stored in map.image: a Supabase Storage public URL when configured, else a local static path."""
+    if SUPABASE_URL and SUPABASE_SERVICE_KEY:
+        req = urllib.request.Request(
+            f"{SUPABASE_URL}/storage/v1/object/{SUPABASE_BUCKET}/{fname}",
+            data=data, method="POST",
+            headers={"Authorization": f"Bearer {SUPABASE_SERVICE_KEY}", "apikey": SUPABASE_SERVICE_KEY,
+                     "Content-Type": "application/octet-stream", "x-upsert": "true"})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            resp.read()
+        return f"{SUPABASE_URL}/storage/v1/object/public/{SUPABASE_BUCKET}/{fname}"
+    os.makedirs(MAPS_DIR, exist_ok=True)
+    with open(os.path.join(MAPS_DIR, fname), "wb") as f:
+        f.write(data)
+    return f"maps/{fname}"
+
 @app.get("/api/maps")
 def maps(request: Request):
     require(request)
@@ -520,11 +630,9 @@ def maps(request: Request):
 @app.post("/api/maps")
 async def add_map(name: str = Form(...), image: UploadFile = File(...)):
     fname = f"map_{int.from_bytes(os.urandom(4), 'little')}_{os.path.basename(image.filename or 'img.png')}"
-    path = os.path.join(MAPS_DIR, fname)
-    with open(path, "wb") as f:
-        shutil.copyfileobj(image.file, f)
-    mid = ins("INSERT INTO map(name,image) VALUES(?,?)", (name, f"maps/{fname}"))
-    return {"id": mid, "image": f"maps/{fname}"}
+    ref = store_image(fname, await image.read())
+    mid = ins("INSERT INTO map(name,image) VALUES(?,?)", (name, ref))
+    return {"id": mid, "image": ref}
 
 @app.put("/api/maps/{mid}")
 def upd_map(mid: int, b: dict):
@@ -537,11 +645,9 @@ def upd_map(mid: int, b: dict):
 @app.post("/api/maps/{mid}/image")
 async def replace_map_image(mid: int, name: str = Form(None), image: UploadFile = File(...)):
     fname = f"map_{int.from_bytes(os.urandom(4), 'little')}_{os.path.basename(image.filename or 'img.png')}"
-    path = os.path.join(MAPS_DIR, fname)
-    with open(path, "wb") as f:
-        shutil.copyfileobj(image.file, f)
+    ref = store_image(fname, await image.read())
     with db() as con:
-        n = con.execute("UPDATE map SET image=?, name=COALESCE(?, name) WHERE id=?", (f"maps/{fname}", name, mid)).rowcount
+        n = con.execute("UPDATE map SET image=?, name=COALESCE(?, name) WHERE id=?", (ref, name, mid)).rowcount
     if not n: raise HTTPException(404)
     return {"id": mid, "image": f"maps/{fname}"}
 

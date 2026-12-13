@@ -71,7 +71,9 @@ backend/            旧 v0 API（むーさん仕様の別実装。app-private �
 ## 運用上の注意
 
 - `app-private/static/maps/` の画像・`farm.png` はリポジトリにコミット済み。`farm.db` はコミットしない（シードで復元）
-- **DevinのプレビューURLは期限つき**（あるじのDevin試用期間終了後は動かない）。恒常的な公開先は別途決めること
+- **DevinのプレビューURLは期限つき**（あるじのDevin試用期間終了後は動かない）。本番運用は **Vercel + Supabase** 方針で決定（`docs/vercel-supabase-setup.md` に非エンジニア向け手順書あり）
+- DB切替: 環境変数 `SUPABASE_DB_URL`（または `DATABASE_URL`）があると Supabase Postgres、無ければローカル SQLite。地図画像の新規アップロードは `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` 設定時に Supabase Storage バケットへ送られる（ローカルは従来通り `static/maps/`）
+- Postgres移行: `scripts/schema-pg.sql`（スキーマ）→ `scripts/seed-live-pg.sql`（ライブデータ、パスワード・セッション除く）。再生成は `scripts/export_sqlite_to_pg.py`
 - 外部APIは Open-Meteo（キー不要）。天気の緯度経度は設定画面で入力（`setting` テーブル）
 - Codexへのデザイン依頼は「現在の雰囲気を保つ」ことを必ず明記（全体デザインの統一が求められている）
 - ブランチ: 作業は `devin/1795932581-miharashi-hatake-spec`、マージ先は `development`
