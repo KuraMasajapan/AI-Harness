@@ -37,6 +37,59 @@ def grid(name, material, shape, rows, columns, repeats=(1, 1), depth=.003, rever
     return obj
 
 
+def round_hem(obj, width):
+    bevel = obj.modifiers.new("Soft cloth hem", "BEVEL")
+    bevel.width = width
+    bevel.segments = 3
+    bevel.angle_limit = math.radians(34)
+
+
+def drape(body, pieces):
+    scene = bpy.context.scene
+    body.modifiers.new("Cloth fitting collision", "COLLISION")
+    body.collision.thickness_outer = .002
+    modifiers = []
+    for obj, grip in pieces:
+        pin = obj.vertex_groups.new(name="Tailoring anchors")
+        xyz = np.array([obj.matrix_world @ v.co for v in obj.data.vertices])
+        for v, weight in enumerate(grip(xyz)):
+            pin.add([v], float(weight), "REPLACE")
+        cloth = obj.modifiers.new("Pinned wool drape", "CLOTH")
+        cloth.settings.vertex_group_mass = pin.name
+        cloth.settings.pin_stiffness = 1
+        cloth.settings.quality = 6
+        cloth.settings.mass = .22
+        cloth.settings.tension_stiffness = 34
+        cloth.settings.compression_stiffness = 34
+        cloth.settings.shear_stiffness = 19
+        cloth.settings.bending_stiffness = .45
+        cloth.settings.effector_weights.gravity = .10
+        cloth.collision_settings.distance_min = .0025
+        cloth.point_cache.frame_end = 6
+        obj.modifiers.move(len(obj.modifiers) - 1, 0)
+        modifiers.append((obj, cloth))
+    for obj, cloth in modifiers:
+        for modifier in list(obj.modifiers)[1:]:
+            modifier.show_viewport = False
+    for frame in range(1, 7):
+        scene.frame_set(frame)
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    baked = [(obj, cloth, [v.co.copy() for v in obj.evaluated_get(depsgraph).data.vertices])
+             for obj, cloth in modifiers]
+    assert any((position - v.co).length > .0001 for obj, _, positions in baked
+               for v, position in zip(obj.data.vertices, positions)), "Cloth simulation did not displace the cut"
+    for obj, cloth, positions in baked:
+        assert len(positions) == len(obj.data.vertices)
+        obj.modifiers.remove(cloth)
+        for v, position in zip(obj.data.vertices, positions):
+            v.co = position
+        obj.data.update()
+        for modifier in obj.modifiers:
+            modifier.show_viewport = True
+    body.modifiers.remove(body.modifiers["Cloth fitting collision"])
+    scene.frame_set(1)
+
+
 def piping(name, material, path, radius, count):
     def cross(u, v):
         p = Vector(path(u))
@@ -93,8 +146,8 @@ def weave(material, node, satin=False):
             graph.links.new(normal_map.outputs["Normal"], node.inputs[target])
         else:
             graph.links.new(tex.outputs["Color"], node.inputs[target])
-    node.inputs["Roughness"].default_value = .46 if satin else .84
-    node.inputs["Sheen Weight"].default_value = .12 if satin else .24
+    node.inputs["Roughness"].default_value = .46 if satin else .81
+    node.inputs["Sheen Weight"].default_value = .12 if satin else .35
     node.inputs["Sheen Tint"].default_value = (.021, .021, .022, 1) if satin else (.031, .031, .033, 1)
     node.inputs["Sheen Roughness"].default_value = .55 if satin else .87
     node.inputs["Specular IOR Level"].default_value = .28
@@ -136,20 +189,23 @@ def panel(side, u, v):
     bottom = hem(a)
     top = .641 - .021 * math.sin(theta)**2
     z = bottom + (top - bottom) * u
-    return torso(theta, z, .007 + math.sin(theta)**4 * (.010 * u**5 + .009 * (1 - u)**2))
+    fold = .0045 * math.sin(3 * PI * v + .8 * u) * math.sin(PI * v) * math.sin(PI * u)**2
+    turn = .0030 * (1 - u)**18 + .004 * v**18
+    z += .0045 * math.sin(2.6 * PI * v) * (1 - u)**4
+    return torso(theta, z, .008 + fold - turn + math.sin(theta)**4 * (.010 * u**5 + .011 * (1 - u)**2))
 
 
 def collar(u, v):
     theta = .73 + (TAU - 1.46) * v
     side = math.sin(theta)**2
     taper = math.sin(PI * v)**.45
-    top = .642 - .028 * side
-    drop = taper * (.116 - .047 * side)
-    z = top - drop * u + .003 * taper * u**16
-    inset = .005 * (1 - u)**3
-    roll = .003 * taper * u**10
+    top = .642 - .029 * side
+    drop = taper * (.119 - .048 * side)
+    z = top - drop * u + .005 * taper * u**14
+    inset = .005 * (1 - u)**3 + .005 * u**15
+    roll = taper * (.006 * math.sin(PI * u)**2 + .005 * math.sin(PI * u**5))
     shoulder = .009 * side**2
-    return torso(theta, z, .010 + roll + shoulder - inset)
+    return torso(theta, z, .011 + roll + shoulder - inset)
 
 
 def swallowtail(side, u, v):
@@ -160,7 +216,8 @@ def swallowtail(side, u, v):
     z = .016 + .391 * u + .005 * across**2 * (1 - u)**7 - .048 * v * u**4
     back = curve(z, [.02, .10, .18, .25, .34, .41], [.214, .202, .205, .218, .241, .237])
     spread = .005 + .102 * u**.92
-    y = back - spread * v + .007 * (1 - across**2) - .017 * u**11
+    fold = .005 * math.sin(PI*u) * (1 - across**2) - .002 * across**6 * math.sin(PI*u)
+    y = back - spread * v + .007 * (1 - across**2) - .017 * u**11 + .009 * (1 - u)**4 + fold
     return x, y, z
 
 
@@ -194,13 +251,25 @@ def towel(u, v):
     return x, y, z
 
 
-def tailor(vertices, replace, shader):
+def tailor(body, vertices, replace, shader):
     wool = bpy.data.materials["Midnight black wool"]
     satin = bpy.data.materials["Black satin lapels and bow"]
     thread = bpy.data.materials["Black tailoring seams"]
     damask = bpy.data.materials["Charcoal waistcoat"]
     weave(wool, shader(wool))
     weave(satin, shader(satin), satin=True)
+    velvet = bpy.data.materials.new("Burgundy velvet bow")
+    velvet.use_nodes = True
+    node = shader(velvet)
+    node.inputs["Base Color"].default_value = (.077, .0038, .010, 1)
+    node.inputs["Roughness"].default_value = .73
+    node.inputs["Sheen Weight"].default_value = .35
+    node.inputs["Sheen Tint"].default_value = (.10, .012, .023, 1)
+    for obj in bpy.context.scene.objects:
+        if obj.name.startswith(("Pinched satin bow wing", "Wrapped satin knot")):
+            obj.data.materials[0] = velvet
+    for name in ("Black shirt placket button.002", "Waistcoat button.002"):
+        bpy.data.objects.remove(bpy.data.objects[name], do_unlink=True)
     d = np.mgrid[:256, :256] * (TAU / 256)
     v, u = d
     petals = np.maximum(0, np.cos(4 * u + .87 * np.sin(8 * v)) * np.cos(4 * v - .87 * np.sin(8 * u)))**1.8
@@ -218,21 +287,34 @@ def tailor(vertices, replace, shader):
     grid("Draped service towel", cotton, towel, 40, 28, (3, 7), .0027)
     for end in (0, 1):
         piping(f"Towel folded hem {end}", cotton, lambda t: towel(end, t), .0018, 24)
-    grid("Folded shawl collar", wool, collar, 18, 100, (20, 1.4), .0013, reverse=True)
-    grid("Jacquard vest at back vent", damask, back_insert, 28, 24, (.78, 1.35), reverse=True)
+    shawl = grid("Folded shawl collar", wool, collar, 18, 76, (20, 1.4), .006, reverse=True)
+    vest = grid("Jacquard vest at back vent", damask, back_insert, 21, 18, (.78, 1.35), reverse=True)
+    round_hem(shawl, .0026)
+    round_hem(vest, .0012)
     coats, tails = {}, {}
+    pieces = []
     for side, lapel in ((-1, "Left"), (1, "Right")):
         coats[side] = grid(f"Fitted wool coat half {side:+}", wool, lambda u, v: panel(side, u, v),
-                           32, 64, (13, 7), reverse=side == -1)
+                           24, 48, (13, 7), depth=.006, reverse=side == -1)
         tails[side] = grid(f"Draped swallowtail {side:+}", wool, lambda u, v: swallowtail(side, u, v),
-                           32, 16, (2, 6), .0026, reverse=side == 1)
+                           24, 12, (2, 6), .0055, reverse=side == 1)
+        sleeve = bpy.data.objects[f"Tailored sleeve {side}"]
+        for obj, grip in [
+            (coats[side], lambda p: np.clip(.76 + 1.6 * (p[:, 2] - .43), .64, 1)),
+            (tails[side], lambda p: np.clip(.65 + 4 * (p[:, 2] - .20), .63, 1)),
+            (sleeve, lambda p: np.clip(.82 + 5 * abs(p[:, 2] - .477), .82, 1)),
+        ]:
+            round_hem(obj, .0024 if obj != sleeve else .0015)
+            pieces.append((obj, grip))
         obj = bpy.data.objects[f"{lapel} satin notched lapel"]
         xyz = vertices(obj)
         xyz[:, 1] -= .013 - .030 * np.clip((.63 - xyz[:, 2]) / .23, 0, 1)
         xyz[:, 2] += .013 * np.clip((xyz[:, 2] - .44) / .17, 0, 1)
         replace(obj, xyz)
+        round_hem(obj, .0015)
         for uv in obj.data.uv_layers.active.data:
             uv.uv *= 4
+    drape(body, pieces)
     for name in ("Breast pocket welt", "White pocket square"):
         obj = bpy.data.objects[name]
         xyz = vertices(obj)

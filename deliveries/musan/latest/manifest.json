@@ -96,33 +96,43 @@
       "source_entry": "models/musan-butler-detail-v12.glb"
     },
     "models/musan-butler-refined.glb": {
-      "bytes": 9945908,
-      "sha256": "6931e5f7895e861f9ca26f60bc299ba6a39de069ca0789d3b9605d787236fe95",
+      "bytes": 9705896,
+      "sha256": "41fa85e562d28c9d417041728c63f98bf0128396a38a20984b872854c5750a28",
       "generated_by": "space-avatar/build.py"
     },
     "previews/space-turnaround.jpg": {
-      "bytes": 300894,
-      "sha256": "9067e63f7fce4ed1b07c4ab2cacaef6975ca3560a23f36febb03e751380c836f",
+      "bytes": 309284,
+      "sha256": "2d2ce975c7419d4f750f3147d6b529f49d81d69fa1d589bd9ebf8d5d0618b2c7",
       "generated_by": "space-avatar/review.py"
     },
     "previews/space-before-after.jpg": {
-      "bytes": 210643,
-      "sha256": "564108c4a5afdde2e9abb9762890d91a065aba74d25fdbb9dee8a54fee49fa43",
+      "bytes": 209555,
+      "sha256": "49fdb64bbf88fcdac221be107f274edb3d328469b6607c678c79007fe140e233",
       "generated_by": "space-avatar/review.py"
     },
     "previews/space-silhouette.jpg": {
-      "bytes": 212637,
-      "sha256": "05d5cf89e36eccb5cee5101f9509a1db6c945e3385638d86029c8cc08b223c42",
+      "bytes": 212572,
+      "sha256": "a363bba257e3df2da7206da9e13b9201a91c554eb0efd69abb0b047de57447ae",
       "generated_by": "space-avatar/review.py"
     },
     "previews/space-face.jpg": {
-      "bytes": 213077,
-      "sha256": "99616769f4b4e3515aecfe9751b2d0c2526c72f80e1eb01d24d0e4a7fb307ed9",
+      "bytes": 406858,
+      "sha256": "fbc53eeb53ba55ce38b3b4887ffa24e51b7f4ee3ff694bd56f54c277f3fc114b",
       "generated_by": "space-avatar/review.py"
     },
     "previews/space-fabric.jpg": {
-      "bytes": 210920,
-      "sha256": "ba0e713c2f2ad918f483d70ccf57b0ccbedf9c1edeeb11ba54600e3d475aa360",
+      "bytes": 208034,
+      "sha256": "47cd23bbc4926623a27c65e7566281b855bf62e180b9a0823a8f6b534480dac4",
+      "generated_by": "space-avatar/review.py"
+    },
+    "previews/space-side-contour.jpg": {
+      "bytes": 105698,
+      "sha256": "f3d610781543b8c3a8ac836532c8c9d4992e424be35930faf531c948b7b0c649",
+      "generated_by": "space-avatar/review.py"
+    },
+    "previews/space-face-landmarks.jpg": {
+      "bytes": 339590,
+      "sha256": "29e1d5683efa16d92c7d38d0f87466774109d15195d271811cb52cc93842ebff",
       "generated_by": "space-avatar/review.py"
     }
   },
