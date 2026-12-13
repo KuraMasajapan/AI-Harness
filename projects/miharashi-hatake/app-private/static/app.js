@@ -27,7 +27,7 @@ function feedback(el,msg,err){el.textContent=msg;el.dataset.error=err?'true':'fa
 // ---------- map ----------
 function currentMap(){return S.maps.find(m=>m.id===S.mapId)||S.maps[0]}
 function buildMap(){const w=$('map-world');w.innerHTML='';const mp=currentMap();if(!mp)return;
-  const img=new Image();img.src='/'+mp.image;img.alt=mp.name;
+  const img=new Image();img.src=/^https?:/.test(mp.image)?mp.image:'/'+mp.image;img.alt=mp.name;
   img.onload=()=>{const ar=img.naturalWidth/img.naturalHeight;w.style.aspectRatio=String(ar);
     w.appendChild(img);
     const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
