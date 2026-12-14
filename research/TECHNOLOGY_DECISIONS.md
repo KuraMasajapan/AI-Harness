@@ -68,3 +68,36 @@ AIによるWebデザイン編集・コード出力サービス。有料プラン
 
 Implementation: NOT_IMPLEMENTED
 Installation: NONE
+
+## 2026-12-14 — OpenArt
+
+公式：https://openart.ai/ja
+MCP：https://openart.ai/ja/mcp/
+接続先：https://mcp.openart.ai/mcp
+料金：https://openart.ai/pricing
+規約：https://openart.ai/terms/
+プライバシー：https://openart.ai/privacy/
+ヘルプ：https://openart.ai/help/
+利用者報告：https://www.trustpilot.com/review/openart.ai
+
+Source: Human-submitted
+一次評価：A+
+二次評価：A
+Evidence: CONFIRMED（公式機能） / MULTIPLE REPORTS（課金・返金関連）
+Dedup: UNCONFIRMED
+Decision: HOLD
+
+画像・動画・音声・一貫性のあるキャラクター・3Dワールド生成を集約したクラウドサービス。公式MCP・CLIとCodex等への連携資料を確認。公開REST APIは未提供。
+
+新規40クレジット。継続無料枠は未確認。MCPはStarter以上（月額14ドルから）、商用利用はPlus以上（月額34ドルから）。取得時の公式表示価格であり変動可能。月間クレジットの繰越なし。
+
+公式ヘルプは生成物の初期非公開と自社モデル学習への不使用を明記。利用規約にはユーザーコンテンツのサービス運営等に関する広範な利用許諾条項がある。第三者モデル提供元の処理条件は未検証。悪意の明確な証拠は確認できない。
+
+Reddit、Trustpilot、BBBにクレジット消費、返金、自動更新に関する複数の苦情あり。個々の報告は独立実証されていない。
+
+既存ChatGPT画像生成との重複、追加課金、商用利用条件を理由にHOLD。動画制作、キャラクター一貫性、MCP経由の素材制作に具体的な需要が発生した場合に再評価する。
+
+developmentファイルツリー、技術判断台帳、Airtable名称・URLを検索。同一保存記録は未発見だが全本文照合は未完了。評価方針原文、実機動作、生成品質、通信、安全性監査は未確認。規約・プライバシーの直接取得には制約があり検索結果の本文を使用。
+
+Implementation: NOT IMPLEMENTED
+Installation: NONE
