@@ -1,0 +1,9 @@
+ts,strategy,action,coin,side,qty,px,fee,note
+1797438557,xsec_rotation,open,SOL,1,0.841022,53.506358,0.0158,mom leader -7.41%
+1797438557,xsec_rotation,open,BTC,-1,0.001055,42665.726599,0.0158,mom laggard -10.86%
+1797438557,funding_carry,open,PNUT,1,4364.257391,0.010311,0.0158,carry long f=-0.00184
+1797438557,mean_reversion_z,open,SOL,1,1.682043,53.506366,0.0315,mr long z=-2.4
+1797438557,btc_alt_leadlag,open,ETH,-1,0.068605,1311.848408,0.0315,leadlag bmove=-3.1%
+1797438557,dynamic_grid,open,DOGE,1,1051.34571,0.042802,0.0158,grid lower band long
+1797438557,pairs_soleth,open,SOL,-1,0.84119,53.495642,0.0158,pair z=2.1
+1797438557,pairs_soleth,open,ETH,1,0.034296,1312.111395,0.0158,pair hedge
