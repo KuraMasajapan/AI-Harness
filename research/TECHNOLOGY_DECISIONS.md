@@ -101,3 +101,63 @@ developmentファイルツリー、技術判断台帳、Airtable名称・URLを�
 
 Implementation: NOT IMPLEMENTED
 Installation: NONE
+
+## 2026-12-17 — Grok Observer HOLD / 再評価
+
+全件Source: Grok Observer。
+一次評価はGrokの元の重要度・証拠・推奨行動を保持する。
+developmentツリー、技術判断台帳、Airtable名称・URL、利用可能なGitHub検索を照合。全本文・未保存ドラフトの網羅照合および2026-10-13評価方針原文は未確認。LocalHarness以外のDedupはUNCONFIRMED。
+
+- Freefall — https://github.com/walidboulanouar/freefall
+  Inbox: rec7exoT1dOppyeK5、観測12-16 JST。
+  Grok HIGH / CONFIRMED / EXPERIMENT。二次A / CONFIRMED / HOLD。
+  MIT。ローカル・クラウドモデル、音声・画面操作、MCPを公式READMEで確認。Apple Silicon向けMac版、Windows/Linuxプレビュー。未署名の配布物と広い画面・入力権限を考慮し保留。Windows安定版と隔離試験で再評価する。
+
+- OpenClaw Enterprise — https://github.com/openclaw/openclaw-enterprise
+  Inbox: recQxBnxIHZZfASBg、観測12-16 JST。
+  Grok MEDIUM / CONFIRMED / ABSORB。二次B / CONFIRMED / HOLD。
+  Kubernetes基盤のエージェント管理をREADMEで確認。個人運用では構成・保守負担が大きい。複数利用者の管理や分離が必要になれば再評価する。
+
+- LocalHarness — https://github.com/ahwurm/localharness
+  Inbox: recYzfxINkntmnIB1、観測12-16 JST。
+  Grok HIGH / CONFIRMED / EXPERIMENT。二次B / CONFIRMED / HOLD。
+  Dedup: UPDATED。2026-11-11のREJECTは当時の導入判断として保持。
+  現行READMEとSECURITY.mdでモバイル、Discord、記憶、権限制御等を確認。一部外部プラグインは承認ゲート外で実行され、OS隔離を保証しない。Hermesとの比較で明確な優位性が確認されれば再評価する。旧版からの全変更履歴は未照合。
+
+- 自己改善型AIの誤学習
+  正規投稿：https://x.com/elvismei627/status/2132033057058087156
+  Inbox: rec6r0YInlPgPL188、観測12-13 JST。
+  Grok MEDIUM / SINGLE REPORT / EXPERIMENT・review。二次A / SINGLE REPORT / HOLD。
+  Weirで正規投稿本文を確認。信頼できるテストと独立評価なしのSkill自動生成は誤りの固定化につながり得る。既存LESSON・Human承認方針と重複。自動Skill昇格を検証する段階で再評価する。
+
+- AWS NeptuneMemory — https://github.com/aws/neptune-memory
+  公式発表：https://aws.amazon.com/about-aws/whats-new/2026/12/neptunememory-amazon-neptune/
+  Inbox: recrixmIv9eHN2sga、観測12-13 JST。
+  Grok HIGH / CONFIRMED / EXPERIMENT。二次B / CONFIRMED / HOLD。
+  Neptune Analyticsを用いた共有記憶MCP。公式READMEの最小グラフ稼働費目安は0.48ドル/時。S3、Bedrock等への依存もあり、無料・ローカル優先方針に合わない。料金と組織的利用需要が変化すれば再評価する。
+
+- Omarchy Local AI — https://github.com/omacom/omarchy-local-ai
+  Inbox: reclsWTGXjDA65gnH、観測12-12 JST。過去関連Inbox: rec0Z587ujQIQXcFH。
+  Grok MEDIUM / CONFIRMED / EXPERIMENT。二次A / CONFIRMED / HOLD。
+  ハードウェア別モデル設定、計測記録、固定イメージ、制限付きPodman実行をREADMEで確認。Arch Linux系の運用を前提とし、現環境での直接導入は保留。PC構成確定後、モデル選定用資料として再評価する。
+
+- Antigravity CLI 1.5.29 — https://x.com/han8jrp/status/2131308478786568574
+  公式：https://antigravity.google/docs/changelog/
+  Inbox: recoX8DJQtNyczntU、観測12-11 JST。
+  Grok MEDIUM / MULTIPLE REPORTS / EXPERIMENT。二次B / SINGLE REPORT（当該修正） / HOLD。
+  Weirで認証待ちを親エージェントへ通知するとの投稿を確認。公式更新履歴でバージョンは確認したが、当該修正詳細は確認できなかった。MCP認証待ち問題の実地再現時に再評価する。
+
+- UI Harness — https://github.com/browser-use/ui-harness
+  Inbox: recdER1czBuNVqbkV、観測12-10 JST。
+  Grok HIGH / CONFIRMED / EXPERIMENT。二次B / CONFIRMED / HOLD。
+  公式READMEでGo、MIT、ログイン済みChrome、Macネイティブ操作、認証UI対応を確認。Mac中心、機密画面・ブラウザ権限のリスク、既存操作機能との重複が理由。専用隔離環境が必要になる場合に再評価する。
+
+- Kairn — https://github.com/primeline-ai/kairn
+  旧URL：https://github.com/kairn-ai/kairn
+  Inbox: recin4Cn5l9eJKZcg、観測12-10 JST。
+  Grok MEDIUM / CONFIRMED / EXPERIMENT。二次A / CONFIRMED / HOLD。
+  旧URLの移転応答と現公式READMEを確認。SQLite/FTS5、段階的読み込み、22 MCPツール、経験の減衰と自動昇格を備えるpre-1.0の記憶基盤。既存統治型記憶設計と重複し、自動昇格とHuman承認の整合性が未検証。記憶候補の比較試験時に再評価する。
+
+Implementation: NOT IMPLEMENTED
+Installation: NONE
+保存は導入、課金、外部接続、Core/TRINITY変更を承認しない。
