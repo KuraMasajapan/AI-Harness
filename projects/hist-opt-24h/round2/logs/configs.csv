@@ -1,0 +1,361 @@
+config_id,family,hours,regime,exit_rule,sizing,funding,entry_rule
+session_short/4/none/atr_static/fixed/ignore,session_short,4,none,atr_static,fixed,ignore,13:00 UTC short all assets equally
+session_short/4/none/atr_static/fixed/nonpaying,session_short,4,none,atr_static,fixed,nonpaying,13:00 UTC short all assets equally
+session_short/4/none/atr_static/vol_target/ignore,session_short,4,none,atr_static,vol_target,ignore,13:00 UTC short all assets equally
+session_short/4/none/atr_static/vol_target/nonpaying,session_short,4,none,atr_static,vol_target,nonpaying,13:00 UTC short all assets equally
+session_short/4/none/atr_trail/fixed/ignore,session_short,4,none,atr_trail,fixed,ignore,13:00 UTC short all assets equally
+session_short/4/none/atr_trail/fixed/nonpaying,session_short,4,none,atr_trail,fixed,nonpaying,13:00 UTC short all assets equally
+session_short/4/none/atr_trail/vol_target/ignore,session_short,4,none,atr_trail,vol_target,ignore,13:00 UTC short all assets equally
+session_short/4/none/atr_trail/vol_target/nonpaying,session_short,4,none,atr_trail,vol_target,nonpaying,13:00 UTC short all assets equally
+session_short/4/btc_trend/atr_static/fixed/ignore,session_short,4,btc_trend,atr_static,fixed,ignore,13:00 UTC short all assets equally
+session_short/4/btc_trend/atr_static/fixed/nonpaying,session_short,4,btc_trend,atr_static,fixed,nonpaying,13:00 UTC short all assets equally
+session_short/4/btc_trend/atr_static/vol_target/ignore,session_short,4,btc_trend,atr_static,vol_target,ignore,13:00 UTC short all assets equally
+session_short/4/btc_trend/atr_static/vol_target/nonpaying,session_short,4,btc_trend,atr_static,vol_target,nonpaying,13:00 UTC short all assets equally
+session_short/4/btc_trend/atr_trail/fixed/ignore,session_short,4,btc_trend,atr_trail,fixed,ignore,13:00 UTC short all assets equally
+session_short/4/btc_trend/atr_trail/fixed/nonpaying,session_short,4,btc_trend,atr_trail,fixed,nonpaying,13:00 UTC short all assets equally
+session_short/4/btc_trend/atr_trail/vol_target/ignore,session_short,4,btc_trend,atr_trail,vol_target,ignore,13:00 UTC short all assets equally
+session_short/4/btc_trend/atr_trail/vol_target/nonpaying,session_short,4,btc_trend,atr_trail,vol_target,nonpaying,13:00 UTC short all assets equally
+session_short/4/btc_lowvol/atr_static/fixed/ignore,session_short,4,btc_lowvol,atr_static,fixed,ignore,13:00 UTC short all assets equally
+session_short/4/btc_lowvol/atr_static/fixed/nonpaying,session_short,4,btc_lowvol,atr_static,fixed,nonpaying,13:00 UTC short all assets equally
+session_short/4/btc_lowvol/atr_static/vol_target/ignore,session_short,4,btc_lowvol,atr_static,vol_target,ignore,13:00 UTC short all assets equally
+session_short/4/btc_lowvol/atr_static/vol_target/nonpaying,session_short,4,btc_lowvol,atr_static,vol_target,nonpaying,13:00 UTC short all assets equally
+session_short/4/btc_lowvol/atr_trail/fixed/ignore,session_short,4,btc_lowvol,atr_trail,fixed,ignore,13:00 UTC short all assets equally
+session_short/4/btc_lowvol/atr_trail/fixed/nonpaying,session_short,4,btc_lowvol,atr_trail,fixed,nonpaying,13:00 UTC short all assets equally
+session_short/4/btc_lowvol/atr_trail/vol_target/ignore,session_short,4,btc_lowvol,atr_trail,vol_target,ignore,13:00 UTC short all assets equally
+session_short/4/btc_lowvol/atr_trail/vol_target/nonpaying,session_short,4,btc_lowvol,atr_trail,vol_target,nonpaying,13:00 UTC short all assets equally
+session_short/12/none/atr_static/fixed/ignore,session_short,12,none,atr_static,fixed,ignore,13:00 UTC short all assets equally
+session_short/12/none/atr_static/fixed/nonpaying,session_short,12,none,atr_static,fixed,nonpaying,13:00 UTC short all assets equally
+session_short/12/none/atr_static/vol_target/ignore,session_short,12,none,atr_static,vol_target,ignore,13:00 UTC short all assets equally
+session_short/12/none/atr_static/vol_target/nonpaying,session_short,12,none,atr_static,vol_target,nonpaying,13:00 UTC short all assets equally
+session_short/12/none/atr_trail/fixed/ignore,session_short,12,none,atr_trail,fixed,ignore,13:00 UTC short all assets equally
+session_short/12/none/atr_trail/fixed/nonpaying,session_short,12,none,atr_trail,fixed,nonpaying,13:00 UTC short all assets equally
+session_short/12/none/atr_trail/vol_target/ignore,session_short,12,none,atr_trail,vol_target,ignore,13:00 UTC short all assets equally
+session_short/12/none/atr_trail/vol_target/nonpaying,session_short,12,none,atr_trail,vol_target,nonpaying,13:00 UTC short all assets equally
+session_short/12/btc_trend/atr_static/fixed/ignore,session_short,12,btc_trend,atr_static,fixed,ignore,13:00 UTC short all assets equally
+session_short/12/btc_trend/atr_static/fixed/nonpaying,session_short,12,btc_trend,atr_static,fixed,nonpaying,13:00 UTC short all assets equally
+session_short/12/btc_trend/atr_static/vol_target/ignore,session_short,12,btc_trend,atr_static,vol_target,ignore,13:00 UTC short all assets equally
+session_short/12/btc_trend/atr_static/vol_target/nonpaying,session_short,12,btc_trend,atr_static,vol_target,nonpaying,13:00 UTC short all assets equally
+session_short/12/btc_trend/atr_trail/fixed/ignore,session_short,12,btc_trend,atr_trail,fixed,ignore,13:00 UTC short all assets equally
+session_short/12/btc_trend/atr_trail/fixed/nonpaying,session_short,12,btc_trend,atr_trail,fixed,nonpaying,13:00 UTC short all assets equally
+session_short/12/btc_trend/atr_trail/vol_target/ignore,session_short,12,btc_trend,atr_trail,vol_target,ignore,13:00 UTC short all assets equally
+session_short/12/btc_trend/atr_trail/vol_target/nonpaying,session_short,12,btc_trend,atr_trail,vol_target,nonpaying,13:00 UTC short all assets equally
+session_short/12/btc_lowvol/atr_static/fixed/ignore,session_short,12,btc_lowvol,atr_static,fixed,ignore,13:00 UTC short all assets equally
+session_short/12/btc_lowvol/atr_static/fixed/nonpaying,session_short,12,btc_lowvol,atr_static,fixed,nonpaying,13:00 UTC short all assets equally
+session_short/12/btc_lowvol/atr_static/vol_target/ignore,session_short,12,btc_lowvol,atr_static,vol_target,ignore,13:00 UTC short all assets equally
+session_short/12/btc_lowvol/atr_static/vol_target/nonpaying,session_short,12,btc_lowvol,atr_static,vol_target,nonpaying,13:00 UTC short all assets equally
+session_short/12/btc_lowvol/atr_trail/fixed/ignore,session_short,12,btc_lowvol,atr_trail,fixed,ignore,13:00 UTC short all assets equally
+session_short/12/btc_lowvol/atr_trail/fixed/nonpaying,session_short,12,btc_lowvol,atr_trail,fixed,nonpaying,13:00 UTC short all assets equally
+session_short/12/btc_lowvol/atr_trail/vol_target/ignore,session_short,12,btc_lowvol,atr_trail,vol_target,ignore,13:00 UTC short all assets equally
+session_short/12/btc_lowvol/atr_trail/vol_target/nonpaying,session_short,12,btc_lowvol,atr_trail,vol_target,nonpaying,13:00 UTC short all assets equally
+session_short/24/none/atr_static/fixed/ignore,session_short,24,none,atr_static,fixed,ignore,13:00 UTC short all assets equally
+session_short/24/none/atr_static/fixed/nonpaying,session_short,24,none,atr_static,fixed,nonpaying,13:00 UTC short all assets equally
+session_short/24/none/atr_static/vol_target/ignore,session_short,24,none,atr_static,vol_target,ignore,13:00 UTC short all assets equally
+session_short/24/none/atr_static/vol_target/nonpaying,session_short,24,none,atr_static,vol_target,nonpaying,13:00 UTC short all assets equally
+session_short/24/none/atr_trail/fixed/ignore,session_short,24,none,atr_trail,fixed,ignore,13:00 UTC short all assets equally
+session_short/24/none/atr_trail/fixed/nonpaying,session_short,24,none,atr_trail,fixed,nonpaying,13:00 UTC short all assets equally
+session_short/24/none/atr_trail/vol_target/ignore,session_short,24,none,atr_trail,vol_target,ignore,13:00 UTC short all assets equally
+session_short/24/none/atr_trail/vol_target/nonpaying,session_short,24,none,atr_trail,vol_target,nonpaying,13:00 UTC short all assets equally
+session_short/24/btc_trend/atr_static/fixed/ignore,session_short,24,btc_trend,atr_static,fixed,ignore,13:00 UTC short all assets equally
+session_short/24/btc_trend/atr_static/fixed/nonpaying,session_short,24,btc_trend,atr_static,fixed,nonpaying,13:00 UTC short all assets equally
+session_short/24/btc_trend/atr_static/vol_target/ignore,session_short,24,btc_trend,atr_static,vol_target,ignore,13:00 UTC short all assets equally
+session_short/24/btc_trend/atr_static/vol_target/nonpaying,session_short,24,btc_trend,atr_static,vol_target,nonpaying,13:00 UTC short all assets equally
+session_short/24/btc_trend/atr_trail/fixed/ignore,session_short,24,btc_trend,atr_trail,fixed,ignore,13:00 UTC short all assets equally
+session_short/24/btc_trend/atr_trail/fixed/nonpaying,session_short,24,btc_trend,atr_trail,fixed,nonpaying,13:00 UTC short all assets equally
+session_short/24/btc_trend/atr_trail/vol_target/ignore,session_short,24,btc_trend,atr_trail,vol_target,ignore,13:00 UTC short all assets equally
+session_short/24/btc_trend/atr_trail/vol_target/nonpaying,session_short,24,btc_trend,atr_trail,vol_target,nonpaying,13:00 UTC short all assets equally
+session_short/24/btc_lowvol/atr_static/fixed/ignore,session_short,24,btc_lowvol,atr_static,fixed,ignore,13:00 UTC short all assets equally
+session_short/24/btc_lowvol/atr_static/fixed/nonpaying,session_short,24,btc_lowvol,atr_static,fixed,nonpaying,13:00 UTC short all assets equally
+session_short/24/btc_lowvol/atr_static/vol_target/ignore,session_short,24,btc_lowvol,atr_static,vol_target,ignore,13:00 UTC short all assets equally
+session_short/24/btc_lowvol/atr_static/vol_target/nonpaying,session_short,24,btc_lowvol,atr_static,vol_target,nonpaying,13:00 UTC short all assets equally
+session_short/24/btc_lowvol/atr_trail/fixed/ignore,session_short,24,btc_lowvol,atr_trail,fixed,ignore,13:00 UTC short all assets equally
+session_short/24/btc_lowvol/atr_trail/fixed/nonpaying,session_short,24,btc_lowvol,atr_trail,fixed,nonpaying,13:00 UTC short all assets equally
+session_short/24/btc_lowvol/atr_trail/vol_target/ignore,session_short,24,btc_lowvol,atr_trail,vol_target,ignore,13:00 UTC short all assets equally
+session_short/24/btc_lowvol/atr_trail/vol_target/nonpaying,session_short,24,btc_lowvol,atr_trail,vol_target,nonpaying,13:00 UTC short all assets equally
+relative_long/4/none/atr_static/fixed/ignore,relative_long,4,none,atr_static,fixed,ignore,long top two by eight-bar return
+relative_long/4/none/atr_static/fixed/nonpaying,relative_long,4,none,atr_static,fixed,nonpaying,long top two by eight-bar return
+relative_long/4/none/atr_static/vol_target/ignore,relative_long,4,none,atr_static,vol_target,ignore,long top two by eight-bar return
+relative_long/4/none/atr_static/vol_target/nonpaying,relative_long,4,none,atr_static,vol_target,nonpaying,long top two by eight-bar return
+relative_long/4/none/atr_trail/fixed/ignore,relative_long,4,none,atr_trail,fixed,ignore,long top two by eight-bar return
+relative_long/4/none/atr_trail/fixed/nonpaying,relative_long,4,none,atr_trail,fixed,nonpaying,long top two by eight-bar return
+relative_long/4/none/atr_trail/vol_target/ignore,relative_long,4,none,atr_trail,vol_target,ignore,long top two by eight-bar return
+relative_long/4/none/atr_trail/vol_target/nonpaying,relative_long,4,none,atr_trail,vol_target,nonpaying,long top two by eight-bar return
+relative_long/4/btc_trend/atr_static/fixed/ignore,relative_long,4,btc_trend,atr_static,fixed,ignore,long top two by eight-bar return
+relative_long/4/btc_trend/atr_static/fixed/nonpaying,relative_long,4,btc_trend,atr_static,fixed,nonpaying,long top two by eight-bar return
+relative_long/4/btc_trend/atr_static/vol_target/ignore,relative_long,4,btc_trend,atr_static,vol_target,ignore,long top two by eight-bar return
+relative_long/4/btc_trend/atr_static/vol_target/nonpaying,relative_long,4,btc_trend,atr_static,vol_target,nonpaying,long top two by eight-bar return
+relative_long/4/btc_trend/atr_trail/fixed/ignore,relative_long,4,btc_trend,atr_trail,fixed,ignore,long top two by eight-bar return
+relative_long/4/btc_trend/atr_trail/fixed/nonpaying,relative_long,4,btc_trend,atr_trail,fixed,nonpaying,long top two by eight-bar return
+relative_long/4/btc_trend/atr_trail/vol_target/ignore,relative_long,4,btc_trend,atr_trail,vol_target,ignore,long top two by eight-bar return
+relative_long/4/btc_trend/atr_trail/vol_target/nonpaying,relative_long,4,btc_trend,atr_trail,vol_target,nonpaying,long top two by eight-bar return
+relative_long/4/btc_lowvol/atr_static/fixed/ignore,relative_long,4,btc_lowvol,atr_static,fixed,ignore,long top two by eight-bar return
+relative_long/4/btc_lowvol/atr_static/fixed/nonpaying,relative_long,4,btc_lowvol,atr_static,fixed,nonpaying,long top two by eight-bar return
+relative_long/4/btc_lowvol/atr_static/vol_target/ignore,relative_long,4,btc_lowvol,atr_static,vol_target,ignore,long top two by eight-bar return
+relative_long/4/btc_lowvol/atr_static/vol_target/nonpaying,relative_long,4,btc_lowvol,atr_static,vol_target,nonpaying,long top two by eight-bar return
+relative_long/4/btc_lowvol/atr_trail/fixed/ignore,relative_long,4,btc_lowvol,atr_trail,fixed,ignore,long top two by eight-bar return
+relative_long/4/btc_lowvol/atr_trail/fixed/nonpaying,relative_long,4,btc_lowvol,atr_trail,fixed,nonpaying,long top two by eight-bar return
+relative_long/4/btc_lowvol/atr_trail/vol_target/ignore,relative_long,4,btc_lowvol,atr_trail,vol_target,ignore,long top two by eight-bar return
+relative_long/4/btc_lowvol/atr_trail/vol_target/nonpaying,relative_long,4,btc_lowvol,atr_trail,vol_target,nonpaying,long top two by eight-bar return
+relative_long/12/none/atr_static/fixed/ignore,relative_long,12,none,atr_static,fixed,ignore,long top two by eight-bar return
+relative_long/12/none/atr_static/fixed/nonpaying,relative_long,12,none,atr_static,fixed,nonpaying,long top two by eight-bar return
+relative_long/12/none/atr_static/vol_target/ignore,relative_long,12,none,atr_static,vol_target,ignore,long top two by eight-bar return
+relative_long/12/none/atr_static/vol_target/nonpaying,relative_long,12,none,atr_static,vol_target,nonpaying,long top two by eight-bar return
+relative_long/12/none/atr_trail/fixed/ignore,relative_long,12,none,atr_trail,fixed,ignore,long top two by eight-bar return
+relative_long/12/none/atr_trail/fixed/nonpaying,relative_long,12,none,atr_trail,fixed,nonpaying,long top two by eight-bar return
+relative_long/12/none/atr_trail/vol_target/ignore,relative_long,12,none,atr_trail,vol_target,ignore,long top two by eight-bar return
+relative_long/12/none/atr_trail/vol_target/nonpaying,relative_long,12,none,atr_trail,vol_target,nonpaying,long top two by eight-bar return
+relative_long/12/btc_trend/atr_static/fixed/ignore,relative_long,12,btc_trend,atr_static,fixed,ignore,long top two by eight-bar return
+relative_long/12/btc_trend/atr_static/fixed/nonpaying,relative_long,12,btc_trend,atr_static,fixed,nonpaying,long top two by eight-bar return
+relative_long/12/btc_trend/atr_static/vol_target/ignore,relative_long,12,btc_trend,atr_static,vol_target,ignore,long top two by eight-bar return
+relative_long/12/btc_trend/atr_static/vol_target/nonpaying,relative_long,12,btc_trend,atr_static,vol_target,nonpaying,long top two by eight-bar return
+relative_long/12/btc_trend/atr_trail/fixed/ignore,relative_long,12,btc_trend,atr_trail,fixed,ignore,long top two by eight-bar return
+relative_long/12/btc_trend/atr_trail/fixed/nonpaying,relative_long,12,btc_trend,atr_trail,fixed,nonpaying,long top two by eight-bar return
+relative_long/12/btc_trend/atr_trail/vol_target/ignore,relative_long,12,btc_trend,atr_trail,vol_target,ignore,long top two by eight-bar return
+relative_long/12/btc_trend/atr_trail/vol_target/nonpaying,relative_long,12,btc_trend,atr_trail,vol_target,nonpaying,long top two by eight-bar return
+relative_long/12/btc_lowvol/atr_static/fixed/ignore,relative_long,12,btc_lowvol,atr_static,fixed,ignore,long top two by eight-bar return
+relative_long/12/btc_lowvol/atr_static/fixed/nonpaying,relative_long,12,btc_lowvol,atr_static,fixed,nonpaying,long top two by eight-bar return
+relative_long/12/btc_lowvol/atr_static/vol_target/ignore,relative_long,12,btc_lowvol,atr_static,vol_target,ignore,long top two by eight-bar return
+relative_long/12/btc_lowvol/atr_static/vol_target/nonpaying,relative_long,12,btc_lowvol,atr_static,vol_target,nonpaying,long top two by eight-bar return
+relative_long/12/btc_lowvol/atr_trail/fixed/ignore,relative_long,12,btc_lowvol,atr_trail,fixed,ignore,long top two by eight-bar return
+relative_long/12/btc_lowvol/atr_trail/fixed/nonpaying,relative_long,12,btc_lowvol,atr_trail,fixed,nonpaying,long top two by eight-bar return
+relative_long/12/btc_lowvol/atr_trail/vol_target/ignore,relative_long,12,btc_lowvol,atr_trail,vol_target,ignore,long top two by eight-bar return
+relative_long/12/btc_lowvol/atr_trail/vol_target/nonpaying,relative_long,12,btc_lowvol,atr_trail,vol_target,nonpaying,long top two by eight-bar return
+relative_long/24/none/atr_static/fixed/ignore,relative_long,24,none,atr_static,fixed,ignore,long top two by eight-bar return
+relative_long/24/none/atr_static/fixed/nonpaying,relative_long,24,none,atr_static,fixed,nonpaying,long top two by eight-bar return
+relative_long/24/none/atr_static/vol_target/ignore,relative_long,24,none,atr_static,vol_target,ignore,long top two by eight-bar return
+relative_long/24/none/atr_static/vol_target/nonpaying,relative_long,24,none,atr_static,vol_target,nonpaying,long top two by eight-bar return
+relative_long/24/none/atr_trail/fixed/ignore,relative_long,24,none,atr_trail,fixed,ignore,long top two by eight-bar return
+relative_long/24/none/atr_trail/fixed/nonpaying,relative_long,24,none,atr_trail,fixed,nonpaying,long top two by eight-bar return
+relative_long/24/none/atr_trail/vol_target/ignore,relative_long,24,none,atr_trail,vol_target,ignore,long top two by eight-bar return
+relative_long/24/none/atr_trail/vol_target/nonpaying,relative_long,24,none,atr_trail,vol_target,nonpaying,long top two by eight-bar return
+relative_long/24/btc_trend/atr_static/fixed/ignore,relative_long,24,btc_trend,atr_static,fixed,ignore,long top two by eight-bar return
+relative_long/24/btc_trend/atr_static/fixed/nonpaying,relative_long,24,btc_trend,atr_static,fixed,nonpaying,long top two by eight-bar return
+relative_long/24/btc_trend/atr_static/vol_target/ignore,relative_long,24,btc_trend,atr_static,vol_target,ignore,long top two by eight-bar return
+relative_long/24/btc_trend/atr_static/vol_target/nonpaying,relative_long,24,btc_trend,atr_static,vol_target,nonpaying,long top two by eight-bar return
+relative_long/24/btc_trend/atr_trail/fixed/ignore,relative_long,24,btc_trend,atr_trail,fixed,ignore,long top two by eight-bar return
+relative_long/24/btc_trend/atr_trail/fixed/nonpaying,relative_long,24,btc_trend,atr_trail,fixed,nonpaying,long top two by eight-bar return
+relative_long/24/btc_trend/atr_trail/vol_target/ignore,relative_long,24,btc_trend,atr_trail,vol_target,ignore,long top two by eight-bar return
+relative_long/24/btc_trend/atr_trail/vol_target/nonpaying,relative_long,24,btc_trend,atr_trail,vol_target,nonpaying,long top two by eight-bar return
+relative_long/24/btc_lowvol/atr_static/fixed/ignore,relative_long,24,btc_lowvol,atr_static,fixed,ignore,long top two by eight-bar return
+relative_long/24/btc_lowvol/atr_static/fixed/nonpaying,relative_long,24,btc_lowvol,atr_static,fixed,nonpaying,long top two by eight-bar return
+relative_long/24/btc_lowvol/atr_static/vol_target/ignore,relative_long,24,btc_lowvol,atr_static,vol_target,ignore,long top two by eight-bar return
+relative_long/24/btc_lowvol/atr_static/vol_target/nonpaying,relative_long,24,btc_lowvol,atr_static,vol_target,nonpaying,long top two by eight-bar return
+relative_long/24/btc_lowvol/atr_trail/fixed/ignore,relative_long,24,btc_lowvol,atr_trail,fixed,ignore,long top two by eight-bar return
+relative_long/24/btc_lowvol/atr_trail/fixed/nonpaying,relative_long,24,btc_lowvol,atr_trail,fixed,nonpaying,long top two by eight-bar return
+relative_long/24/btc_lowvol/atr_trail/vol_target/ignore,relative_long,24,btc_lowvol,atr_trail,vol_target,ignore,long top two by eight-bar return
+relative_long/24/btc_lowvol/atr_trail/vol_target/nonpaying,relative_long,24,btc_lowvol,atr_trail,vol_target,nonpaying,long top two by eight-bar return
+relative_short/4/none/atr_static/fixed/ignore,relative_short,4,none,atr_static,fixed,ignore,short bottom two by eight-bar return
+relative_short/4/none/atr_static/fixed/nonpaying,relative_short,4,none,atr_static,fixed,nonpaying,short bottom two by eight-bar return
+relative_short/4/none/atr_static/vol_target/ignore,relative_short,4,none,atr_static,vol_target,ignore,short bottom two by eight-bar return
+relative_short/4/none/atr_static/vol_target/nonpaying,relative_short,4,none,atr_static,vol_target,nonpaying,short bottom two by eight-bar return
+relative_short/4/none/atr_trail/fixed/ignore,relative_short,4,none,atr_trail,fixed,ignore,short bottom two by eight-bar return
+relative_short/4/none/atr_trail/fixed/nonpaying,relative_short,4,none,atr_trail,fixed,nonpaying,short bottom two by eight-bar return
+relative_short/4/none/atr_trail/vol_target/ignore,relative_short,4,none,atr_trail,vol_target,ignore,short bottom two by eight-bar return
+relative_short/4/none/atr_trail/vol_target/nonpaying,relative_short,4,none,atr_trail,vol_target,nonpaying,short bottom two by eight-bar return
+relative_short/4/btc_trend/atr_static/fixed/ignore,relative_short,4,btc_trend,atr_static,fixed,ignore,short bottom two by eight-bar return
+relative_short/4/btc_trend/atr_static/fixed/nonpaying,relative_short,4,btc_trend,atr_static,fixed,nonpaying,short bottom two by eight-bar return
+relative_short/4/btc_trend/atr_static/vol_target/ignore,relative_short,4,btc_trend,atr_static,vol_target,ignore,short bottom two by eight-bar return
+relative_short/4/btc_trend/atr_static/vol_target/nonpaying,relative_short,4,btc_trend,atr_static,vol_target,nonpaying,short bottom two by eight-bar return
+relative_short/4/btc_trend/atr_trail/fixed/ignore,relative_short,4,btc_trend,atr_trail,fixed,ignore,short bottom two by eight-bar return
+relative_short/4/btc_trend/atr_trail/fixed/nonpaying,relative_short,4,btc_trend,atr_trail,fixed,nonpaying,short bottom two by eight-bar return
+relative_short/4/btc_trend/atr_trail/vol_target/ignore,relative_short,4,btc_trend,atr_trail,vol_target,ignore,short bottom two by eight-bar return
+relative_short/4/btc_trend/atr_trail/vol_target/nonpaying,relative_short,4,btc_trend,atr_trail,vol_target,nonpaying,short bottom two by eight-bar return
+relative_short/4/btc_lowvol/atr_static/fixed/ignore,relative_short,4,btc_lowvol,atr_static,fixed,ignore,short bottom two by eight-bar return
+relative_short/4/btc_lowvol/atr_static/fixed/nonpaying,relative_short,4,btc_lowvol,atr_static,fixed,nonpaying,short bottom two by eight-bar return
+relative_short/4/btc_lowvol/atr_static/vol_target/ignore,relative_short,4,btc_lowvol,atr_static,vol_target,ignore,short bottom two by eight-bar return
+relative_short/4/btc_lowvol/atr_static/vol_target/nonpaying,relative_short,4,btc_lowvol,atr_static,vol_target,nonpaying,short bottom two by eight-bar return
+relative_short/4/btc_lowvol/atr_trail/fixed/ignore,relative_short,4,btc_lowvol,atr_trail,fixed,ignore,short bottom two by eight-bar return
+relative_short/4/btc_lowvol/atr_trail/fixed/nonpaying,relative_short,4,btc_lowvol,atr_trail,fixed,nonpaying,short bottom two by eight-bar return
+relative_short/4/btc_lowvol/atr_trail/vol_target/ignore,relative_short,4,btc_lowvol,atr_trail,vol_target,ignore,short bottom two by eight-bar return
+relative_short/4/btc_lowvol/atr_trail/vol_target/nonpaying,relative_short,4,btc_lowvol,atr_trail,vol_target,nonpaying,short bottom two by eight-bar return
+relative_short/12/none/atr_static/fixed/ignore,relative_short,12,none,atr_static,fixed,ignore,short bottom two by eight-bar return
+relative_short/12/none/atr_static/fixed/nonpaying,relative_short,12,none,atr_static,fixed,nonpaying,short bottom two by eight-bar return
+relative_short/12/none/atr_static/vol_target/ignore,relative_short,12,none,atr_static,vol_target,ignore,short bottom two by eight-bar return
+relative_short/12/none/atr_static/vol_target/nonpaying,relative_short,12,none,atr_static,vol_target,nonpaying,short bottom two by eight-bar return
+relative_short/12/none/atr_trail/fixed/ignore,relative_short,12,none,atr_trail,fixed,ignore,short bottom two by eight-bar return
+relative_short/12/none/atr_trail/fixed/nonpaying,relative_short,12,none,atr_trail,fixed,nonpaying,short bottom two by eight-bar return
+relative_short/12/none/atr_trail/vol_target/ignore,relative_short,12,none,atr_trail,vol_target,ignore,short bottom two by eight-bar return
+relative_short/12/none/atr_trail/vol_target/nonpaying,relative_short,12,none,atr_trail,vol_target,nonpaying,short bottom two by eight-bar return
+relative_short/12/btc_trend/atr_static/fixed/ignore,relative_short,12,btc_trend,atr_static,fixed,ignore,short bottom two by eight-bar return
+relative_short/12/btc_trend/atr_static/fixed/nonpaying,relative_short,12,btc_trend,atr_static,fixed,nonpaying,short bottom two by eight-bar return
+relative_short/12/btc_trend/atr_static/vol_target/ignore,relative_short,12,btc_trend,atr_static,vol_target,ignore,short bottom two by eight-bar return
+relative_short/12/btc_trend/atr_static/vol_target/nonpaying,relative_short,12,btc_trend,atr_static,vol_target,nonpaying,short bottom two by eight-bar return
+relative_short/12/btc_trend/atr_trail/fixed/ignore,relative_short,12,btc_trend,atr_trail,fixed,ignore,short bottom two by eight-bar return
+relative_short/12/btc_trend/atr_trail/fixed/nonpaying,relative_short,12,btc_trend,atr_trail,fixed,nonpaying,short bottom two by eight-bar return
+relative_short/12/btc_trend/atr_trail/vol_target/ignore,relative_short,12,btc_trend,atr_trail,vol_target,ignore,short bottom two by eight-bar return
+relative_short/12/btc_trend/atr_trail/vol_target/nonpaying,relative_short,12,btc_trend,atr_trail,vol_target,nonpaying,short bottom two by eight-bar return
+relative_short/12/btc_lowvol/atr_static/fixed/ignore,relative_short,12,btc_lowvol,atr_static,fixed,ignore,short bottom two by eight-bar return
+relative_short/12/btc_lowvol/atr_static/fixed/nonpaying,relative_short,12,btc_lowvol,atr_static,fixed,nonpaying,short bottom two by eight-bar return
+relative_short/12/btc_lowvol/atr_static/vol_target/ignore,relative_short,12,btc_lowvol,atr_static,vol_target,ignore,short bottom two by eight-bar return
+relative_short/12/btc_lowvol/atr_static/vol_target/nonpaying,relative_short,12,btc_lowvol,atr_static,vol_target,nonpaying,short bottom two by eight-bar return
+relative_short/12/btc_lowvol/atr_trail/fixed/ignore,relative_short,12,btc_lowvol,atr_trail,fixed,ignore,short bottom two by eight-bar return
+relative_short/12/btc_lowvol/atr_trail/fixed/nonpaying,relative_short,12,btc_lowvol,atr_trail,fixed,nonpaying,short bottom two by eight-bar return
+relative_short/12/btc_lowvol/atr_trail/vol_target/ignore,relative_short,12,btc_lowvol,atr_trail,vol_target,ignore,short bottom two by eight-bar return
+relative_short/12/btc_lowvol/atr_trail/vol_target/nonpaying,relative_short,12,btc_lowvol,atr_trail,vol_target,nonpaying,short bottom two by eight-bar return
+relative_short/24/none/atr_static/fixed/ignore,relative_short,24,none,atr_static,fixed,ignore,short bottom two by eight-bar return
+relative_short/24/none/atr_static/fixed/nonpaying,relative_short,24,none,atr_static,fixed,nonpaying,short bottom two by eight-bar return
+relative_short/24/none/atr_static/vol_target/ignore,relative_short,24,none,atr_static,vol_target,ignore,short bottom two by eight-bar return
+relative_short/24/none/atr_static/vol_target/nonpaying,relative_short,24,none,atr_static,vol_target,nonpaying,short bottom two by eight-bar return
+relative_short/24/none/atr_trail/fixed/ignore,relative_short,24,none,atr_trail,fixed,ignore,short bottom two by eight-bar return
+relative_short/24/none/atr_trail/fixed/nonpaying,relative_short,24,none,atr_trail,fixed,nonpaying,short bottom two by eight-bar return
+relative_short/24/none/atr_trail/vol_target/ignore,relative_short,24,none,atr_trail,vol_target,ignore,short bottom two by eight-bar return
+relative_short/24/none/atr_trail/vol_target/nonpaying,relative_short,24,none,atr_trail,vol_target,nonpaying,short bottom two by eight-bar return
+relative_short/24/btc_trend/atr_static/fixed/ignore,relative_short,24,btc_trend,atr_static,fixed,ignore,short bottom two by eight-bar return
+relative_short/24/btc_trend/atr_static/fixed/nonpaying,relative_short,24,btc_trend,atr_static,fixed,nonpaying,short bottom two by eight-bar return
+relative_short/24/btc_trend/atr_static/vol_target/ignore,relative_short,24,btc_trend,atr_static,vol_target,ignore,short bottom two by eight-bar return
+relative_short/24/btc_trend/atr_static/vol_target/nonpaying,relative_short,24,btc_trend,atr_static,vol_target,nonpaying,short bottom two by eight-bar return
+relative_short/24/btc_trend/atr_trail/fixed/ignore,relative_short,24,btc_trend,atr_trail,fixed,ignore,short bottom two by eight-bar return
+relative_short/24/btc_trend/atr_trail/fixed/nonpaying,relative_short,24,btc_trend,atr_trail,fixed,nonpaying,short bottom two by eight-bar return
+relative_short/24/btc_trend/atr_trail/vol_target/ignore,relative_short,24,btc_trend,atr_trail,vol_target,ignore,short bottom two by eight-bar return
+relative_short/24/btc_trend/atr_trail/vol_target/nonpaying,relative_short,24,btc_trend,atr_trail,vol_target,nonpaying,short bottom two by eight-bar return
+relative_short/24/btc_lowvol/atr_static/fixed/ignore,relative_short,24,btc_lowvol,atr_static,fixed,ignore,short bottom two by eight-bar return
+relative_short/24/btc_lowvol/atr_static/fixed/nonpaying,relative_short,24,btc_lowvol,atr_static,fixed,nonpaying,short bottom two by eight-bar return
+relative_short/24/btc_lowvol/atr_static/vol_target/ignore,relative_short,24,btc_lowvol,atr_static,vol_target,ignore,short bottom two by eight-bar return
+relative_short/24/btc_lowvol/atr_static/vol_target/nonpaying,relative_short,24,btc_lowvol,atr_static,vol_target,nonpaying,short bottom two by eight-bar return
+relative_short/24/btc_lowvol/atr_trail/fixed/ignore,relative_short,24,btc_lowvol,atr_trail,fixed,ignore,short bottom two by eight-bar return
+relative_short/24/btc_lowvol/atr_trail/fixed/nonpaying,relative_short,24,btc_lowvol,atr_trail,fixed,nonpaying,short bottom two by eight-bar return
+relative_short/24/btc_lowvol/atr_trail/vol_target/ignore,relative_short,24,btc_lowvol,atr_trail,vol_target,ignore,short bottom two by eight-bar return
+relative_short/24/btc_lowvol/atr_trail/vol_target/nonpaying,relative_short,24,btc_lowvol,atr_trail,vol_target,nonpaying,short bottom two by eight-bar return
+relative_ls/4/none/atr_static/fixed/ignore,relative_ls,4,none,atr_static,fixed,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/4/none/atr_static/fixed/nonpaying,relative_ls,4,none,atr_static,fixed,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/4/none/atr_static/vol_target/ignore,relative_ls,4,none,atr_static,vol_target,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/4/none/atr_static/vol_target/nonpaying,relative_ls,4,none,atr_static,vol_target,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/4/none/atr_trail/fixed/ignore,relative_ls,4,none,atr_trail,fixed,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/4/none/atr_trail/fixed/nonpaying,relative_ls,4,none,atr_trail,fixed,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/4/none/atr_trail/vol_target/ignore,relative_ls,4,none,atr_trail,vol_target,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/4/none/atr_trail/vol_target/nonpaying,relative_ls,4,none,atr_trail,vol_target,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/4/btc_trend/atr_static/fixed/ignore,relative_ls,4,btc_trend,atr_static,fixed,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/4/btc_trend/atr_static/fixed/nonpaying,relative_ls,4,btc_trend,atr_static,fixed,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/4/btc_trend/atr_static/vol_target/ignore,relative_ls,4,btc_trend,atr_static,vol_target,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/4/btc_trend/atr_static/vol_target/nonpaying,relative_ls,4,btc_trend,atr_static,vol_target,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/4/btc_trend/atr_trail/fixed/ignore,relative_ls,4,btc_trend,atr_trail,fixed,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/4/btc_trend/atr_trail/fixed/nonpaying,relative_ls,4,btc_trend,atr_trail,fixed,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/4/btc_trend/atr_trail/vol_target/ignore,relative_ls,4,btc_trend,atr_trail,vol_target,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/4/btc_trend/atr_trail/vol_target/nonpaying,relative_ls,4,btc_trend,atr_trail,vol_target,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/4/btc_lowvol/atr_static/fixed/ignore,relative_ls,4,btc_lowvol,atr_static,fixed,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/4/btc_lowvol/atr_static/fixed/nonpaying,relative_ls,4,btc_lowvol,atr_static,fixed,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/4/btc_lowvol/atr_static/vol_target/ignore,relative_ls,4,btc_lowvol,atr_static,vol_target,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/4/btc_lowvol/atr_static/vol_target/nonpaying,relative_ls,4,btc_lowvol,atr_static,vol_target,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/4/btc_lowvol/atr_trail/fixed/ignore,relative_ls,4,btc_lowvol,atr_trail,fixed,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/4/btc_lowvol/atr_trail/fixed/nonpaying,relative_ls,4,btc_lowvol,atr_trail,fixed,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/4/btc_lowvol/atr_trail/vol_target/ignore,relative_ls,4,btc_lowvol,atr_trail,vol_target,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/4/btc_lowvol/atr_trail/vol_target/nonpaying,relative_ls,4,btc_lowvol,atr_trail,vol_target,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/12/none/atr_static/fixed/ignore,relative_ls,12,none,atr_static,fixed,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/12/none/atr_static/fixed/nonpaying,relative_ls,12,none,atr_static,fixed,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/12/none/atr_static/vol_target/ignore,relative_ls,12,none,atr_static,vol_target,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/12/none/atr_static/vol_target/nonpaying,relative_ls,12,none,atr_static,vol_target,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/12/none/atr_trail/fixed/ignore,relative_ls,12,none,atr_trail,fixed,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/12/none/atr_trail/fixed/nonpaying,relative_ls,12,none,atr_trail,fixed,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/12/none/atr_trail/vol_target/ignore,relative_ls,12,none,atr_trail,vol_target,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/12/none/atr_trail/vol_target/nonpaying,relative_ls,12,none,atr_trail,vol_target,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/12/btc_trend/atr_static/fixed/ignore,relative_ls,12,btc_trend,atr_static,fixed,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/12/btc_trend/atr_static/fixed/nonpaying,relative_ls,12,btc_trend,atr_static,fixed,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/12/btc_trend/atr_static/vol_target/ignore,relative_ls,12,btc_trend,atr_static,vol_target,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/12/btc_trend/atr_static/vol_target/nonpaying,relative_ls,12,btc_trend,atr_static,vol_target,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/12/btc_trend/atr_trail/fixed/ignore,relative_ls,12,btc_trend,atr_trail,fixed,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/12/btc_trend/atr_trail/fixed/nonpaying,relative_ls,12,btc_trend,atr_trail,fixed,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/12/btc_trend/atr_trail/vol_target/ignore,relative_ls,12,btc_trend,atr_trail,vol_target,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/12/btc_trend/atr_trail/vol_target/nonpaying,relative_ls,12,btc_trend,atr_trail,vol_target,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/12/btc_lowvol/atr_static/fixed/ignore,relative_ls,12,btc_lowvol,atr_static,fixed,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/12/btc_lowvol/atr_static/fixed/nonpaying,relative_ls,12,btc_lowvol,atr_static,fixed,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/12/btc_lowvol/atr_static/vol_target/ignore,relative_ls,12,btc_lowvol,atr_static,vol_target,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/12/btc_lowvol/atr_static/vol_target/nonpaying,relative_ls,12,btc_lowvol,atr_static,vol_target,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/12/btc_lowvol/atr_trail/fixed/ignore,relative_ls,12,btc_lowvol,atr_trail,fixed,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/12/btc_lowvol/atr_trail/fixed/nonpaying,relative_ls,12,btc_lowvol,atr_trail,fixed,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/12/btc_lowvol/atr_trail/vol_target/ignore,relative_ls,12,btc_lowvol,atr_trail,vol_target,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/12/btc_lowvol/atr_trail/vol_target/nonpaying,relative_ls,12,btc_lowvol,atr_trail,vol_target,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/24/none/atr_static/fixed/ignore,relative_ls,24,none,atr_static,fixed,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/24/none/atr_static/fixed/nonpaying,relative_ls,24,none,atr_static,fixed,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/24/none/atr_static/vol_target/ignore,relative_ls,24,none,atr_static,vol_target,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/24/none/atr_static/vol_target/nonpaying,relative_ls,24,none,atr_static,vol_target,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/24/none/atr_trail/fixed/ignore,relative_ls,24,none,atr_trail,fixed,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/24/none/atr_trail/fixed/nonpaying,relative_ls,24,none,atr_trail,fixed,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/24/none/atr_trail/vol_target/ignore,relative_ls,24,none,atr_trail,vol_target,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/24/none/atr_trail/vol_target/nonpaying,relative_ls,24,none,atr_trail,vol_target,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/24/btc_trend/atr_static/fixed/ignore,relative_ls,24,btc_trend,atr_static,fixed,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/24/btc_trend/atr_static/fixed/nonpaying,relative_ls,24,btc_trend,atr_static,fixed,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/24/btc_trend/atr_static/vol_target/ignore,relative_ls,24,btc_trend,atr_static,vol_target,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/24/btc_trend/atr_static/vol_target/nonpaying,relative_ls,24,btc_trend,atr_static,vol_target,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/24/btc_trend/atr_trail/fixed/ignore,relative_ls,24,btc_trend,atr_trail,fixed,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/24/btc_trend/atr_trail/fixed/nonpaying,relative_ls,24,btc_trend,atr_trail,fixed,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/24/btc_trend/atr_trail/vol_target/ignore,relative_ls,24,btc_trend,atr_trail,vol_target,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/24/btc_trend/atr_trail/vol_target/nonpaying,relative_ls,24,btc_trend,atr_trail,vol_target,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/24/btc_lowvol/atr_static/fixed/ignore,relative_ls,24,btc_lowvol,atr_static,fixed,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/24/btc_lowvol/atr_static/fixed/nonpaying,relative_ls,24,btc_lowvol,atr_static,fixed,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/24/btc_lowvol/atr_static/vol_target/ignore,relative_ls,24,btc_lowvol,atr_static,vol_target,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/24/btc_lowvol/atr_static/vol_target/nonpaying,relative_ls,24,btc_lowvol,atr_static,vol_target,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/24/btc_lowvol/atr_trail/fixed/ignore,relative_ls,24,btc_lowvol,atr_trail,fixed,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/24/btc_lowvol/atr_trail/fixed/nonpaying,relative_ls,24,btc_lowvol,atr_trail,fixed,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/24/btc_lowvol/atr_trail/vol_target/ignore,relative_ls,24,btc_lowvol,atr_trail,vol_target,ignore,long top two and short bottom two by eight-bar return; equal side notional
+relative_ls/24/btc_lowvol/atr_trail/vol_target/nonpaying,relative_ls,24,btc_lowvol,atr_trail,vol_target,nonpaying,long top two and short bottom two by eight-bar return; equal side notional
+spread_pair/4/none/atr_static/fixed/ignore,spread_pair,4,none,atr_static,fixed,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/4/none/atr_static/fixed/nonpaying,spread_pair,4,none,atr_static,fixed,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/4/none/atr_static/vol_target/ignore,spread_pair,4,none,atr_static,vol_target,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/4/none/atr_static/vol_target/nonpaying,spread_pair,4,none,atr_static,vol_target,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/4/none/atr_trail/fixed/ignore,spread_pair,4,none,atr_trail,fixed,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/4/none/atr_trail/fixed/nonpaying,spread_pair,4,none,atr_trail,fixed,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/4/none/atr_trail/vol_target/ignore,spread_pair,4,none,atr_trail,vol_target,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/4/none/atr_trail/vol_target/nonpaying,spread_pair,4,none,atr_trail,vol_target,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/4/btc_trend/atr_static/fixed/ignore,spread_pair,4,btc_trend,atr_static,fixed,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/4/btc_trend/atr_static/fixed/nonpaying,spread_pair,4,btc_trend,atr_static,fixed,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/4/btc_trend/atr_static/vol_target/ignore,spread_pair,4,btc_trend,atr_static,vol_target,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/4/btc_trend/atr_static/vol_target/nonpaying,spread_pair,4,btc_trend,atr_static,vol_target,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/4/btc_trend/atr_trail/fixed/ignore,spread_pair,4,btc_trend,atr_trail,fixed,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/4/btc_trend/atr_trail/fixed/nonpaying,spread_pair,4,btc_trend,atr_trail,fixed,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/4/btc_trend/atr_trail/vol_target/ignore,spread_pair,4,btc_trend,atr_trail,vol_target,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/4/btc_trend/atr_trail/vol_target/nonpaying,spread_pair,4,btc_trend,atr_trail,vol_target,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/4/btc_lowvol/atr_static/fixed/ignore,spread_pair,4,btc_lowvol,atr_static,fixed,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/4/btc_lowvol/atr_static/fixed/nonpaying,spread_pair,4,btc_lowvol,atr_static,fixed,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/4/btc_lowvol/atr_static/vol_target/ignore,spread_pair,4,btc_lowvol,atr_static,vol_target,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/4/btc_lowvol/atr_static/vol_target/nonpaying,spread_pair,4,btc_lowvol,atr_static,vol_target,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/4/btc_lowvol/atr_trail/fixed/ignore,spread_pair,4,btc_lowvol,atr_trail,fixed,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/4/btc_lowvol/atr_trail/fixed/nonpaying,spread_pair,4,btc_lowvol,atr_trail,fixed,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/4/btc_lowvol/atr_trail/vol_target/ignore,spread_pair,4,btc_lowvol,atr_trail,vol_target,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/4/btc_lowvol/atr_trail/vol_target/nonpaying,spread_pair,4,btc_lowvol,atr_trail,vol_target,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/12/none/atr_static/fixed/ignore,spread_pair,12,none,atr_static,fixed,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/12/none/atr_static/fixed/nonpaying,spread_pair,12,none,atr_static,fixed,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/12/none/atr_static/vol_target/ignore,spread_pair,12,none,atr_static,vol_target,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/12/none/atr_static/vol_target/nonpaying,spread_pair,12,none,atr_static,vol_target,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/12/none/atr_trail/fixed/ignore,spread_pair,12,none,atr_trail,fixed,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/12/none/atr_trail/fixed/nonpaying,spread_pair,12,none,atr_trail,fixed,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/12/none/atr_trail/vol_target/ignore,spread_pair,12,none,atr_trail,vol_target,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/12/none/atr_trail/vol_target/nonpaying,spread_pair,12,none,atr_trail,vol_target,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/12/btc_trend/atr_static/fixed/ignore,spread_pair,12,btc_trend,atr_static,fixed,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/12/btc_trend/atr_static/fixed/nonpaying,spread_pair,12,btc_trend,atr_static,fixed,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/12/btc_trend/atr_static/vol_target/ignore,spread_pair,12,btc_trend,atr_static,vol_target,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/12/btc_trend/atr_static/vol_target/nonpaying,spread_pair,12,btc_trend,atr_static,vol_target,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/12/btc_trend/atr_trail/fixed/ignore,spread_pair,12,btc_trend,atr_trail,fixed,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/12/btc_trend/atr_trail/fixed/nonpaying,spread_pair,12,btc_trend,atr_trail,fixed,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/12/btc_trend/atr_trail/vol_target/ignore,spread_pair,12,btc_trend,atr_trail,vol_target,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/12/btc_trend/atr_trail/vol_target/nonpaying,spread_pair,12,btc_trend,atr_trail,vol_target,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/12/btc_lowvol/atr_static/fixed/ignore,spread_pair,12,btc_lowvol,atr_static,fixed,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/12/btc_lowvol/atr_static/fixed/nonpaying,spread_pair,12,btc_lowvol,atr_static,fixed,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/12/btc_lowvol/atr_static/vol_target/ignore,spread_pair,12,btc_lowvol,atr_static,vol_target,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/12/btc_lowvol/atr_static/vol_target/nonpaying,spread_pair,12,btc_lowvol,atr_static,vol_target,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/12/btc_lowvol/atr_trail/fixed/ignore,spread_pair,12,btc_lowvol,atr_trail,fixed,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/12/btc_lowvol/atr_trail/fixed/nonpaying,spread_pair,12,btc_lowvol,atr_trail,fixed,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/12/btc_lowvol/atr_trail/vol_target/ignore,spread_pair,12,btc_lowvol,atr_trail,vol_target,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/12/btc_lowvol/atr_trail/vol_target/nonpaying,spread_pair,12,btc_lowvol,atr_trail,vol_target,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/24/none/atr_static/fixed/ignore,spread_pair,24,none,atr_static,fixed,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/24/none/atr_static/fixed/nonpaying,spread_pair,24,none,atr_static,fixed,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/24/none/atr_static/vol_target/ignore,spread_pair,24,none,atr_static,vol_target,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/24/none/atr_static/vol_target/nonpaying,spread_pair,24,none,atr_static,vol_target,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/24/none/atr_trail/fixed/ignore,spread_pair,24,none,atr_trail,fixed,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/24/none/atr_trail/fixed/nonpaying,spread_pair,24,none,atr_trail,fixed,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/24/none/atr_trail/vol_target/ignore,spread_pair,24,none,atr_trail,vol_target,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/24/none/atr_trail/vol_target/nonpaying,spread_pair,24,none,atr_trail,vol_target,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/24/btc_trend/atr_static/fixed/ignore,spread_pair,24,btc_trend,atr_static,fixed,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/24/btc_trend/atr_static/fixed/nonpaying,spread_pair,24,btc_trend,atr_static,fixed,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/24/btc_trend/atr_static/vol_target/ignore,spread_pair,24,btc_trend,atr_static,vol_target,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/24/btc_trend/atr_static/vol_target/nonpaying,spread_pair,24,btc_trend,atr_static,vol_target,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/24/btc_trend/atr_trail/fixed/ignore,spread_pair,24,btc_trend,atr_trail,fixed,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/24/btc_trend/atr_trail/fixed/nonpaying,spread_pair,24,btc_trend,atr_trail,fixed,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/24/btc_trend/atr_trail/vol_target/ignore,spread_pair,24,btc_trend,atr_trail,vol_target,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/24/btc_trend/atr_trail/vol_target/nonpaying,spread_pair,24,btc_trend,atr_trail,vol_target,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/24/btc_lowvol/atr_static/fixed/ignore,spread_pair,24,btc_lowvol,atr_static,fixed,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/24/btc_lowvol/atr_static/fixed/nonpaying,spread_pair,24,btc_lowvol,atr_static,fixed,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/24/btc_lowvol/atr_static/vol_target/ignore,spread_pair,24,btc_lowvol,atr_static,vol_target,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/24/btc_lowvol/atr_static/vol_target/nonpaying,spread_pair,24,btc_lowvol,atr_static,vol_target,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/24/btc_lowvol/atr_trail/fixed/ignore,spread_pair,24,btc_lowvol,atr_trail,fixed,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/24/btc_lowvol/atr_trail/fixed/nonpaying,spread_pair,24,btc_lowvol,atr_trail,fixed,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/24/btc_lowvol/atr_trail/vol_target/ignore,spread_pair,24,btc_lowvol,atr_trail,vol_target,ignore,fade the largest absolute 20-bar log-price spread z-score >= 1.75
+spread_pair/24/btc_lowvol/atr_trail/vol_target/nonpaying,spread_pair,24,btc_lowvol,atr_trail,vol_target,nonpaying,fade the largest absolute 20-bar log-price spread z-score >= 1.75
