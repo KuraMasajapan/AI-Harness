@@ -13,10 +13,11 @@
     <p class="muted">家族の作業帳。ログインしてください。</p>
     <form id="setup-form" class="stack" hidden>
       <h2>初回：管理者の設定</h2>
+      <label class="field" id="setup-token-field" hidden>セットアップトークン<input name="setup_token" type="password" autocomplete="one-time-code" placeholder="Vercelの ADMIN_SETUP_TOKEN"></label>
       <label class="field">お名前（代表）<input name="name" required maxlength="30" value="あるじ"></label>
       <label class="field">ログインID<input name="login_id" required maxlength="30" autocomplete="username"></label>
       <label class="field">パスワード<input name="password" type="password" required minlength="4" autocomplete="new-password"></label>
-      <div><button class="primary" type="submit">管理者を設定して入る</button></div>
+      <div><button class="primary" id="setup-submit" type="submit">管理者を設定して入る</button></div>
     </form>
     <form id="login-form" class="stack" hidden>
       <label class="field">ログインID<input name="login_id" required autocomplete="username"></label>

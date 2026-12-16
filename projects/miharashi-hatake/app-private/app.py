@@ -1,4 +1,4 @@
-import sqlite3, json, os, contextlib, shutil, hashlib, secrets, datetime, urllib.request
+import sqlite3, json, os, re, contextlib, shutil, hashlib, hmac, secrets, datetime, urllib.request, urllib.parse
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form, Request, Response, Depends
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -6,22 +6,69 @@ from pydantic import BaseModel
 from typing import Optional
 
 BASE = os.path.dirname(__file__)
-DATABASE_URL = os.environ.get("SUPABASE_DB_URL") or os.environ.get("DATABASE_URL")
+DATABASE_URL = (os.environ.get("SUPABASE_DB_URL") or os.environ.get("DATABASE_URL") or "").strip()
 USE_PG = bool(DATABASE_URL)
 if USE_PG:
     import psycopg2
 # Vercel's filesystem is read-only outside /tmp; sqlite is for local dev only.
 DB = "/tmp/farm.db" if os.environ.get("VERCEL") else os.path.join(BASE, "farm.db")
 SESSION_DAYS = 30
-SUPABASE_URL = os.environ.get("SUPABASE_URL", "").rstrip("/")
-SUPABASE_SERVICE_KEY = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "")
-SUPABASE_BUCKET = os.environ.get("SUPABASE_BUCKET", "maps")
+SUPABASE_URL = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
+SUPABASE_SECRET_KEY = (
+    os.environ.get("SUPABASE_SECRET_KEY")
+    or os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
+    or ""
+).strip()
+SUPABASE_BUCKET = os.environ.get("SUPABASE_BUCKET", "maps").strip() or "maps"
+PBKDF2_ITERATIONS = 600_000
 
 def now():
     return datetime.datetime.now().isoformat(timespec="seconds")
 
+def _legacy_pwh(pw: str) -> str:
+    return hashlib.sha256(("$mhs$" + pw).encode("utf-8")).hexdigest()
+
 def pwh(pw: str) -> str:
-    return hashlib.sha256(("$mhs$" + pw).encode()).hexdigest()
+    salt = secrets.token_bytes(16)
+    dk = hashlib.pbkdf2_hmac("sha256", pw.encode("utf-8"), salt, PBKDF2_ITERATIONS)
+    return f"pbkdf2_sha256${PBKDF2_ITERATIONS}${salt.hex()}${dk.hex()}"
+
+def verify_pw(pw: str, stored: Optional[str]) -> bool:
+    if not stored:
+        return False
+    if stored.startswith("pbkdf2_sha256$"):
+        parts = stored.split("$")
+        if len(parts) != 4:
+            return False
+        try:
+            iters = int(parts[1])
+            salt = bytes.fromhex(parts[2])
+            expected = bytes.fromhex(parts[3])
+        except ValueError:
+            return False
+        dk = hashlib.pbkdf2_hmac("sha256", pw.encode("utf-8"), salt, iters)
+        return hmac.compare_digest(dk, expected)
+    return hmac.compare_digest(_legacy_pwh(pw), stored)
+
+def _admin_setup_token() -> str:
+    return os.environ.get("ADMIN_SETUP_TOKEN", "").strip()
+
+def _is_remote_env() -> bool:
+    return bool(os.environ.get("VERCEL") or USE_PG)
+
+def _normalize_pg_url(url: str) -> str:
+    """Normalize a Postgres/Supavisor URI for psycopg2 (Transaction Pooler port 6543 safe)."""
+    parts = urllib.parse.urlsplit(url.strip())
+    qparams = urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
+    # Strip ORM-only params (e.g. pgbouncer=true) that psycopg2 rejects.
+    qparams = [(k, v) for k, v in qparams if k.lower() not in ("pgbouncer", "connection_limit")]
+    keys = {k.lower() for k, _ in qparams}
+    host = (parts.hostname or "").lower()
+    if "sslmode" not in keys and host not in ("", "localhost", "127.0.0.1", "::1"):
+        qparams.append(("sslmode", "require"))
+    if "connect_timeout" not in keys:
+        qparams.append(("connect_timeout", "10"))
+    return urllib.parse.urlunsplit((parts.scheme, parts.netloc, parts.path, urllib.parse.urlencode(qparams), parts.fragment))
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS map (
@@ -39,7 +86,10 @@ CREATE TABLE IF NOT EXISTS region (
   kind TEXT NOT NULL DEFAULT 'hatake',
   ridge_count INTEGER,
   area_m2 REAL,
-  polygon TEXT NOT NULL
+  polygon TEXT NOT NULL,
+  memo TEXT,
+  archived INTEGER NOT NULL DEFAULT 0,
+  archived_on TEXT
 );
 CREATE TABLE IF NOT EXISTS crop (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -47,7 +97,15 @@ CREATE TABLE IF NOT EXISTS crop (
   name TEXT NOT NULL,
   planted_on TEXT,
   expected_harvest_note TEXT,
-  ended INTEGER NOT NULL DEFAULT 0
+  ended INTEGER NOT NULL DEFAULT 0,
+  ended_on TEXT,
+  author TEXT,
+  ended_by TEXT,
+  created_at TEXT,
+  status TEXT NOT NULL DEFAULT 'ok',
+  reviewed_by TEXT,
+  reviewed_at TEXT,
+  review_note TEXT
 );
 CREATE TABLE IF NOT EXISTS work_log (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -57,11 +115,22 @@ CREATE TABLE IF NOT EXISTS work_log (
   work_type TEXT NOT NULL,
   memo TEXT,
   author TEXT,
-  updated_by TEXT
+  updated_by TEXT,
+  amount REAL,
+  unit TEXT,
+  created_at TEXT,
+  status TEXT NOT NULL DEFAULT 'ok',
+  reviewed_by TEXT,
+  reviewed_at TEXT,
+  review_note TEXT
 );
 CREATE TABLE IF NOT EXISTS member (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
-  name TEXT NOT NULL UNIQUE
+  name TEXT NOT NULL UNIQUE,
+  login_id TEXT,
+  pw_hash TEXT,
+  role TEXT NOT NULL DEFAULT 'member',
+  disabled INTEGER NOT NULL DEFAULT 0
 );
 CREATE TABLE IF NOT EXISTS harvest (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -69,7 +138,8 @@ CREATE TABLE IF NOT EXISTS harvest (
   crop_id INTEGER NOT NULL REFERENCES crop(id) ON DELETE CASCADE,
   amount REAL,
   unit TEXT,
-  memo TEXT
+  memo TEXT,
+  work_log_id INTEGER
 );
 CREATE TABLE IF NOT EXISTS equipment (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -86,7 +156,12 @@ CREATE TABLE IF NOT EXISTS maintenance_log (
   memo TEXT,
   next_note TEXT,
   author TEXT,
-  updated_by TEXT
+  updated_by TEXT,
+  created_at TEXT,
+  status TEXT NOT NULL DEFAULT 'ok',
+  reviewed_by TEXT,
+  reviewed_at TEXT,
+  review_note TEXT
 );
 CREATE TABLE IF NOT EXISTS session (
   token TEXT PRIMARY KEY,
@@ -164,7 +239,8 @@ def _pg_sql(sql):
     s = "".join(out)
     up = s.upper()
     if up.startswith("INSERT OR IGNORE"):
-        return "INSERT" + s[len("INSERT OR IGNORE"):] + " ON CONFLICT DO NOTHING"
+        s = "INSERT" + s[len("INSERT OR IGNORE"):] + " ON CONFLICT DO NOTHING"
+        up = s.upper()
     if up.startswith("INSERT INTO") and "RETURNING" not in up:
         tname = s.split(None, 3)[2].split("(")[0].strip('"').lower()
         if tname in _ID_TABLES:
@@ -208,16 +284,21 @@ class _PgCon:
                 self.execute(stmt.replace("INTEGER PRIMARY KEY AUTOINCREMENT", "SERIAL PRIMARY KEY"))
     def commit(self):
         self.c.commit()
+    def rollback(self):
+        self.c.rollback()
     def close(self):
         self.c.close()
 
 @contextlib.contextmanager
 def db():
     if USE_PG:
-        con = _PgCon(psycopg2.connect(DATABASE_URL))
+        con = _PgCon(psycopg2.connect(_normalize_pg_url(DATABASE_URL)))
         try:
             yield con
             con.commit()
+        except Exception:
+            con.rollback()
+            raise
         finally:
             con.close()
     else:
@@ -227,6 +308,9 @@ def db():
         try:
             yield con
             con.commit()
+        except Exception:
+            con.rollback()
+            raise
         finally:
             con.close()
 
@@ -312,17 +396,21 @@ def regions(request: Request, map_id: Optional[int] = None, include_archived: in
     return rows
 
 @app.post("/api/regions")
-def add_region(b: Region):
+def add_region(b: Region, request: Request):
+    a = require(request)
     rid = ins("INSERT INTO region(map_id,name,kind,ridge_count,area_m2,memo,polygon) VALUES(?,?,?,?,?,?,?)",
               (b.map_id, b.name, b.kind, b.ridge_count, b.area_m2, b.memo, json.dumps(b.polygon)))
+    audit(a["name"], "region", rid, "create", {"name": b.name})
     return {"id": rid}
 
 @app.put("/api/regions/{rid}")
-def upd_region(rid: int, b: Region):
+def upd_region(rid: int, b: Region, request: Request):
+    a = require(request)
     with db() as con:
         n = con.execute("UPDATE region SET map_id=?,name=?,kind=?,ridge_count=?,area_m2=?,memo=?,polygon=? WHERE id=?",
                         (b.map_id, b.name, b.kind, b.ridge_count, b.area_m2, b.memo, json.dumps(b.polygon), rid)).rowcount
     if not n: raise HTTPException(404)
+    audit(a["name"], "region", rid, "update", {"name": b.name})
     return {"id": rid}
 
 @app.delete("/api/regions/{rid}")
@@ -367,8 +455,10 @@ def add_crop(b: Crop, request: Request):
     return {"id": rid}
 
 @app.delete("/api/crops/{cid}")
-def del_crop(cid: int):
+def del_crop(cid: int, request: Request):
+    a = require(request, admin=True)
     with db() as con: con.execute("DELETE FROM crop WHERE id=?", (cid,))
+    audit(a["name"], "crop", cid, "delete")
     return {"ok": True}
 
 class Member(BaseModel):
@@ -377,15 +467,23 @@ class Member(BaseModel):
 @app.get("/api/members")
 def members(request: Request):
     require(request)
-    return q("SELECT * FROM member ORDER BY id")
+    return q("SELECT id, name, login_id, role, disabled FROM member ORDER BY id")
 
 @app.post("/api/members")
-def add_member(b: Member):
-    return {"id": ins("INSERT OR IGNORE INTO member(name) VALUES(?)", (b.name,))}
+def add_member(b: Member, request: Request):
+    a = require(request, admin=True)
+    mid = ins("INSERT OR IGNORE INTO member(name) VALUES(?)", (b.name,))
+    if mid:
+        audit(a["name"], "member", mid, "create", {"name": b.name})
+    return {"id": mid}
 
 @app.delete("/api/members/{mid}")
-def del_member(mid: int):
+def del_member(mid: int, request: Request):
+    a = require(request, admin=True)
+    if mid == a["id"]:
+        raise HTTPException(400, "自分自身は削除できません")
     with db() as con: con.execute("DELETE FROM member WHERE id=?", (mid,))
+    audit(a["name"], "member", mid, "delete")
     return {"ok": True}
 
 class WorkLog(BaseModel):
@@ -422,26 +520,32 @@ def add_work_log(b: WorkLog, request: Request):
     return {"id": lid}
 
 @app.put("/api/work-logs/{lid}")
-def upd_work_log(lid: int, b: WorkLog):
+def upd_work_log(lid: int, b: WorkLog, request: Request):
+    a = require(request)
     with db() as con:
         n = con.execute("UPDATE work_log SET date=?,region_id=?,crop_id=?,work_type=?,memo=?,author=?,updated_by=?,amount=?,unit=? WHERE id=?",
-                        (b.date, b.region_id, b.crop_id, b.work_type, b.memo, b.author, b.updated_by, b.amount, b.unit, lid)).rowcount
+                        (b.date, b.region_id, b.crop_id, b.work_type, b.memo, b.author, a["name"], b.amount, b.unit, lid)).rowcount
     if not n: raise HTTPException(404)
+    audit(a["name"], "work_log", lid, "update", {"work_type": b.work_type})
     return {"id": lid}
 
 @app.delete("/api/work-logs/{lid}")
-def del_work_log(lid: int):
+def del_work_log(lid: int, request: Request):
+    a = require(request)
     with db() as con:
         con.execute("UPDATE harvest SET work_log_id=NULL WHERE work_log_id=?", (lid,))
         con.execute("DELETE FROM work_log WHERE id=?", (lid,))
+    audit(a["name"], "work_log", lid, "delete")
     return {"ok": True}
 
 @app.put("/api/crops/{cid}")
-def upd_crop(cid: int, b: dict):
+def upd_crop(cid: int, b: dict, request: Request):
+    a = require(request)
     with db() as con:
         sets = {k: v for k, v in b.items() if k in ("name", "planted_on", "expected_harvest_note", "ended", "ended_on", "author", "ended_by")}
         if not sets: return {"ok": True}
         con.execute("UPDATE crop SET " + ",".join(f"{k}=?" for k in sets) + " WHERE id=?", (*sets.values(), cid))
+    audit(a["name"], "crop", cid, "update")
     return {"ok": True}
 
 class Harvest(BaseModel):
@@ -452,23 +556,27 @@ class Harvest(BaseModel):
     memo: Optional[str] = None
 
 @app.put("/api/harvests/{hid}")
-def upd_harvest(hid: int, b: Harvest):
+def upd_harvest(hid: int, b: Harvest, request: Request):
+    a = require(request)
     with db() as con:
         row = con.execute("SELECT work_log_id FROM harvest WHERE id=?", (hid,)).fetchone()
         con.execute("UPDATE harvest SET date=?,crop_id=?,amount=?,unit=?,memo=? WHERE id=?",
                     (b.date, b.crop_id, b.amount, b.unit, b.memo, hid))
         if row and row[0]:
-            con.execute("UPDATE work_log SET date=?,amount=?,unit=?,memo=? WHERE id=?",
-                        (b.date, b.amount, b.unit, b.memo, row[0]))
+            con.execute("UPDATE work_log SET date=?,amount=?,unit=?,memo=?,updated_by=? WHERE id=?",
+                        (b.date, b.amount, b.unit, b.memo, a["name"], row[0]))
+    audit(a["name"], "harvest", hid, "update")
     return {"ok": True}
 
 @app.delete("/api/harvests/{hid}")
-def del_harvest(hid: int):
+def del_harvest(hid: int, request: Request):
+    a = require(request)
     with db() as con:
         row = con.execute("SELECT work_log_id FROM harvest WHERE id=?", (hid,)).fetchone()
         if row and row[0]:
             con.execute("DELETE FROM work_log WHERE id=?", (row[0],))
         con.execute("DELETE FROM harvest WHERE id=?", (hid,))
+    audit(a["name"], "harvest", hid, "delete")
     return {"ok": True}
 
 @app.get("/api/harvests")
@@ -477,13 +585,17 @@ def harvests(request: Request):
     return q("SELECT * FROM harvest ORDER BY date DESC, id DESC")
 
 @app.post("/api/harvests")
-def add_harvest(b: Harvest):
+def add_harvest(b: Harvest, request: Request):
+    a = require(request)
     rows = q("SELECT region_id,name FROM crop WHERE id=?", (b.crop_id,))
     c = rows[0] if rows else None
-    wl = ins("INSERT INTO work_log(date,region_id,crop_id,work_type,memo,amount,unit) VALUES(?,?,?,?,?,?,?)",
-             (b.date, c['region_id'] if c else None, b.crop_id, '収穫', b.memo, b.amount, b.unit))
-    return {"id": ins("INSERT INTO harvest(date,crop_id,amount,unit,memo,work_log_id) VALUES(?,?,?,?,?,?)",
-                      (b.date, b.crop_id, b.amount, b.unit, b.memo, wl))}
+    st = "ok" if a["role"] == "admin" else "new"
+    wl = ins("INSERT INTO work_log(date,region_id,crop_id,work_type,memo,author,amount,unit,created_at,status) VALUES(?,?,?,?,?,?,?,?,?,?)",
+             (b.date, c['region_id'] if c else None, b.crop_id, '収穫', b.memo, a["name"], b.amount, b.unit, now(), st))
+    hid = ins("INSERT INTO harvest(date,crop_id,amount,unit,memo,work_log_id) VALUES(?,?,?,?,?,?)",
+              (b.date, b.crop_id, b.amount, b.unit, b.memo, wl))
+    audit(a["name"], "harvest", hid, "create")
+    return {"id": hid}
 
 class Equipment(BaseModel):
     name: str
@@ -497,9 +609,12 @@ def equipment(request: Request):
     return q("SELECT * FROM equipment ORDER BY id")
 
 @app.post("/api/equipment")
-def add_equipment(b: Equipment):
-    return {"id": ins("INSERT INTO equipment(name,model,acquired_on,note) VALUES(?,?,?,?)",
-                      (b.name, b.model, b.acquired_on, b.note))}
+def add_equipment(b: Equipment, request: Request):
+    a = require(request)
+    eid = ins("INSERT INTO equipment(name,model,acquired_on,note) VALUES(?,?,?,?)",
+              (b.name, b.model, b.acquired_on, b.note))
+    audit(a["name"], "equipment", eid, "create", {"name": b.name})
+    return {"id": eid}
 
 class MaintLog(BaseModel):
     date: str
@@ -537,7 +652,8 @@ def summary(request: Request):
 
 @app.on_event("startup")
 def init():
-    os.makedirs(os.path.join(BASE, "static", "maps"), exist_ok=True)
+    if not os.environ.get("VERCEL"):
+        os.makedirs(MAPS_DIR, exist_ok=True)
     with db() as con:
         con.executescript(SCHEMA)
         cols = [r[1] for r in con.execute("PRAGMA table_info(region)").fetchall()]
@@ -606,17 +722,37 @@ def init():
 
 MAPS_DIR = os.path.join(BASE, "static", "maps")
 
-def store_image(fname: str, data: bytes) -> str:
+def _safe_map_filename(original_name: Optional[str]) -> str:
+    base = os.path.basename(original_name or "img.png")
+    _, ext = os.path.splitext(base)
+    ext = re.sub(r"[^a-zA-Z0-9.]", "", ext)[:10] or ".png"
+    return f"map_{secrets.token_hex(6)}{ext.lower()}"
+
+def _supabase_storage_headers(secret_key: str, content_type: str = "application/octet-stream") -> dict:
+    """Build Supabase Storage request headers for new sb_secret_ keys (and legacy JWT fallback)."""
+    headers = {
+        "apikey": secret_key,
+        "Content-Type": content_type or "application/octet-stream",
+        "x-upsert": "true",
+    }
+    # New sb_secret_ keys are opaque API keys (not JWTs); sending them in Authorization: Bearer fails JWT parsing.
+    if not secret_key.startswith("sb_secret_"):
+        headers["Authorization"] = f"Bearer {secret_key}"
+    return headers
+
+def store_image(fname: str, data: bytes, content_type: str = "application/octet-stream") -> str:
     """Returns the value stored in map.image: a Supabase Storage public URL when configured, else a local static path."""
-    if SUPABASE_URL and SUPABASE_SERVICE_KEY:
+    if SUPABASE_URL and SUPABASE_SECRET_KEY:
+        safe_key = urllib.parse.quote(fname, safe="/._-")
         req = urllib.request.Request(
-            f"{SUPABASE_URL}/storage/v1/object/{SUPABASE_BUCKET}/{fname}",
+            f"{SUPABASE_URL}/storage/v1/object/{SUPABASE_BUCKET}/{safe_key}",
             data=data, method="POST",
-            headers={"Authorization": f"Bearer {SUPABASE_SERVICE_KEY}", "apikey": SUPABASE_SERVICE_KEY,
-                     "Content-Type": "application/octet-stream", "x-upsert": "true"})
+            headers=_supabase_storage_headers(SUPABASE_SECRET_KEY, content_type))
         with urllib.request.urlopen(req, timeout=30) as resp:
             resp.read()
-        return f"{SUPABASE_URL}/storage/v1/object/public/{SUPABASE_BUCKET}/{fname}"
+        return f"{SUPABASE_URL}/storage/v1/object/public/{SUPABASE_BUCKET}/{safe_key}"
+    if os.environ.get("VERCEL"):
+        raise HTTPException(500, "Supabase Storage の環境変数（SUPABASE_URL / SUPABASE_SECRET_KEY）が未設定です")
     os.makedirs(MAPS_DIR, exist_ok=True)
     with open(os.path.join(MAPS_DIR, fname), "wb") as f:
         f.write(data)
@@ -628,43 +764,58 @@ def maps(request: Request):
     return q("SELECT * FROM map ORDER BY id")
 
 @app.post("/api/maps")
-async def add_map(name: str = Form(...), image: UploadFile = File(...)):
-    fname = f"map_{int.from_bytes(os.urandom(4), 'little')}_{os.path.basename(image.filename or 'img.png')}"
-    ref = store_image(fname, await image.read())
+async def add_map(request: Request, name: str = Form(...), image: UploadFile = File(...)):
+    a = require(request, admin=True)
+    fname = _safe_map_filename(image.filename)
+    ref = store_image(fname, await image.read(), image.content_type or "application/octet-stream")
     mid = ins("INSERT INTO map(name,image) VALUES(?,?)", (name, ref))
+    audit(a["name"], "map", mid, "create", {"name": name})
     return {"id": mid, "image": ref}
 
 @app.put("/api/maps/{mid}")
-def upd_map(mid: int, b: dict):
+def upd_map(mid: int, b: dict, request: Request):
+    a = require(request, admin=True)
     with db() as con:
         sets = {k: v for k, v in b.items() if k in ("name", "pos_x", "pos_y", "pos_scale")}
         if not sets: return {"ok": True}
         con.execute("UPDATE map SET " + ",".join(f"{k}=?" for k in sets) + " WHERE id=?", (*sets.values(), mid))
+    audit(a["name"], "map", mid, "update")
     return {"ok": True}
 
 @app.post("/api/maps/{mid}/image")
-async def replace_map_image(mid: int, name: str = Form(None), image: UploadFile = File(...)):
-    fname = f"map_{int.from_bytes(os.urandom(4), 'little')}_{os.path.basename(image.filename or 'img.png')}"
-    ref = store_image(fname, await image.read())
+async def replace_map_image(mid: int, request: Request, name: str = Form(None), image: UploadFile = File(...)):
+    a = require(request, admin=True)
+    fname = _safe_map_filename(image.filename)
+    ref = store_image(fname, await image.read(), image.content_type or "application/octet-stream")
     with db() as con:
         n = con.execute("UPDATE map SET image=?, name=COALESCE(?, name) WHERE id=?", (ref, name, mid)).rowcount
     if not n: raise HTTPException(404)
-    return {"id": mid, "image": f"maps/{fname}"}
+    audit(a["name"], "map", mid, "replace-image")
+    return {"id": mid, "image": ref}
 
 @app.delete("/api/maps/{mid}")
-def del_map(mid: int):
+def del_map(mid: int, request: Request):
+    a = require(request, admin=True)
     if mid == 1: raise HTTPException(400, "拠点マップは削除できません")
     with db() as con:
         con.execute("UPDATE region SET archived=1, archived_on=? WHERE map_id=?", (now(), mid))
         con.execute("DELETE FROM map WHERE id=?", (mid,))
+    audit(a["name"], "map", mid, "delete")
     return {"ok": True}
 
 # ---------- auth & accounts ----------
-def _issue_session(response: Response, member_id: int):
+def _is_https(request: Request) -> bool:
+    return bool(
+        os.environ.get("VERCEL")
+        or request.url.scheme == "https"
+        or request.headers.get("x-forwarded-proto", "").lower() == "https"
+    )
+
+def _issue_session(request: Request, response: Response, member_id: int):
     tok = secrets.token_hex(24)
     exp = (datetime.datetime.now() + datetime.timedelta(days=SESSION_DAYS)).isoformat(timespec="seconds")
     ins("INSERT INTO session(token,member_id,expires_at) VALUES(?,?,?)", (tok, member_id, exp))
-    response.set_cookie("mhs_session", tok, max_age=SESSION_DAYS * 86400, httponly=True, samesite="lax")
+    response.set_cookie("mhs_session", tok, max_age=SESSION_DAYS * 86400, httponly=True, samesite="lax", secure=_is_https(request))
 
 class Login(BaseModel):
     login_id: str
@@ -673,35 +824,57 @@ class Login(BaseModel):
 @app.get("/api/setup-state")
 def setup_state():
     has_admin = bool(q("SELECT id FROM member WHERE role='admin' AND pw_hash IS NOT NULL AND pw_hash!=''"))
-    return {"needs_admin_setup": not has_admin}
+    needs = not has_admin
+    token_set = bool(_admin_setup_token())
+    setup_blocked = needs and _is_remote_env() and not token_set
+    return {
+        "needs_admin_setup": needs,
+        "requires_setup_token": needs and (token_set or _is_remote_env()),
+        "setup_blocked": setup_blocked,
+    }
 
 class SetupAdmin(BaseModel):
     name: str
     login_id: str
     password: str
+    setup_token: Optional[str] = None
 
 @app.post("/api/setup-admin")
-def setup_admin(b: SetupAdmin, response: Response):
-    if q("SELECT id FROM member WHERE role='admin' AND pw_hash IS NOT NULL AND pw_hash!=''"):
-        raise HTTPException(400, "管理者はすでに設定されています")
+def setup_admin(b: SetupAdmin, request: Request, response: Response):
+    expected_token = _admin_setup_token()
+    if _is_remote_env() and not expected_token:
+        raise HTTPException(403, "環境変数 ADMIN_SETUP_TOKEN が未設定のため初回管理者登録は無効です")
+    if expected_token and not hmac.compare_digest(b.setup_token or "", expected_token):
+        raise HTTPException(403, "セットアップトークンが違います")
+    if len(b.password) < 4:
+        raise HTTPException(400, "パスワードは4文字以上にしてください")
+    pw_hashed = pwh(b.password)
     with db() as con:
+        if con.execute("SELECT id FROM member WHERE role='admin' AND pw_hash IS NOT NULL AND pw_hash!=''").fetchone():
+            raise HTTPException(400, "管理者はすでに設定されています")
         row = con.execute("SELECT id FROM member WHERE name=?", (b.name,)).fetchone()
+        dup = con.execute("SELECT id FROM member WHERE login_id=?", (b.login_id,)).fetchone()
+        if dup and (not row or dup["id"] != row["id"]):
+            raise HTTPException(400, "そのログインIDは使われています")
         if row:
-            con.execute("UPDATE member SET role='admin', login_id=?, pw_hash=? WHERE id=?", (b.login_id, pwh(b.password), row["id"]))
+            con.execute("UPDATE member SET role='admin', login_id=?, pw_hash=? WHERE id=?", (b.login_id, pw_hashed, row["id"]))
             mid = row["id"]
         else:
-            cur = con.execute("INSERT INTO member(name,login_id,pw_hash,role) VALUES(?,?,?,'admin')", (b.name, b.login_id, pwh(b.password)))
+            cur = con.execute("INSERT INTO member(name,login_id,pw_hash,role) VALUES(?,?,?,'admin')", (b.name, b.login_id, pw_hashed))
             mid = cur.lastrowid
-    _issue_session(response, mid)
+    _issue_session(request, response, mid)
     audit(b.name, "member", mid, "setup-admin")
     return {"id": mid}
 
 @app.post("/api/login")
-def login(b: Login, response: Response):
+def login(b: Login, request: Request, response: Response):
     rows = q("SELECT * FROM member WHERE login_id=?", (b.login_id,))
-    if not rows or rows[0]["pw_hash"] != pwh(b.password) or rows[0]["disabled"]:
+    if not rows or not verify_pw(b.password, rows[0]["pw_hash"]) or rows[0]["disabled"]:
         raise HTTPException(401, "ログインIDかパスワードが違います")
-    _issue_session(response, rows[0]["id"])
+    if not (rows[0]["pw_hash"] or "").startswith("pbkdf2_sha256$"):
+        with db() as con:
+            con.execute("UPDATE member SET pw_hash=? WHERE id=?", (pwh(b.password), rows[0]["id"]))
+    _issue_session(request, response, rows[0]["id"])
     return {"id": rows[0]["id"], "name": rows[0]["name"], "role": rows[0]["role"]}
 
 @app.post("/api/logout")
@@ -741,7 +914,7 @@ class Register(BaseModel):
     password: str
 
 @app.post("/api/register")
-def register(b: Register, response: Response):
+def register(b: Register, request: Request, response: Response):
     rows = q("SELECT * FROM invite WHERE code=? AND used_at IS NULL", (b.code,))
     if not rows or rows[0]["expires_at"] < now():
         raise HTTPException(400, "招待コードが無効または期限切れです")
@@ -752,7 +925,7 @@ def register(b: Register, response: Response):
                           (b.name, b.login_id, pwh(b.password)))
         mid = cur.lastrowid
         con.execute("UPDATE invite SET used_at=? WHERE code=?", (now(), b.code))
-    _issue_session(response, mid)
+    _issue_session(request, response, mid)
     audit(b.name, "member", mid, "register")
     return {"id": mid}
 
@@ -764,9 +937,10 @@ class PwChange(BaseModel):
 def change_password(b: PwChange, request: Request):
     a = require(request)
     rows = q("SELECT pw_hash FROM member WHERE id=?", (a["id"],))
-    if rows[0]["pw_hash"] != pwh(b.old):
+    if not rows or not verify_pw(b.old, rows[0]["pw_hash"]):
         raise HTTPException(400, "今のパスワードが違います")
-    ins("UPDATE member SET pw_hash=? WHERE id=?", (pwh(b.new), a["id"]))
+    with db() as con:
+        con.execute("UPDATE member SET pw_hash=? WHERE id=?", (pwh(b.new), a["id"]))
     return {"ok": True}
 
 @app.post("/api/members/{mid}/disabled")

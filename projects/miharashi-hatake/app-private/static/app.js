@@ -314,12 +314,16 @@ async function initAuth(){
   const st=await fetch('/api/setup-state').then(r=>r.json());
   $('setup-form').hidden=!st.needs_admin_setup;
   $('login-form').hidden=st.needs_admin_setup;
+  const tf=$('setup-token-field'),ti=$('setup-form')?.setup_token,sb=$('setup-submit');
+  if(tf&&ti){tf.hidden=!st.requires_setup_token;ti.required=!!st.requires_setup_token}
+  if(sb)sb.disabled=!!st.setup_blocked;
+  if(st.setup_blocked)feedback($('login-feedback'),'環境変数 ADMIN_SETUP_TOKEN が未設定のため初回管理者登録は無効です。Vercelに設定して再デプロイしてください。',1);
   try{S.me=await api('me')}catch{S.me=null}
   if(S.me){showApp();return true}
   showLogin();return false}
 function bindAuth(){
   $('setup-form').onsubmit=async ev=>{ev.preventDefault();const f=ev.target;
-    try{await api('setup-admin',{body:{name:f.name.value,login_id:f.login_id.value,password:f.password.value}});location.reload()}
+    try{await api('setup-admin',{body:{name:f.name.value,login_id:f.login_id.value,password:f.password.value,setup_token:f.setup_token?.value||null}});location.reload()}
     catch(e){feedback($('login-feedback'),e.message,1)}};
   $('login-form').onsubmit=async ev=>{ev.preventDefault();const f=ev.target;
     try{await api('login',{body:{login_id:f.login_id.value,password:f.password.value}});location.reload()}
