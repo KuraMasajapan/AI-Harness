@@ -1,0 +1,15 @@
+{
+  "source": "final walk-forward fold; research only, not a recommendation",
+  "params": {
+    "crash_dd": -0.08,
+    "crash_vol_z": 0.8,
+    "crash_rsi": 35,
+    "crash_hold": 18,
+    "crash_tp": 0.1,
+    "crash_sl": 0.07,
+    "funding_z_extreme": 1.8,
+    "funding_hold": 24,
+    "leverage": 4.0,
+    "risk_fraction": 0.45
+  }
+}

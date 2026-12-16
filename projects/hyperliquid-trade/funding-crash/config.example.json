@@ -1,0 +1,13 @@
+{
+  "coins": ["BTC", "ETH", "SOL"],
+  "months": 12,
+  "initial_equity_usdc": 100.0,
+  "maker_fee": 0.0001,
+  "taker_fee": 0.00035,
+  "slippage_bps": 3.0,
+  "train_days": 60,
+  "test_days": 30,
+  "max_leverage": 6.0,
+  "risk_fraction": 0.45,
+  "maintenance_margin_fraction": 0.5
+}
