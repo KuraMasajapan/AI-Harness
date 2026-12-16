@@ -1,0 +1,30 @@
+{
+  "params": {
+    "lookback_hours": 168,
+    "rebalance_hours": 48,
+    "legs": 3,
+    "gross_leverage": 2.5,
+    "position_leverage": 3.0,
+    "taker_fee": 0.00035,
+    "slippage": 0.0005,
+    "liquidation_fee": 0.005,
+    "max_margin_usage": 0.8,
+    "min_order_notional": 5.0,
+    "min_hourly_dollar_volume": 20000.0
+  },
+  "metrics": {
+    "start_equity": 100.0,
+    "final_equity": 101.883214983435,
+    "total_return": 0.018832149834349998,
+    "annualized_return": 0.08012017564322305,
+    "sharpe": 0.5688222827148706,
+    "max_drawdown": -0.381363085966543,
+    "hours": 2123,
+    "fees_paid": 5.415606341558212,
+    "net_funding_paid": 1.4488058854777024,
+    "turnover_notional": 12479.861333,
+    "liquidations": 4.0,
+    "liquidation_loss_mark": 53.132015,
+    "started": 1.0
+  }
+}
