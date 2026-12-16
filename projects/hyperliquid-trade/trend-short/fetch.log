@@ -1,0 +1,13 @@
+window: 2026-02-09 .. 2026-12-16
+BTC: 5000 candles -> /home/ubuntu/repos/AI-Harness/projects/hyperliquid-trade/trend-short/data/BTC_1h.csv
+BTC: 7440 funding rows -> /home/ubuntu/repos/AI-Harness/projects/hyperliquid-trade/trend-short/data/BTC_funding.csv
+ETH: 5000 candles -> /home/ubuntu/repos/AI-Harness/projects/hyperliquid-trade/trend-short/data/ETH_1h.csv
+ETH: 7440 funding rows -> /home/ubuntu/repos/AI-Harness/projects/hyperliquid-trade/trend-short/data/ETH_funding.csv
+SOL: 5000 candles -> /home/ubuntu/repos/AI-Harness/projects/hyperliquid-trade/trend-short/data/SOL_1h.csv
+SOL: 7440 funding rows -> /home/ubuntu/repos/AI-Harness/projects/hyperliquid-trade/trend-short/data/SOL_funding.csv
+HYPE: 5000 candles -> /home/ubuntu/repos/AI-Harness/projects/hyperliquid-trade/trend-short/data/HYPE_1h.csv
+HYPE: 7440 funding rows -> /home/ubuntu/repos/AI-Harness/projects/hyperliquid-trade/trend-short/data/HYPE_funding.csv
+DOGE: 5000 candles -> /home/ubuntu/repos/AI-Harness/projects/hyperliquid-trade/trend-short/data/DOGE_1h.csv
+DOGE: 7440 funding rows -> /home/ubuntu/repos/AI-Harness/projects/hyperliquid-trade/trend-short/data/DOGE_funding.csv
+XRP: 5000 candles -> /home/ubuntu/repos/AI-Harness/projects/hyperliquid-trade/trend-short/data/XRP_1h.csv
+XRP: 7440 funding rows -> /home/ubuntu/repos/AI-Harness/projects/hyperliquid-trade/trend-short/data/XRP_funding.csv
