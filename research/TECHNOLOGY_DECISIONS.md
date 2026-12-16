@@ -161,3 +161,36 @@ developmentツリー、技術判断台帳、Airtable名称・URL、利用可能�
 Implementation: NOT IMPLEMENTED
 Installation: NONE
 保存は導入、課金、外部接続、Core/TRINITY変更を承認しない。
+
+## 2026-12-17 — 叠号（Multi-Agent Account Manager）
+
+投稿：https://x.com/jonnyhlkw/status/2133064583007101003
+GitHub：https://github.com/ldjx7/multi-agent-account-manager
+Release：https://github.com/ldjx7/multi-agent-account-manager/releases/tag/v0.9.0
+規約：https://openai.com/ja-JP/policies/terms-of-use/
+
+Source: Human-submitted
+一次評価：A++
+二次評価：A+
+Evidence: CONFIRMED（公開機能・部分的なコード検証）
+Dedup: UNCONFIRMED
+Decision: HOLD
+
+Tauri 2を使用したApache-2.0のマルチAI連携アプリ。Muse、ChatGPT Dot、Hark、Cue、小豆、外部API・CLIを統合し、グループチャット、タスク分担、結果統合、共有Markdownノート、PC遠隔操作、暗号化同期、双方向MCP連携を提供する。
+
+Weirで投稿本文を取得。公式README、Release v0.9.0、ファイルツリー、グループチャット制御、OAuth、Cookie処理、MCP、ブラウザ拡張権限、ビルド設定の関連コードを確認。実動作は未検証。
+
+Windows、macOS、Android、iOSに対応。iOSは17.0以上と自己署名が必要。公開コミュニティ版は無料。
+
+Muse・Mr.Dots間の連携、Crosswalkの代替研究、TRINITYのエージェント連携への応用価値が高い。
+
+非公開通信プロトコルへの依存、認証情報の取り扱い、未署名バイナリ、権限自動承認、ブラウザ拡張の広範なアクセス権限をリスクとして確認。公式配布版には非公開Pro拡張が含まれる可能性がある。悪意の明確な証拠は未発見だが、包括的な安全性監査は未実施。利用制限回避を目的とする運用は採用しない。
+
+developmentファイルツリー、技術判断台帳、GitHubコード検索、Airtable名称・URL検索を実施。同一保存記録は検索範囲内で未発見。既存Crosswalk Proposalとの機能重複を確認。全本文・未保存ドラフトの網羅照合および2026-10-13評価方針原文の確認は未完了。
+
+公開版の認証処理、通信先、依存関係、安全性およびサービス利用規約との整合性を確認できた段階で再評価する。初回は実アカウントを接続しない静的コード調査を優先する。
+
+Implementation: NOT IMPLEMENTED
+Installation: NONE
+
+保存は導入・アカウント接続・課金・インストール・Core/TRINITY変更を承認するものではない。
