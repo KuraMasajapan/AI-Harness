@@ -7,3 +7,8 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1797438557,dynamic_grid,open,DOGE,1,1051.34571,0.042802,0.0158,grid lower band long
 1797438557,pairs_soleth,open,SOL,-1,0.84119,53.495642,0.0158,pair z=2.1
 1797438557,pairs_soleth,open,ETH,1,0.034296,1312.111395,0.0158,pair hedge
+1797462822,xsec_rotation,close,BTC,-1,0.001055,43949.401289,0.0162,rotation pnl=-1.37
+1797462822,xsec_rotation,open,DOGE,-1,1016.878787,0.043961,0.0156,mom laggard -8.06%
+1797462822,funding_carry,open,MEME,1,136142.646464,0.000331,0.0158,carry long f=-0.00087
+1797462822,funding_carry,close,PNUT,1,4364.257391,0.010349,0.0158,carry edge gone pnl=+0.15
+1797462822,btc_alt_leadlag,close,ETH,-1,0.068605,1355.33594,0.0325,lag closed pnl=-3.02
