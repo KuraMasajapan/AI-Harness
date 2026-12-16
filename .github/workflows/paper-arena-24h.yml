@@ -1,0 +1,62 @@
+name: paper-arena-24h
+
+# Runs the multi-strategy paper-trading arena around the clock.
+# State (positions, CSV trade ledger, markdown leaderboard) persists on the
+# `paper-arena-state` orphan branch — never on main/development.
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # every 15 min, 24h+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-arena
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: development
+
+      - name: Prepare state dir from paper-arena-state branch
+        run: |
+          mkdir -p /tmp/arena-state
+          cd /tmp/arena-state
+          git init -q
+          git remote add origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          if git fetch -q origin paper-arena-state 2>/dev/null; then
+            git checkout -q FETCH_HEAD
+            git checkout -q -b paper-arena-state
+          else
+            git checkout -q --orphan paper-arena-state
+            echo "fresh state branch"
+          fi
+          git config user.name "paper-arena-bot"
+          git config user.email "paper-arena@users.noreply.github.com"
+
+      - name: Run one arena tick
+        run: |
+          cd projects/paper-arena
+          python3 run_arena.py --once --state-dir /tmp/arena-state
+
+      - name: Commit and push state
+        run: |
+          cd /tmp/arena-state
+          git add -A
+          git commit -q -m "tick $(date -u +%Y-%m-%dT%H:%MZ)" || echo "nothing to commit"
+          git push -q origin paper-arena-state:paper-arena-state
+
+      - name: Upload artifacts (trade ledger + leaderboard)
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paper-arena-state
+          path: /tmp/arena-state
+          retention-days: 30
