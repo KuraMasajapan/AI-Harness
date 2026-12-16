@@ -1,0 +1,46 @@
+name: copy-trade paper 24h
+
+on:
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: Hours to run
+        required: false
+        default: '24'
+  schedule:
+    - cron: '17 * * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  paper-copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1430
+    steps:
+      - uses: actions/checkout@v4
+      - name: discover candidates
+        run: python3 projects/copy-trade-lab/discover.py --limit 10 --out projects/copy-trade-lab/data/candidates.json
+      - name: run paper copy
+        run: |
+          mapfile -t ADDRESSES < <(python3 - <<'PY'
+          import json
+          p=json.load(open('projects/copy-trade-lab/data/candidates.json'))
+          print('\n'.join(x['address'] for x in p['candidates'][:5]))
+          PY
+          )
+          python3 projects/copy-trade-lab/paper_copy.py "${ADDRESSES[@]}" \
+            --hours "${{ inputs.hours || '24' }}" \
+            --out projects/copy-trade-lab/data/paper_copy.csv
+      - name: upload audit log
+        uses: actions/upload-artifact@v4
+        with:
+          name: copy-trade-paper-${{ github.run_id }}
+          path: projects/copy-trade-lab/data/
+      - name: commit audit artifacts
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add projects/copy-trade-lab/data
+          git diff --cached --quiet || git commit -m 'Update copy-trade paper audit artifacts'
+          git push
