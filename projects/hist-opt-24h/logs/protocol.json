@@ -1,0 +1,11 @@
+{
+  "block_hours": 600,
+  "train_windows": 2,
+  "min_train_trades": 40,
+  "min_exploratory_oos_trades": 75,
+  "config_count": 520,
+  "evaluated_windows": 7,
+  "reserved_hours": 600,
+  "holdout_start_ms": 1795273200000,
+  "end_ms_exclusive": 1797433200000
+}
