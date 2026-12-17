@@ -1,0 +1,96 @@
+{
+  "source": "https://api.hyperliquid.xyz/info",
+  "start_ms": 1795262400000,
+  "end_ms_exclusive": 1797433200000,
+  "reserve_start_ms": 1795273200000,
+  "assets": {
+    "BTC": {
+      "max_leverage_at_capture": 40,
+      "margin_table_id_at_capture": 56
+    },
+    "ETH": {
+      "max_leverage_at_capture": 25,
+      "margin_table_id_at_capture": 55
+    },
+    "SOL": {
+      "max_leverage_at_capture": 20,
+      "margin_table_id_at_capture": 54
+    },
+    "HYPE": {
+      "max_leverage_at_capture": 10,
+      "margin_table_id_at_capture": 52
+    },
+    "DOGE": {
+      "max_leverage_at_capture": 10,
+      "margin_table_id_at_capture": 52
+    },
+    "XRP": {
+      "max_leverage_at_capture": 20,
+      "margin_table_id_at_capture": 53
+    },
+    "AVAX": {
+      "max_leverage_at_capture": 10,
+      "margin_table_id_at_capture": 52
+    },
+    "LINK": {
+      "max_leverage_at_capture": 10,
+      "margin_table_id_at_capture": 52
+    },
+    "ADA": {
+      "max_leverage_at_capture": 10,
+      "margin_table_id_at_capture": 52
+    },
+    "BNB": {
+      "max_leverage_at_capture": 10,
+      "margin_table_id_at_capture": 51
+    },
+    "SUI": {
+      "max_leverage_at_capture": 10,
+      "margin_table_id_at_capture": 52
+    },
+    "LTC": {
+      "max_leverage_at_capture": 10,
+      "margin_table_id_at_capture": 52
+    }
+  },
+  "sources": {
+    "core_hourly_archive": {
+      "candles_1h.csv.gz": {
+        "rows": 38400,
+        "sha256": "626c5edccb403e102fd427339702f347c08a5fab8f13df163570c6bfff03b05e"
+      },
+      "funding_1h.csv.gz": {
+        "rows": 38400,
+        "sha256": "15155daa465bea80b97269b0b7cf5615d272c7b040c95f228e01432ef0b4b723"
+      }
+    },
+    "extra_pre_boundary_archive": {
+      "candles_1h.csv.gz": {
+        "rows": 16800,
+        "sha256": "540290a72daf4b33348a105d8a51032b0fc64e368e57ca7bcaef488437f408e3"
+      },
+      "funding_1h.csv.gz": {
+        "rows": 16800,
+        "sha256": "fb93814666beaec46595d4adceda140621227783ce41c2c7a88b5cd050b05b3b"
+      }
+    },
+    "public_missing_assets": [
+      "ADA",
+      "BNB",
+      "SUI",
+      "LTC"
+    ],
+    "public_start_ms": 1795273200000,
+    "public_end_ms_exclusive": 1797433200000
+  },
+  "files": {
+    "candles_1h.csv.gz": {
+      "sha256": "de91496f07ecc5b787d526a589264e3523184b953889da31f18b931d0ba70ee6",
+      "rows": 7236
+    },
+    "funding_1h.csv.gz": {
+      "sha256": "597e57fae33e59eb9ed3ff9aff275b325be9d738d59a1734c47617e0a0b1679c",
+      "rows": 7236
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "preregistration_commit": "c72198d7dc0904105662cc1f1ff26a385c8a80ab",
+  "preregistration_sha256": "bc73ba089a11aac779eda3bd79c903d2b44a1fe9c9cbeea503e6ac9bba1feb4d",
+  "config_sha256": "93d4b1818ac9e328a5b3a485dcc593eaab96667fcdeb7d3a8b973b32de67de8c",
+  "input_manifest_sha256": "cbb15920c1b3a048d678e2f2b60d3b79379504dbff8cfa29b5a30de35b2aa0e8",
+  "start_ms": 1795273200000,
+  "end_ms_exclusive": 1797433200000,
+  "scored_hours": 600,
+  "evaluation_bars": 151
+}
