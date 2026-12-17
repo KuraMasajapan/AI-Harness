@@ -66,16 +66,22 @@ class Rules:
             valid &= np.isfinite(beta) & (beta > 0)
         ids = np.flatnonzero(valid)
         if len(ids) < 2:
-            return None, {}
+            return None, dict(rejection="insufficient_eligible_assets", eligible_assets=len(ids))
         a, b = np.meshgrid(ids, ids, indexing="ij")
         long = beta[b]/(beta[a]+beta[b]) if cfg["hedge"] == "beta" else np.full(a.shape, 0.5)
         projected = (rates[b]*(1-long)-rates[a]*long)*24*d
         cost = long*self.cost[a]+(1-long)*self.cost[b]
-        edge = np.where((a != b) & (long >= 0.25) & (long <= 0.75) &
-                        (projected >= cfg["multiple"]*cost), projected-cost, -np.inf)
+        hedgeable = (a != b) & (long >= 0.25) & (long <= 0.75)
+        edge = np.where(hedgeable & (projected >= cfg["multiple"]*cost), projected-cost, -np.inf)
         row, col = np.unravel_index(edge.argmax(), edge.shape)
         if not np.isfinite(edge[row, col]):
-            return None, {}
+            if not hedgeable.any():
+                return None, dict(rejection="no_hedgeable_pair")
+            row, col = np.unravel_index(np.where(hedgeable, projected/cost, -np.inf).argmax(), edge.shape)
+            pair = [self.assets[a[row, col]], self.assets[b[row, col]]]
+            return None, dict(rejection="projected_funding_below_cost_gate", closest_pair=pair,
+                              projected_funding=projected[row, col], roundtrip_cost=cost[row, col],
+                              entry_multiple=cfg["multiple"])
         pair, w = np.array([a[row, col], b[row, col]]), np.array([long[row, col], long[row, col]-1])
         _, _, detail = self.carry_values(j, cfg, pair, w)
         detail.update(hedge=cfg["hedge"], entry_btc_betas=dict(zip((self.assets[k] for k in pair), beta[pair])))
