@@ -13,7 +13,7 @@ FAMILIES = ("session_short", "relative_long", "relative_short", "relative_ls", "
 TIMEFRAMES = (4, 12, 24)
 
 
-def research_market(data, holdout_start):
+def research_market(data, holdout_start, *, volume=False):
     original = json.loads((data / "manifest.json").read_text())
     start, end = original["start_ms"], original["end_ms_exclusive"]
     if not start < holdout_start < end or (holdout_start - start) % HOUR or end - holdout_start != 600 * HOUR:
@@ -28,7 +28,7 @@ def research_market(data, holdout_start):
     if candles["t"].max() >= holdout_start or funding["t"].max() >= holdout_start:
         raise ValueError("Snapshot order would expose reserved rows.")
     validate(candles, funding, dict(original, end_ms_exclusive=holdout_start, hours=hours))
-    market = {key: candles.pivot(index="t", columns="s", values=key)[assets] for key in "ohlc"}
+    market = {key: candles.pivot(index="t", columns="s", values=key)[assets] for key in ("ohlcv" if volume else "ohlc")}
     market["funding"] = funding.pivot(index="t", columns="coin", values="fundingRate")[assets]
     published = funding.pivot(index="t", columns="coin", values="time")[assets]
     market["known"] = market["funding"].shift().where(published.shift().lt(published.index, axis=0))

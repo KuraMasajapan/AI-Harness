@@ -1,0 +1,34 @@
+{
+  "source": "https://api.hyperliquid.xyz/info",
+  "start_ms": 1780153200000,
+  "end_ms_exclusive": 1795273200000,
+  "hours": 4200,
+  "assets": {
+    "ADA": {
+      "max_leverage_at_capture": 10,
+      "margin_table_id_at_capture": 52
+    },
+    "BNB": {
+      "max_leverage_at_capture": 10,
+      "margin_table_id_at_capture": 51
+    },
+    "SUI": {
+      "max_leverage_at_capture": 10,
+      "margin_table_id_at_capture": 52
+    },
+    "LTC": {
+      "max_leverage_at_capture": 10,
+      "margin_table_id_at_capture": 52
+    }
+  },
+  "files": {
+    "candles_1h.csv.gz": {
+      "rows": 16800,
+      "sha256": "540290a72daf4b33348a105d8a51032b0fc64e368e57ca7bcaef488437f408e3"
+    },
+    "funding_1h.csv.gz": {
+      "rows": 16800,
+      "sha256": "fb93814666beaec46595d4adceda140621227783ce41c2c7a88b5cd050b05b3b"
+    }
+  }
+}
