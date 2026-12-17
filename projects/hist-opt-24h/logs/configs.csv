@@ -1,0 +1,521 @@
+config_id,family,variant,side,leverage,tp,sl,max_bars,long_rule,short_rule,indicators
+breakout/24h/long/1x/12h,breakout,24h,long,1,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/long/1x/36h,breakout,24h,long,1,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/long/2x/12h,breakout,24h,long,2,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/long/2x/36h,breakout,24h,long,2,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/long/3x/12h,breakout,24h,long,3,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/long/3x/36h,breakout,24h,long,3,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/long/4x/12h,breakout,24h,long,4,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/long/4x/36h,breakout,24h,long,4,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/long/5x/12h,breakout,24h,long,5,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/long/5x/36h,breakout,24h,long,5,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/short/1x/12h,breakout,24h,short,1,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/short/1x/36h,breakout,24h,short,1,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/short/2x/12h,breakout,24h,short,2,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/short/2x/36h,breakout,24h,short,2,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/short/3x/12h,breakout,24h,short,3,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/short/3x/36h,breakout,24h,short,3,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/short/4x/12h,breakout,24h,short,4,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/short/4x/36h,breakout,24h,short,4,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/short/5x/12h,breakout,24h,short,5,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/short/5x/36h,breakout,24h,short,5,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/both/1x/12h,breakout,24h,both,1,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/both/1x/36h,breakout,24h,both,1,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/both/2x/12h,breakout,24h,both,2,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/both/2x/36h,breakout,24h,both,2,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/both/3x/12h,breakout,24h,both,3,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/both/3x/36h,breakout,24h,both,3,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/both/4x/12h,breakout,24h,both,4,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/both/4x/36h,breakout,24h,both,4,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/both/5x/12h,breakout,24h,both,5,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/24h/both/5x/36h,breakout,24h,both,5,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/long/1x/12h,breakout,72h,long,1,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/long/1x/36h,breakout,72h,long,1,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/long/2x/12h,breakout,72h,long,2,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/long/2x/36h,breakout,72h,long,2,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/long/3x/12h,breakout,72h,long,3,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/long/3x/36h,breakout,72h,long,3,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/long/4x/12h,breakout,72h,long,4,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/long/4x/36h,breakout,72h,long,4,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/long/5x/12h,breakout,72h,long,5,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/long/5x/36h,breakout,72h,long,5,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/short/1x/12h,breakout,72h,short,1,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/short/1x/36h,breakout,72h,short,1,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/short/2x/12h,breakout,72h,short,2,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/short/2x/36h,breakout,72h,short,2,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/short/3x/12h,breakout,72h,short,3,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/short/3x/36h,breakout,72h,short,3,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/short/4x/12h,breakout,72h,short,4,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/short/4x/36h,breakout,72h,short,4,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/short/5x/12h,breakout,72h,short,5,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/short/5x/36h,breakout,72h,short,5,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/both/1x/12h,breakout,72h,both,1,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/both/1x/36h,breakout,72h,both,1,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/both/2x/12h,breakout,72h,both,2,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/both/2x/36h,breakout,72h,both,2,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/both/3x/12h,breakout,72h,both,3,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/both/3x/36h,breakout,72h,both,3,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/both/4x/12h,breakout,72h,both,4,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/both/4x/36h,breakout,72h,both,4,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/both/5x/12h,breakout,72h,both,5,0.009,0.016,12,close > prior high,close < prior low,"close,upper,lower"
+breakout/72h/both/5x/36h,breakout,72h,both,5,0.023,0.014,36,close > prior high,close < prior low,"close,upper,lower"
+ma_cross/8h_32h/long/1x/12h,ma_cross,8h_32h,long,1,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/long/1x/36h,ma_cross,8h_32h,long,1,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/long/2x/12h,ma_cross,8h_32h,long,2,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/long/2x/36h,ma_cross,8h_32h,long,2,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/long/3x/12h,ma_cross,8h_32h,long,3,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/long/3x/36h,ma_cross,8h_32h,long,3,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/long/4x/12h,ma_cross,8h_32h,long,4,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/long/4x/36h,ma_cross,8h_32h,long,4,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/long/5x/12h,ma_cross,8h_32h,long,5,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/long/5x/36h,ma_cross,8h_32h,long,5,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/short/1x/12h,ma_cross,8h_32h,short,1,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/short/1x/36h,ma_cross,8h_32h,short,1,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/short/2x/12h,ma_cross,8h_32h,short,2,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/short/2x/36h,ma_cross,8h_32h,short,2,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/short/3x/12h,ma_cross,8h_32h,short,3,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/short/3x/36h,ma_cross,8h_32h,short,3,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/short/4x/12h,ma_cross,8h_32h,short,4,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/short/4x/36h,ma_cross,8h_32h,short,4,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/short/5x/12h,ma_cross,8h_32h,short,5,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/short/5x/36h,ma_cross,8h_32h,short,5,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/both/1x/12h,ma_cross,8h_32h,both,1,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/both/1x/36h,ma_cross,8h_32h,both,1,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/both/2x/12h,ma_cross,8h_32h,both,2,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/both/2x/36h,ma_cross,8h_32h,both,2,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/both/3x/12h,ma_cross,8h_32h,both,3,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/both/3x/36h,ma_cross,8h_32h,both,3,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/both/4x/12h,ma_cross,8h_32h,both,4,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/both/4x/36h,ma_cross,8h_32h,both,4,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/both/5x/12h,ma_cross,8h_32h,both,5,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/8h_32h/both/5x/36h,ma_cross,8h_32h,both,5,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/long/1x/12h,ma_cross,24h_96h,long,1,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/long/1x/36h,ma_cross,24h_96h,long,1,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/long/2x/12h,ma_cross,24h_96h,long,2,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/long/2x/36h,ma_cross,24h_96h,long,2,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/long/3x/12h,ma_cross,24h_96h,long,3,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/long/3x/36h,ma_cross,24h_96h,long,3,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/long/4x/12h,ma_cross,24h_96h,long,4,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/long/4x/36h,ma_cross,24h_96h,long,4,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/long/5x/12h,ma_cross,24h_96h,long,5,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/long/5x/36h,ma_cross,24h_96h,long,5,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/short/1x/12h,ma_cross,24h_96h,short,1,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/short/1x/36h,ma_cross,24h_96h,short,1,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/short/2x/12h,ma_cross,24h_96h,short,2,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/short/2x/36h,ma_cross,24h_96h,short,2,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/short/3x/12h,ma_cross,24h_96h,short,3,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/short/3x/36h,ma_cross,24h_96h,short,3,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/short/4x/12h,ma_cross,24h_96h,short,4,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/short/4x/36h,ma_cross,24h_96h,short,4,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/short/5x/12h,ma_cross,24h_96h,short,5,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/short/5x/36h,ma_cross,24h_96h,short,5,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/both/1x/12h,ma_cross,24h_96h,both,1,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/both/1x/36h,ma_cross,24h_96h,both,1,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/both/2x/12h,ma_cross,24h_96h,both,2,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/both/2x/36h,ma_cross,24h_96h,both,2,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/both/3x/12h,ma_cross,24h_96h,both,3,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/both/3x/36h,ma_cross,24h_96h,both,3,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/both/4x/12h,ma_cross,24h_96h,both,4,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/both/4x/36h,ma_cross,24h_96h,both,4,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/both/5x/12h,ma_cross,24h_96h,both,5,0.009,0.016,12,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+ma_cross/24h_96h/both/5x/36h,ma_cross,24h_96h,both,5,0.023,0.014,36,fast crosses above slow,fast crosses below slow,"fast,slow,prior_fast,prior_slow"
+rsi_fade/14h_30/long/1x/12h,rsi_fade,14h_30,long,1,0.009,0.016,12,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/long/1x/36h,rsi_fade,14h_30,long,1,0.023,0.014,36,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/long/2x/12h,rsi_fade,14h_30,long,2,0.009,0.016,12,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/long/2x/36h,rsi_fade,14h_30,long,2,0.023,0.014,36,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/long/3x/12h,rsi_fade,14h_30,long,3,0.009,0.016,12,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/long/3x/36h,rsi_fade,14h_30,long,3,0.023,0.014,36,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/long/4x/12h,rsi_fade,14h_30,long,4,0.009,0.016,12,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/long/4x/36h,rsi_fade,14h_30,long,4,0.023,0.014,36,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/long/5x/12h,rsi_fade,14h_30,long,5,0.009,0.016,12,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/long/5x/36h,rsi_fade,14h_30,long,5,0.023,0.014,36,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/short/1x/12h,rsi_fade,14h_30,short,1,0.009,0.016,12,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/short/1x/36h,rsi_fade,14h_30,short,1,0.023,0.014,36,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/short/2x/12h,rsi_fade,14h_30,short,2,0.009,0.016,12,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/short/2x/36h,rsi_fade,14h_30,short,2,0.023,0.014,36,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/short/3x/12h,rsi_fade,14h_30,short,3,0.009,0.016,12,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/short/3x/36h,rsi_fade,14h_30,short,3,0.023,0.014,36,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/short/4x/12h,rsi_fade,14h_30,short,4,0.009,0.016,12,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/short/4x/36h,rsi_fade,14h_30,short,4,0.023,0.014,36,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/short/5x/12h,rsi_fade,14h_30,short,5,0.009,0.016,12,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/short/5x/36h,rsi_fade,14h_30,short,5,0.023,0.014,36,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/both/1x/12h,rsi_fade,14h_30,both,1,0.009,0.016,12,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/both/1x/36h,rsi_fade,14h_30,both,1,0.023,0.014,36,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/both/2x/12h,rsi_fade,14h_30,both,2,0.009,0.016,12,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/both/2x/36h,rsi_fade,14h_30,both,2,0.023,0.014,36,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/both/3x/12h,rsi_fade,14h_30,both,3,0.009,0.016,12,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/both/3x/36h,rsi_fade,14h_30,both,3,0.023,0.014,36,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/both/4x/12h,rsi_fade,14h_30,both,4,0.009,0.016,12,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/both/4x/36h,rsi_fade,14h_30,both,4,0.023,0.014,36,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/both/5x/12h,rsi_fade,14h_30,both,5,0.009,0.016,12,RSI < 30,RSI > 70,rsi
+rsi_fade/14h_30/both/5x/36h,rsi_fade,14h_30,both,5,0.023,0.014,36,RSI < 30,RSI > 70,rsi
+rsi_fade/24h_25/long/1x/12h,rsi_fade,24h_25,long,1,0.009,0.016,12,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/long/1x/36h,rsi_fade,24h_25,long,1,0.023,0.014,36,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/long/2x/12h,rsi_fade,24h_25,long,2,0.009,0.016,12,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/long/2x/36h,rsi_fade,24h_25,long,2,0.023,0.014,36,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/long/3x/12h,rsi_fade,24h_25,long,3,0.009,0.016,12,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/long/3x/36h,rsi_fade,24h_25,long,3,0.023,0.014,36,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/long/4x/12h,rsi_fade,24h_25,long,4,0.009,0.016,12,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/long/4x/36h,rsi_fade,24h_25,long,4,0.023,0.014,36,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/long/5x/12h,rsi_fade,24h_25,long,5,0.009,0.016,12,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/long/5x/36h,rsi_fade,24h_25,long,5,0.023,0.014,36,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/short/1x/12h,rsi_fade,24h_25,short,1,0.009,0.016,12,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/short/1x/36h,rsi_fade,24h_25,short,1,0.023,0.014,36,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/short/2x/12h,rsi_fade,24h_25,short,2,0.009,0.016,12,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/short/2x/36h,rsi_fade,24h_25,short,2,0.023,0.014,36,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/short/3x/12h,rsi_fade,24h_25,short,3,0.009,0.016,12,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/short/3x/36h,rsi_fade,24h_25,short,3,0.023,0.014,36,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/short/4x/12h,rsi_fade,24h_25,short,4,0.009,0.016,12,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/short/4x/36h,rsi_fade,24h_25,short,4,0.023,0.014,36,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/short/5x/12h,rsi_fade,24h_25,short,5,0.009,0.016,12,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/short/5x/36h,rsi_fade,24h_25,short,5,0.023,0.014,36,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/both/1x/12h,rsi_fade,24h_25,both,1,0.009,0.016,12,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/both/1x/36h,rsi_fade,24h_25,both,1,0.023,0.014,36,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/both/2x/12h,rsi_fade,24h_25,both,2,0.009,0.016,12,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/both/2x/36h,rsi_fade,24h_25,both,2,0.023,0.014,36,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/both/3x/12h,rsi_fade,24h_25,both,3,0.009,0.016,12,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/both/3x/36h,rsi_fade,24h_25,both,3,0.023,0.014,36,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/both/4x/12h,rsi_fade,24h_25,both,4,0.009,0.016,12,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/both/4x/36h,rsi_fade,24h_25,both,4,0.023,0.014,36,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/both/5x/12h,rsi_fade,24h_25,both,5,0.009,0.016,12,RSI < 25,RSI > 75,rsi
+rsi_fade/24h_25/both/5x/36h,rsi_fade,24h_25,both,5,0.023,0.014,36,RSI < 25,RSI > 75,rsi
+band_fade/24h_2z/long/1x/12h,band_fade,24h_2z,long,1,0.009,0.016,12,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/long/1x/36h,band_fade,24h_2z,long,1,0.023,0.014,36,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/long/2x/12h,band_fade,24h_2z,long,2,0.009,0.016,12,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/long/2x/36h,band_fade,24h_2z,long,2,0.023,0.014,36,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/long/3x/12h,band_fade,24h_2z,long,3,0.009,0.016,12,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/long/3x/36h,band_fade,24h_2z,long,3,0.023,0.014,36,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/long/4x/12h,band_fade,24h_2z,long,4,0.009,0.016,12,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/long/4x/36h,band_fade,24h_2z,long,4,0.023,0.014,36,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/long/5x/12h,band_fade,24h_2z,long,5,0.009,0.016,12,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/long/5x/36h,band_fade,24h_2z,long,5,0.023,0.014,36,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/short/1x/12h,band_fade,24h_2z,short,1,0.009,0.016,12,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/short/1x/36h,band_fade,24h_2z,short,1,0.023,0.014,36,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/short/2x/12h,band_fade,24h_2z,short,2,0.009,0.016,12,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/short/2x/36h,band_fade,24h_2z,short,2,0.023,0.014,36,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/short/3x/12h,band_fade,24h_2z,short,3,0.009,0.016,12,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/short/3x/36h,band_fade,24h_2z,short,3,0.023,0.014,36,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/short/4x/12h,band_fade,24h_2z,short,4,0.009,0.016,12,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/short/4x/36h,band_fade,24h_2z,short,4,0.023,0.014,36,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/short/5x/12h,band_fade,24h_2z,short,5,0.009,0.016,12,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/short/5x/36h,band_fade,24h_2z,short,5,0.023,0.014,36,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/both/1x/12h,band_fade,24h_2z,both,1,0.009,0.016,12,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/both/1x/36h,band_fade,24h_2z,both,1,0.023,0.014,36,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/both/2x/12h,band_fade,24h_2z,both,2,0.009,0.016,12,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/both/2x/36h,band_fade,24h_2z,both,2,0.023,0.014,36,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/both/3x/12h,band_fade,24h_2z,both,3,0.009,0.016,12,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/both/3x/36h,band_fade,24h_2z,both,3,0.023,0.014,36,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/both/4x/12h,band_fade,24h_2z,both,4,0.009,0.016,12,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/both/4x/36h,band_fade,24h_2z,both,4,0.023,0.014,36,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/both/5x/12h,band_fade,24h_2z,both,5,0.009,0.016,12,z < -2,z > 2,"z,mean,std"
+band_fade/24h_2z/both/5x/36h,band_fade,24h_2z,both,5,0.023,0.014,36,z < -2,z > 2,"z,mean,std"
+band_fade/72h_2.5z/long/1x/12h,band_fade,72h_2.5z,long,1,0.009,0.016,12,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/long/1x/36h,band_fade,72h_2.5z,long,1,0.023,0.014,36,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/long/2x/12h,band_fade,72h_2.5z,long,2,0.009,0.016,12,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/long/2x/36h,band_fade,72h_2.5z,long,2,0.023,0.014,36,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/long/3x/12h,band_fade,72h_2.5z,long,3,0.009,0.016,12,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/long/3x/36h,band_fade,72h_2.5z,long,3,0.023,0.014,36,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/long/4x/12h,band_fade,72h_2.5z,long,4,0.009,0.016,12,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/long/4x/36h,band_fade,72h_2.5z,long,4,0.023,0.014,36,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/long/5x/12h,band_fade,72h_2.5z,long,5,0.009,0.016,12,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/long/5x/36h,band_fade,72h_2.5z,long,5,0.023,0.014,36,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/short/1x/12h,band_fade,72h_2.5z,short,1,0.009,0.016,12,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/short/1x/36h,band_fade,72h_2.5z,short,1,0.023,0.014,36,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/short/2x/12h,band_fade,72h_2.5z,short,2,0.009,0.016,12,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/short/2x/36h,band_fade,72h_2.5z,short,2,0.023,0.014,36,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/short/3x/12h,band_fade,72h_2.5z,short,3,0.009,0.016,12,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/short/3x/36h,band_fade,72h_2.5z,short,3,0.023,0.014,36,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/short/4x/12h,band_fade,72h_2.5z,short,4,0.009,0.016,12,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/short/4x/36h,band_fade,72h_2.5z,short,4,0.023,0.014,36,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/short/5x/12h,band_fade,72h_2.5z,short,5,0.009,0.016,12,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/short/5x/36h,band_fade,72h_2.5z,short,5,0.023,0.014,36,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/both/1x/12h,band_fade,72h_2.5z,both,1,0.009,0.016,12,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/both/1x/36h,band_fade,72h_2.5z,both,1,0.023,0.014,36,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/both/2x/12h,band_fade,72h_2.5z,both,2,0.009,0.016,12,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/both/2x/36h,band_fade,72h_2.5z,both,2,0.023,0.014,36,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/both/3x/12h,band_fade,72h_2.5z,both,3,0.009,0.016,12,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/both/3x/36h,band_fade,72h_2.5z,both,3,0.023,0.014,36,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/both/4x/12h,band_fade,72h_2.5z,both,4,0.009,0.016,12,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/both/4x/36h,band_fade,72h_2.5z,both,4,0.023,0.014,36,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/both/5x/12h,band_fade,72h_2.5z,both,5,0.009,0.016,12,z < -2.5,z > 2.5,"z,mean,std"
+band_fade/72h_2.5z/both/5x/36h,band_fade,72h_2.5z,both,5,0.023,0.014,36,z < -2.5,z > 2.5,"z,mean,std"
+funding_fade/5e-05/long/1x/12h,funding_fade,5e-05,long,1,0.009,0.016,12,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/long/1x/36h,funding_fade,5e-05,long,1,0.023,0.014,36,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/long/2x/12h,funding_fade,5e-05,long,2,0.009,0.016,12,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/long/2x/36h,funding_fade,5e-05,long,2,0.023,0.014,36,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/long/3x/12h,funding_fade,5e-05,long,3,0.009,0.016,12,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/long/3x/36h,funding_fade,5e-05,long,3,0.023,0.014,36,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/long/4x/12h,funding_fade,5e-05,long,4,0.009,0.016,12,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/long/4x/36h,funding_fade,5e-05,long,4,0.023,0.014,36,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/long/5x/12h,funding_fade,5e-05,long,5,0.009,0.016,12,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/long/5x/36h,funding_fade,5e-05,long,5,0.023,0.014,36,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/short/1x/12h,funding_fade,5e-05,short,1,0.009,0.016,12,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/short/1x/36h,funding_fade,5e-05,short,1,0.023,0.014,36,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/short/2x/12h,funding_fade,5e-05,short,2,0.009,0.016,12,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/short/2x/36h,funding_fade,5e-05,short,2,0.023,0.014,36,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/short/3x/12h,funding_fade,5e-05,short,3,0.009,0.016,12,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/short/3x/36h,funding_fade,5e-05,short,3,0.023,0.014,36,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/short/4x/12h,funding_fade,5e-05,short,4,0.009,0.016,12,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/short/4x/36h,funding_fade,5e-05,short,4,0.023,0.014,36,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/short/5x/12h,funding_fade,5e-05,short,5,0.009,0.016,12,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/short/5x/36h,funding_fade,5e-05,short,5,0.023,0.014,36,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/both/1x/12h,funding_fade,5e-05,both,1,0.009,0.016,12,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/both/1x/36h,funding_fade,5e-05,both,1,0.023,0.014,36,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/both/2x/12h,funding_fade,5e-05,both,2,0.009,0.016,12,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/both/2x/36h,funding_fade,5e-05,both,2,0.023,0.014,36,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/both/3x/12h,funding_fade,5e-05,both,3,0.009,0.016,12,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/both/3x/36h,funding_fade,5e-05,both,3,0.023,0.014,36,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/both/4x/12h,funding_fade,5e-05,both,4,0.009,0.016,12,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/both/4x/36h,funding_fade,5e-05,both,4,0.023,0.014,36,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/both/5x/12h,funding_fade,5e-05,both,5,0.009,0.016,12,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_fade/5e-05/both/5x/36h,funding_fade,5e-05,both,5,0.023,0.014,36,known rate < -5e-05,known rate > 5e-05,settled_rate
+funding_follow/5e-05/long/1x/12h,funding_follow,5e-05,long,1,0.009,0.016,12,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/long/1x/36h,funding_follow,5e-05,long,1,0.023,0.014,36,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/long/2x/12h,funding_follow,5e-05,long,2,0.009,0.016,12,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/long/2x/36h,funding_follow,5e-05,long,2,0.023,0.014,36,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/long/3x/12h,funding_follow,5e-05,long,3,0.009,0.016,12,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/long/3x/36h,funding_follow,5e-05,long,3,0.023,0.014,36,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/long/4x/12h,funding_follow,5e-05,long,4,0.009,0.016,12,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/long/4x/36h,funding_follow,5e-05,long,4,0.023,0.014,36,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/long/5x/12h,funding_follow,5e-05,long,5,0.009,0.016,12,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/long/5x/36h,funding_follow,5e-05,long,5,0.023,0.014,36,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/short/1x/12h,funding_follow,5e-05,short,1,0.009,0.016,12,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/short/1x/36h,funding_follow,5e-05,short,1,0.023,0.014,36,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/short/2x/12h,funding_follow,5e-05,short,2,0.009,0.016,12,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/short/2x/36h,funding_follow,5e-05,short,2,0.023,0.014,36,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/short/3x/12h,funding_follow,5e-05,short,3,0.009,0.016,12,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/short/3x/36h,funding_follow,5e-05,short,3,0.023,0.014,36,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/short/4x/12h,funding_follow,5e-05,short,4,0.009,0.016,12,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/short/4x/36h,funding_follow,5e-05,short,4,0.023,0.014,36,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/short/5x/12h,funding_follow,5e-05,short,5,0.009,0.016,12,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/short/5x/36h,funding_follow,5e-05,short,5,0.023,0.014,36,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/both/1x/12h,funding_follow,5e-05,both,1,0.009,0.016,12,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/both/1x/36h,funding_follow,5e-05,both,1,0.023,0.014,36,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/both/2x/12h,funding_follow,5e-05,both,2,0.009,0.016,12,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/both/2x/36h,funding_follow,5e-05,both,2,0.023,0.014,36,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/both/3x/12h,funding_follow,5e-05,both,3,0.009,0.016,12,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/both/3x/36h,funding_follow,5e-05,both,3,0.023,0.014,36,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/both/4x/12h,funding_follow,5e-05,both,4,0.009,0.016,12,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/both/4x/36h,funding_follow,5e-05,both,4,0.023,0.014,36,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/both/5x/12h,funding_follow,5e-05,both,5,0.009,0.016,12,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_follow/5e-05/both/5x/36h,funding_follow,5e-05,both,5,0.023,0.014,36,known rate > 5e-05,known rate < -5e-05,settled_rate
+funding_fade/0.00015/long/1x/12h,funding_fade,0.00015,long,1,0.009,0.016,12,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/long/1x/36h,funding_fade,0.00015,long,1,0.023,0.014,36,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/long/2x/12h,funding_fade,0.00015,long,2,0.009,0.016,12,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/long/2x/36h,funding_fade,0.00015,long,2,0.023,0.014,36,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/long/3x/12h,funding_fade,0.00015,long,3,0.009,0.016,12,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/long/3x/36h,funding_fade,0.00015,long,3,0.023,0.014,36,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/long/4x/12h,funding_fade,0.00015,long,4,0.009,0.016,12,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/long/4x/36h,funding_fade,0.00015,long,4,0.023,0.014,36,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/long/5x/12h,funding_fade,0.00015,long,5,0.009,0.016,12,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/long/5x/36h,funding_fade,0.00015,long,5,0.023,0.014,36,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/short/1x/12h,funding_fade,0.00015,short,1,0.009,0.016,12,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/short/1x/36h,funding_fade,0.00015,short,1,0.023,0.014,36,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/short/2x/12h,funding_fade,0.00015,short,2,0.009,0.016,12,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/short/2x/36h,funding_fade,0.00015,short,2,0.023,0.014,36,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/short/3x/12h,funding_fade,0.00015,short,3,0.009,0.016,12,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/short/3x/36h,funding_fade,0.00015,short,3,0.023,0.014,36,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/short/4x/12h,funding_fade,0.00015,short,4,0.009,0.016,12,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/short/4x/36h,funding_fade,0.00015,short,4,0.023,0.014,36,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/short/5x/12h,funding_fade,0.00015,short,5,0.009,0.016,12,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/short/5x/36h,funding_fade,0.00015,short,5,0.023,0.014,36,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/both/1x/12h,funding_fade,0.00015,both,1,0.009,0.016,12,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/both/1x/36h,funding_fade,0.00015,both,1,0.023,0.014,36,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/both/2x/12h,funding_fade,0.00015,both,2,0.009,0.016,12,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/both/2x/36h,funding_fade,0.00015,both,2,0.023,0.014,36,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/both/3x/12h,funding_fade,0.00015,both,3,0.009,0.016,12,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/both/3x/36h,funding_fade,0.00015,both,3,0.023,0.014,36,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/both/4x/12h,funding_fade,0.00015,both,4,0.009,0.016,12,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/both/4x/36h,funding_fade,0.00015,both,4,0.023,0.014,36,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/both/5x/12h,funding_fade,0.00015,both,5,0.009,0.016,12,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_fade/0.00015/both/5x/36h,funding_fade,0.00015,both,5,0.023,0.014,36,known rate < -0.00015,known rate > 0.00015,settled_rate
+funding_follow/0.00015/long/1x/12h,funding_follow,0.00015,long,1,0.009,0.016,12,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/long/1x/36h,funding_follow,0.00015,long,1,0.023,0.014,36,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/long/2x/12h,funding_follow,0.00015,long,2,0.009,0.016,12,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/long/2x/36h,funding_follow,0.00015,long,2,0.023,0.014,36,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/long/3x/12h,funding_follow,0.00015,long,3,0.009,0.016,12,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/long/3x/36h,funding_follow,0.00015,long,3,0.023,0.014,36,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/long/4x/12h,funding_follow,0.00015,long,4,0.009,0.016,12,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/long/4x/36h,funding_follow,0.00015,long,4,0.023,0.014,36,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/long/5x/12h,funding_follow,0.00015,long,5,0.009,0.016,12,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/long/5x/36h,funding_follow,0.00015,long,5,0.023,0.014,36,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/short/1x/12h,funding_follow,0.00015,short,1,0.009,0.016,12,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/short/1x/36h,funding_follow,0.00015,short,1,0.023,0.014,36,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/short/2x/12h,funding_follow,0.00015,short,2,0.009,0.016,12,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/short/2x/36h,funding_follow,0.00015,short,2,0.023,0.014,36,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/short/3x/12h,funding_follow,0.00015,short,3,0.009,0.016,12,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/short/3x/36h,funding_follow,0.00015,short,3,0.023,0.014,36,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/short/4x/12h,funding_follow,0.00015,short,4,0.009,0.016,12,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/short/4x/36h,funding_follow,0.00015,short,4,0.023,0.014,36,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/short/5x/12h,funding_follow,0.00015,short,5,0.009,0.016,12,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/short/5x/36h,funding_follow,0.00015,short,5,0.023,0.014,36,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/both/1x/12h,funding_follow,0.00015,both,1,0.009,0.016,12,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/both/1x/36h,funding_follow,0.00015,both,1,0.023,0.014,36,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/both/2x/12h,funding_follow,0.00015,both,2,0.009,0.016,12,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/both/2x/36h,funding_follow,0.00015,both,2,0.023,0.014,36,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/both/3x/12h,funding_follow,0.00015,both,3,0.009,0.016,12,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/both/3x/36h,funding_follow,0.00015,both,3,0.023,0.014,36,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/both/4x/12h,funding_follow,0.00015,both,4,0.009,0.016,12,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/both/4x/36h,funding_follow,0.00015,both,4,0.023,0.014,36,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/both/5x/12h,funding_follow,0.00015,both,5,0.009,0.016,12,known rate > 0.00015,known rate < -0.00015,settled_rate
+funding_follow/0.00015/both/5x/36h,funding_follow,0.00015,both,5,0.023,0.014,36,known rate > 0.00015,known rate < -0.00015,settled_rate
+squeeze/12h_96h_q25/long/1x/12h,squeeze,12h_96h_q25,long,1,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/long/1x/36h,squeeze,12h_96h_q25,long,1,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/long/2x/12h,squeeze,12h_96h_q25,long,2,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/long/2x/36h,squeeze,12h_96h_q25,long,2,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/long/3x/12h,squeeze,12h_96h_q25,long,3,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/long/3x/36h,squeeze,12h_96h_q25,long,3,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/long/4x/12h,squeeze,12h_96h_q25,long,4,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/long/4x/36h,squeeze,12h_96h_q25,long,4,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/long/5x/12h,squeeze,12h_96h_q25,long,5,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/long/5x/36h,squeeze,12h_96h_q25,long,5,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/short/1x/12h,squeeze,12h_96h_q25,short,1,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/short/1x/36h,squeeze,12h_96h_q25,short,1,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/short/2x/12h,squeeze,12h_96h_q25,short,2,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/short/2x/36h,squeeze,12h_96h_q25,short,2,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/short/3x/12h,squeeze,12h_96h_q25,short,3,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/short/3x/36h,squeeze,12h_96h_q25,short,3,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/short/4x/12h,squeeze,12h_96h_q25,short,4,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/short/4x/36h,squeeze,12h_96h_q25,short,4,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/short/5x/12h,squeeze,12h_96h_q25,short,5,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/short/5x/36h,squeeze,12h_96h_q25,short,5,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/both/1x/12h,squeeze,12h_96h_q25,both,1,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/both/1x/36h,squeeze,12h_96h_q25,both,1,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/both/2x/12h,squeeze,12h_96h_q25,both,2,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/both/2x/36h,squeeze,12h_96h_q25,both,2,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/both/3x/12h,squeeze,12h_96h_q25,both,3,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/both/3x/36h,squeeze,12h_96h_q25,both,3,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/both/4x/12h,squeeze,12h_96h_q25,both,4,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/both/4x/36h,squeeze,12h_96h_q25,both,4,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/both/5x/12h,squeeze,12h_96h_q25,both,5,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/12h_96h_q25/both/5x/36h,squeeze,12h_96h_q25,both,5,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/long/1x/12h,squeeze,24h_96h_q25,long,1,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/long/1x/36h,squeeze,24h_96h_q25,long,1,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/long/2x/12h,squeeze,24h_96h_q25,long,2,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/long/2x/36h,squeeze,24h_96h_q25,long,2,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/long/3x/12h,squeeze,24h_96h_q25,long,3,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/long/3x/36h,squeeze,24h_96h_q25,long,3,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/long/4x/12h,squeeze,24h_96h_q25,long,4,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/long/4x/36h,squeeze,24h_96h_q25,long,4,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/long/5x/12h,squeeze,24h_96h_q25,long,5,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/long/5x/36h,squeeze,24h_96h_q25,long,5,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/short/1x/12h,squeeze,24h_96h_q25,short,1,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/short/1x/36h,squeeze,24h_96h_q25,short,1,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/short/2x/12h,squeeze,24h_96h_q25,short,2,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/short/2x/36h,squeeze,24h_96h_q25,short,2,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/short/3x/12h,squeeze,24h_96h_q25,short,3,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/short/3x/36h,squeeze,24h_96h_q25,short,3,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/short/4x/12h,squeeze,24h_96h_q25,short,4,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/short/4x/36h,squeeze,24h_96h_q25,short,4,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/short/5x/12h,squeeze,24h_96h_q25,short,5,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/short/5x/36h,squeeze,24h_96h_q25,short,5,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/both/1x/12h,squeeze,24h_96h_q25,both,1,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/both/1x/36h,squeeze,24h_96h_q25,both,1,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/both/2x/12h,squeeze,24h_96h_q25,both,2,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/both/2x/36h,squeeze,24h_96h_q25,both,2,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/both/3x/12h,squeeze,24h_96h_q25,both,3,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/both/3x/36h,squeeze,24h_96h_q25,both,3,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/both/4x/12h,squeeze,24h_96h_q25,both,4,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/both/4x/36h,squeeze,24h_96h_q25,both,4,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/both/5x/12h,squeeze,24h_96h_q25,both,5,0.009,0.016,12,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+squeeze/24h_96h_q25/both/5x/36h,squeeze,24h_96h_q25,both,5,0.023,0.014,36,compressed range and close > prior high,compressed range and close < prior low,"close,upper,lower,width,cutoff"
+rotation/24h_top1/long/1x/12h,rotation,24h_top1,long,1,0.009,0.016,12,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/long/1x/36h,rotation,24h_top1,long,1,0.023,0.014,36,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/long/2x/12h,rotation,24h_top1,long,2,0.009,0.016,12,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/long/2x/36h,rotation,24h_top1,long,2,0.023,0.014,36,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/long/3x/12h,rotation,24h_top1,long,3,0.009,0.016,12,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/long/3x/36h,rotation,24h_top1,long,3,0.023,0.014,36,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/long/4x/12h,rotation,24h_top1,long,4,0.009,0.016,12,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/long/4x/36h,rotation,24h_top1,long,4,0.023,0.014,36,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/long/5x/12h,rotation,24h_top1,long,5,0.009,0.016,12,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/long/5x/36h,rotation,24h_top1,long,5,0.023,0.014,36,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/short/1x/12h,rotation,24h_top1,short,1,0.009,0.016,12,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/short/1x/36h,rotation,24h_top1,short,1,0.023,0.014,36,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/short/2x/12h,rotation,24h_top1,short,2,0.009,0.016,12,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/short/2x/36h,rotation,24h_top1,short,2,0.023,0.014,36,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/short/3x/12h,rotation,24h_top1,short,3,0.009,0.016,12,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/short/3x/36h,rotation,24h_top1,short,3,0.023,0.014,36,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/short/4x/12h,rotation,24h_top1,short,4,0.009,0.016,12,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/short/4x/36h,rotation,24h_top1,short,4,0.023,0.014,36,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/short/5x/12h,rotation,24h_top1,short,5,0.009,0.016,12,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/short/5x/36h,rotation,24h_top1,short,5,0.023,0.014,36,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/both/1x/12h,rotation,24h_top1,both,1,0.009,0.016,12,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/both/1x/36h,rotation,24h_top1,both,1,0.023,0.014,36,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/both/2x/12h,rotation,24h_top1,both,2,0.009,0.016,12,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/both/2x/36h,rotation,24h_top1,both,2,0.023,0.014,36,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/both/3x/12h,rotation,24h_top1,both,3,0.009,0.016,12,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/both/3x/36h,rotation,24h_top1,both,3,0.023,0.014,36,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/both/4x/12h,rotation,24h_top1,both,4,0.009,0.016,12,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/both/4x/36h,rotation,24h_top1,both,4,0.023,0.014,36,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/both/5x/12h,rotation,24h_top1,both,5,0.009,0.016,12,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/24h_top1/both/5x/36h,rotation,24h_top1,both,5,0.023,0.014,36,momentum rank <= 1,momentum rank > 7,"momentum,descending_rank"
+rotation/72h_top2/long/1x/12h,rotation,72h_top2,long,1,0.009,0.016,12,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/long/1x/36h,rotation,72h_top2,long,1,0.023,0.014,36,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/long/2x/12h,rotation,72h_top2,long,2,0.009,0.016,12,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/long/2x/36h,rotation,72h_top2,long,2,0.023,0.014,36,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/long/3x/12h,rotation,72h_top2,long,3,0.009,0.016,12,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/long/3x/36h,rotation,72h_top2,long,3,0.023,0.014,36,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/long/4x/12h,rotation,72h_top2,long,4,0.009,0.016,12,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/long/4x/36h,rotation,72h_top2,long,4,0.023,0.014,36,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/long/5x/12h,rotation,72h_top2,long,5,0.009,0.016,12,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/long/5x/36h,rotation,72h_top2,long,5,0.023,0.014,36,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/short/1x/12h,rotation,72h_top2,short,1,0.009,0.016,12,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/short/1x/36h,rotation,72h_top2,short,1,0.023,0.014,36,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/short/2x/12h,rotation,72h_top2,short,2,0.009,0.016,12,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/short/2x/36h,rotation,72h_top2,short,2,0.023,0.014,36,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/short/3x/12h,rotation,72h_top2,short,3,0.009,0.016,12,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/short/3x/36h,rotation,72h_top2,short,3,0.023,0.014,36,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/short/4x/12h,rotation,72h_top2,short,4,0.009,0.016,12,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/short/4x/36h,rotation,72h_top2,short,4,0.023,0.014,36,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/short/5x/12h,rotation,72h_top2,short,5,0.009,0.016,12,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/short/5x/36h,rotation,72h_top2,short,5,0.023,0.014,36,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/both/1x/12h,rotation,72h_top2,both,1,0.009,0.016,12,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/both/1x/36h,rotation,72h_top2,both,1,0.023,0.014,36,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/both/2x/12h,rotation,72h_top2,both,2,0.009,0.016,12,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/both/2x/36h,rotation,72h_top2,both,2,0.023,0.014,36,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/both/3x/12h,rotation,72h_top2,both,3,0.009,0.016,12,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/both/3x/36h,rotation,72h_top2,both,3,0.023,0.014,36,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/both/4x/12h,rotation,72h_top2,both,4,0.009,0.016,12,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/both/4x/36h,rotation,72h_top2,both,4,0.023,0.014,36,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/both/5x/12h,rotation,72h_top2,both,5,0.009,0.016,12,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+rotation/72h_top2/both/5x/36h,rotation,72h_top2,both,5,0.023,0.014,36,momentum rank <= 2,momentum rank > 6,"momentum,descending_rank"
+session/asia/long/1x/12h,session,asia,long,1,0.009,0.016,12,entry UTC hour = 0,disabled,utc_hour
+session/asia/long/1x/36h,session,asia,long,1,0.023,0.014,36,entry UTC hour = 0,disabled,utc_hour
+session/asia/long/2x/12h,session,asia,long,2,0.009,0.016,12,entry UTC hour = 0,disabled,utc_hour
+session/asia/long/2x/36h,session,asia,long,2,0.023,0.014,36,entry UTC hour = 0,disabled,utc_hour
+session/asia/long/3x/12h,session,asia,long,3,0.009,0.016,12,entry UTC hour = 0,disabled,utc_hour
+session/asia/long/3x/36h,session,asia,long,3,0.023,0.014,36,entry UTC hour = 0,disabled,utc_hour
+session/asia/long/4x/12h,session,asia,long,4,0.009,0.016,12,entry UTC hour = 0,disabled,utc_hour
+session/asia/long/4x/36h,session,asia,long,4,0.023,0.014,36,entry UTC hour = 0,disabled,utc_hour
+session/asia/long/5x/12h,session,asia,long,5,0.009,0.016,12,entry UTC hour = 0,disabled,utc_hour
+session/asia/long/5x/36h,session,asia,long,5,0.023,0.014,36,entry UTC hour = 0,disabled,utc_hour
+session/asia_short/short/1x/12h,session,asia_short,short,1,0.009,0.016,12,disabled,entry UTC hour = 0,utc_hour
+session/asia_short/short/1x/36h,session,asia_short,short,1,0.023,0.014,36,disabled,entry UTC hour = 0,utc_hour
+session/asia_short/short/2x/12h,session,asia_short,short,2,0.009,0.016,12,disabled,entry UTC hour = 0,utc_hour
+session/asia_short/short/2x/36h,session,asia_short,short,2,0.023,0.014,36,disabled,entry UTC hour = 0,utc_hour
+session/asia_short/short/3x/12h,session,asia_short,short,3,0.009,0.016,12,disabled,entry UTC hour = 0,utc_hour
+session/asia_short/short/3x/36h,session,asia_short,short,3,0.023,0.014,36,disabled,entry UTC hour = 0,utc_hour
+session/asia_short/short/4x/12h,session,asia_short,short,4,0.009,0.016,12,disabled,entry UTC hour = 0,utc_hour
+session/asia_short/short/4x/36h,session,asia_short,short,4,0.023,0.014,36,disabled,entry UTC hour = 0,utc_hour
+session/asia_short/short/5x/12h,session,asia_short,short,5,0.009,0.016,12,disabled,entry UTC hour = 0,utc_hour
+session/asia_short/short/5x/36h,session,asia_short,short,5,0.023,0.014,36,disabled,entry UTC hour = 0,utc_hour
+session/us/long/1x/12h,session,us,long,1,0.009,0.016,12,entry UTC hour = 13,disabled,utc_hour
+session/us/long/1x/36h,session,us,long,1,0.023,0.014,36,entry UTC hour = 13,disabled,utc_hour
+session/us/long/2x/12h,session,us,long,2,0.009,0.016,12,entry UTC hour = 13,disabled,utc_hour
+session/us/long/2x/36h,session,us,long,2,0.023,0.014,36,entry UTC hour = 13,disabled,utc_hour
+session/us/long/3x/12h,session,us,long,3,0.009,0.016,12,entry UTC hour = 13,disabled,utc_hour
+session/us/long/3x/36h,session,us,long,3,0.023,0.014,36,entry UTC hour = 13,disabled,utc_hour
+session/us/long/4x/12h,session,us,long,4,0.009,0.016,12,entry UTC hour = 13,disabled,utc_hour
+session/us/long/4x/36h,session,us,long,4,0.023,0.014,36,entry UTC hour = 13,disabled,utc_hour
+session/us/long/5x/12h,session,us,long,5,0.009,0.016,12,entry UTC hour = 13,disabled,utc_hour
+session/us/long/5x/36h,session,us,long,5,0.023,0.014,36,entry UTC hour = 13,disabled,utc_hour
+session/us_short/short/1x/12h,session,us_short,short,1,0.009,0.016,12,disabled,entry UTC hour = 13,utc_hour
+session/us_short/short/1x/36h,session,us_short,short,1,0.023,0.014,36,disabled,entry UTC hour = 13,utc_hour
+session/us_short/short/2x/12h,session,us_short,short,2,0.009,0.016,12,disabled,entry UTC hour = 13,utc_hour
+session/us_short/short/2x/36h,session,us_short,short,2,0.023,0.014,36,disabled,entry UTC hour = 13,utc_hour
+session/us_short/short/3x/12h,session,us_short,short,3,0.009,0.016,12,disabled,entry UTC hour = 13,utc_hour
+session/us_short/short/3x/36h,session,us_short,short,3,0.023,0.014,36,disabled,entry UTC hour = 13,utc_hour
+session/us_short/short/4x/12h,session,us_short,short,4,0.009,0.016,12,disabled,entry UTC hour = 13,utc_hour
+session/us_short/short/4x/36h,session,us_short,short,4,0.023,0.014,36,disabled,entry UTC hour = 13,utc_hour
+session/us_short/short/5x/12h,session,us_short,short,5,0.009,0.016,12,disabled,entry UTC hour = 13,utc_hour
+session/us_short/short/5x/36h,session,us_short,short,5,0.023,0.014,36,disabled,entry UTC hour = 13,utc_hour

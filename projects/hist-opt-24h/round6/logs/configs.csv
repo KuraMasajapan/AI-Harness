@@ -1,0 +1,9 @@
+config_id,family,days,assets,fee,vol_target,trail,cash_band
+trend/7d/taker,multi_trend,[7],"['BTC', 'ETH', 'SOL', 'HYPE']",taker,0.2,0.08,0.01
+trend/7d/maker_fee_only,multi_trend,[7],"['BTC', 'ETH', 'SOL', 'HYPE']",maker_fee_only,0.2,0.08,0.01
+trend/14d/taker,multi_trend,[14],"['BTC', 'ETH', 'SOL', 'HYPE']",taker,0.2,0.08,0.01
+trend/14d/maker_fee_only,multi_trend,[14],"['BTC', 'ETH', 'SOL', 'HYPE']",maker_fee_only,0.2,0.08,0.01
+trend/21d/taker,multi_trend,[21],"['BTC', 'ETH', 'SOL', 'HYPE']",taker,0.2,0.08,0.01
+trend/21d/maker_fee_only,multi_trend,[21],"['BTC', 'ETH', 'SOL', 'HYPE']",maker_fee_only,0.2,0.08,0.01
+trend/blend/taker,multi_trend,"[7, 14, 21]","['BTC', 'ETH', 'SOL', 'HYPE']",taker,0.2,0.08,0.01
+trend/blend/maker_fee_only,multi_trend,"[7, 14, 21]","['BTC', 'ETH', 'SOL', 'HYPE']",maker_fee_only,0.2,0.08,0.01

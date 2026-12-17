@@ -1,0 +1,62 @@
+{
+  "block_hours": 600,
+  "train_windows": 2,
+  "evaluated_windows": 7,
+  "reserved_hours": 600,
+  "holdout_start_ms": 1795273200000,
+  "end_ms_exclusive": 1797433200000,
+  "config_count": 360,
+  "selection": "worst_fold",
+  "min_train_trades": 16,
+  "min_trades_per_train_window": 4,
+  "round1_snapshot": {
+    "source": "https://api.hyperliquid.xyz/info",
+    "start_ms": 1780153200000,
+    "end_ms_exclusive": 1797433200000,
+    "hours": 4800,
+    "assets": {
+      "BTC": {
+        "max_leverage_at_capture": 40,
+        "margin_table_id_at_capture": 56
+      },
+      "ETH": {
+        "max_leverage_at_capture": 25,
+        "margin_table_id_at_capture": 55
+      },
+      "SOL": {
+        "max_leverage_at_capture": 20,
+        "margin_table_id_at_capture": 54
+      },
+      "HYPE": {
+        "max_leverage_at_capture": 10,
+        "margin_table_id_at_capture": 52
+      },
+      "DOGE": {
+        "max_leverage_at_capture": 10,
+        "margin_table_id_at_capture": 52
+      },
+      "XRP": {
+        "max_leverage_at_capture": 20,
+        "margin_table_id_at_capture": 53
+      },
+      "AVAX": {
+        "max_leverage_at_capture": 10,
+        "margin_table_id_at_capture": 52
+      },
+      "LINK": {
+        "max_leverage_at_capture": 10,
+        "margin_table_id_at_capture": 52
+      }
+    },
+    "files": {
+      "candles_1h.csv.gz": {
+        "rows": 38400,
+        "sha256": "626c5edccb403e102fd427339702f347c08a5fab8f13df163570c6bfff03b05e"
+      },
+      "funding_1h.csv.gz": {
+        "rows": 38400,
+        "sha256": "15155daa465bea80b97269b0b7cf5615d272c7b040c95f228e01432ef0b4b723"
+      }
+    }
+  }
+}

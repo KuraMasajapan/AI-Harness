@@ -1,0 +1,130 @@
+{
+  "snapshot": {
+    "venue": "Hyperliquid",
+    "endpoint": "https://api.hyperliquid.xyz/info",
+    "requested_start_ms": 1672531200000,
+    "bar_end_ms_exclusive": 1795262400000,
+    "holdout_start_ms": 1795273200000,
+    "native_interval": "4h",
+    "funding_interval": "1h",
+    "assets": {
+      "BTC": {
+        "first_bar_ms": 1725480000000,
+        "candle_count": 4846,
+        "funding_count": 19384,
+        "max_leverage_at_capture": 40,
+        "first_returned_bar_ms": 1725480000000,
+        "excluded_initial_bars": 0,
+        "bars_missing_funding": 0
+      },
+      "ETH": {
+        "first_bar_ms": 1725480000000,
+        "candle_count": 4846,
+        "funding_count": 19384,
+        "max_leverage_at_capture": 25,
+        "first_returned_bar_ms": 1725480000000,
+        "excluded_initial_bars": 0,
+        "bars_missing_funding": 0
+      },
+      "SOL": {
+        "first_bar_ms": 1725480000000,
+        "candle_count": 4846,
+        "funding_count": 19384,
+        "max_leverage_at_capture": 20,
+        "first_returned_bar_ms": 1725480000000,
+        "excluded_initial_bars": 0,
+        "bars_missing_funding": 0
+      },
+      "HYPE": {
+        "first_bar_ms": 1733400000000,
+        "candle_count": 4296,
+        "funding_count": 17184,
+        "max_leverage_at_capture": 10,
+        "first_returned_bar_ms": 1733385600000,
+        "excluded_initial_bars": 1,
+        "bars_missing_funding": 1
+      },
+      "DOGE": {
+        "first_bar_ms": 1725480000000,
+        "candle_count": 4846,
+        "funding_count": 19384,
+        "max_leverage_at_capture": 10,
+        "first_returned_bar_ms": 1725480000000,
+        "excluded_initial_bars": 0,
+        "bars_missing_funding": 0
+      },
+      "XRP": {
+        "first_bar_ms": 1725480000000,
+        "candle_count": 4846,
+        "funding_count": 19384,
+        "max_leverage_at_capture": 20,
+        "first_returned_bar_ms": 1725480000000,
+        "excluded_initial_bars": 0,
+        "bars_missing_funding": 0
+      },
+      "AVAX": {
+        "first_bar_ms": 1725480000000,
+        "candle_count": 4846,
+        "funding_count": 19384,
+        "max_leverage_at_capture": 10,
+        "first_returned_bar_ms": 1725480000000,
+        "excluded_initial_bars": 0,
+        "bars_missing_funding": 0
+      },
+      "LINK": {
+        "first_bar_ms": 1725480000000,
+        "candle_count": 4846,
+        "funding_count": 19384,
+        "max_leverage_at_capture": 10,
+        "first_returned_bar_ms": 1725480000000,
+        "excluded_initial_bars": 0,
+        "bars_missing_funding": 0
+      },
+      "ADA": {
+        "first_bar_ms": 1725480000000,
+        "candle_count": 4846,
+        "funding_count": 19384,
+        "max_leverage_at_capture": 10,
+        "first_returned_bar_ms": 1725480000000,
+        "excluded_initial_bars": 0,
+        "bars_missing_funding": 0
+      },
+      "BNB": {
+        "first_bar_ms": 1725480000000,
+        "candle_count": 4846,
+        "funding_count": 19384,
+        "max_leverage_at_capture": 10,
+        "first_returned_bar_ms": 1725480000000,
+        "excluded_initial_bars": 0,
+        "bars_missing_funding": 0
+      },
+      "SUI": {
+        "first_bar_ms": 1725480000000,
+        "candle_count": 4846,
+        "funding_count": 19384,
+        "max_leverage_at_capture": 10,
+        "first_returned_bar_ms": 1725480000000,
+        "excluded_initial_bars": 0,
+        "bars_missing_funding": 0
+      },
+      "LTC": {
+        "first_bar_ms": 1725480000000,
+        "candle_count": 4846,
+        "funding_count": 19384,
+        "max_leverage_at_capture": 10,
+        "first_returned_bar_ms": 1725480000000,
+        "excluded_initial_bars": 0,
+        "bars_missing_funding": 0
+      }
+    },
+    "files": {
+      "candles_4h.csv.gz": "7119b2a19c3d3cfb90b0e2c3cd0634c5bb30c983f2cd96eb721a782aca20bcbe",
+      "funding_1h.csv.gz": "805b4281065b2da9ad4cb339b88abb645fb330f398128cc47e53aba48863994a"
+    }
+  },
+  "fold_source": "round4/logs/windows.csv",
+  "reserved_hours": 600,
+  "train_windows": 3,
+  "prior_trials": 1014,
+  "cumulative_trials": 1041
+}

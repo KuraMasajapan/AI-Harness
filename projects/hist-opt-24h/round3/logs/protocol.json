@@ -1,0 +1,107 @@
+{
+  "block_hours": 600,
+  "train_windows": 2,
+  "evaluated_windows": 7,
+  "reserved_hours": 600,
+  "holdout_start_ms": 1795273200000,
+  "end_ms_exclusive": 1797433200000,
+  "config_count": 124,
+  "original_snapshot": {
+    "source": "https://api.hyperliquid.xyz/info",
+    "start_ms": 1780153200000,
+    "end_ms_exclusive": 1797433200000,
+    "hours": 4800,
+    "assets": {
+      "BTC": {
+        "max_leverage_at_capture": 40,
+        "margin_table_id_at_capture": 56
+      },
+      "ETH": {
+        "max_leverage_at_capture": 25,
+        "margin_table_id_at_capture": 55
+      },
+      "SOL": {
+        "max_leverage_at_capture": 20,
+        "margin_table_id_at_capture": 54
+      },
+      "HYPE": {
+        "max_leverage_at_capture": 10,
+        "margin_table_id_at_capture": 52
+      },
+      "DOGE": {
+        "max_leverage_at_capture": 10,
+        "margin_table_id_at_capture": 52
+      },
+      "XRP": {
+        "max_leverage_at_capture": 20,
+        "margin_table_id_at_capture": 53
+      },
+      "AVAX": {
+        "max_leverage_at_capture": 10,
+        "margin_table_id_at_capture": 52
+      },
+      "LINK": {
+        "max_leverage_at_capture": 10,
+        "margin_table_id_at_capture": 52
+      }
+    },
+    "files": {
+      "candles_1h.csv.gz": {
+        "rows": 38400,
+        "sha256": "626c5edccb403e102fd427339702f347c08a5fab8f13df163570c6bfff03b05e"
+      },
+      "funding_1h.csv.gz": {
+        "rows": 38400,
+        "sha256": "15155daa465bea80b97269b0b7cf5615d272c7b040c95f228e01432ef0b4b723"
+      }
+    }
+  },
+  "supplement_snapshot": {
+    "source": "https://api.hyperliquid.xyz/info",
+    "start_ms": 1780153200000,
+    "end_ms_exclusive": 1795273200000,
+    "hours": 4200,
+    "assets": {
+      "ADA": {
+        "max_leverage_at_capture": 10,
+        "margin_table_id_at_capture": 52
+      },
+      "BNB": {
+        "max_leverage_at_capture": 10,
+        "margin_table_id_at_capture": 51
+      },
+      "SUI": {
+        "max_leverage_at_capture": 10,
+        "margin_table_id_at_capture": 52
+      },
+      "LTC": {
+        "max_leverage_at_capture": 10,
+        "margin_table_id_at_capture": 52
+      }
+    },
+    "files": {
+      "candles_1h.csv.gz": {
+        "rows": 16800,
+        "sha256": "540290a72daf4b33348a105d8a51032b0fc64e368e57ca7bcaef488437f408e3"
+      },
+      "funding_1h.csv.gz": {
+        "rows": 16800,
+        "sha256": "fb93814666beaec46595d4adceda140621227783ce41c2c7a88b5cd050b05b3b"
+      }
+    }
+  },
+  "minimum_trades_stability": 16,
+  "minimum_per_train_window_stability": 4,
+  "minimum_trades_round1_selector": 40,
+  "ablation": {
+    "baseline": "spread_pair/4/core8/1/original/none/btc_trend/atr_trail/nonpaying/40/1/taker",
+    "timeframe": "spread_pair/12/core8/1/original/none/btc_trend/atr_trail/nonpaying/40/1/taker",
+    "exit_rule": "spread_pair/4/core8/1/original/none/btc_trend/atr_static/nonpaying/40/1/taker",
+    "funding_gate": "spread_pair/4/core8/1/original/none/btc_trend/atr_trail/ignore/40/1/taker",
+    "leverage": "spread_pair/4/core8/1/original/none/btc_trend/atr_trail/nonpaying/40/2/taker"
+  },
+  "matched_round2_references": {
+    "R2 spread pair": "spread_pair/4/core8/1/original/none/btc_trend/atr_trail/nonpaying/40/1/taker",
+    "R2 relative L/S fixed": "relative_ls/12/core8/2/original/none/btc_lowvol/atr_trail/ignore/120/1/taker"
+  }
+}

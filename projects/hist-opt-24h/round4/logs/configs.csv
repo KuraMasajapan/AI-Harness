@@ -1,0 +1,11 @@
+config_id,family,variant,universe,exposure,funding_cap,max_hold_bars,entry_rule
+relative_ls/frozen,relative_ls,frozen,core8,1.0,0.0,30.0,12h low-BTC-vol top2 long/bottom2 short eight-bar momentum
+relative_ls/half,relative_ls,half,core8,0.5,0.0,30.0,12h low-BTC-vol top2 long/bottom2 short eight-bar momentum
+relative_ls/universe,relative_ls,universe,expanded12,1.0,0.0,30.0,12h low-BTC-vol top2 long/bottom2 short eight-bar momentum
+relative_ls/bounded_funding,relative_ls,bounded_funding,core8,1.0,1.25e-05,30.0,12h low-BTC-vol top2 long/bottom2 short eight-bar momentum
+capitulation/frozen,capitulation,frozen,expanded12,1.0,0.0,8.0,"4h long top2 drawdowns meeting crash, volume-spike and true-range-spike gates"
+capitulation/half,capitulation,half,expanded12,0.5,0.0,8.0,"4h long top2 drawdowns meeting crash, volume-spike and true-range-spike gates"
+capitulation/universe,capitulation,universe,core8,1.0,0.0,8.0,"4h long top2 drawdowns meeting crash, volume-spike and true-range-spike gates"
+capitulation/bounded_funding,capitulation,bounded_funding,expanded12,1.0,1.25e-05,8.0,"4h long top2 drawdowns meeting crash, volume-spike and true-range-spike gates"
+ensemble/equal_risk,ensemble,equal_risk,frozen_sleeves,1.0,0.0,,blend frozen component sleeves
+ensemble/vol_weighted,ensemble,vol_weighted,frozen_sleeves,1.0,0.0,,blend frozen component sleeves
