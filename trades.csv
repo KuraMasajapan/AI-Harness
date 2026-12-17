@@ -20,3 +20,9 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1797502832,xsec_rotation,close,DOGE,-1,1016.878787,0.04584,0.0163,rotation pnl=-1.93
 1797502832,xsec_rotation,open,BTC,-1,0.000988,45200.472771,0.0156,mom laggard -5.15%
 1797502832,dynamic_grid,open,DOGE,-1,1000.852984,0.04583,0.0161,grid upper band short
+1797526109,xsec_rotation,close,SOL,1,0.841022,57.496241,0.0169,rotation pnl=+3.34
+1797526109,xsec_rotation,open,ETH,1,0.030431,1471.84739,0.0157,mom leader -0.41%
+1797526109,pairs_ethbtc,open,ETH,-1,0.03058,1471.552609,0.0158,pair z=3.1
+1797526109,pairs_ethbtc,open,BTC,1,0.000985,45680.574451,0.0158,pair hedge
+1797526109,pairs_soleth,open,SOL,1,0.791699,57.507759,0.0159,pair z=-2.3
+1797526109,pairs_soleth,open,ETH,-1,0.030939,1471.552607,0.0159,pair hedge
