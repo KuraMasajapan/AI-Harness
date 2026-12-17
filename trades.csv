@@ -12,3 +12,8 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1797462822,funding_carry,open,MEME,1,136142.646464,0.000331,0.0158,carry long f=-0.00087
 1797462822,funding_carry,close,PNUT,1,4364.257391,0.010349,0.0158,carry edge gone pnl=+0.15
 1797462822,btc_alt_leadlag,close,ETH,-1,0.068605,1355.33594,0.0325,lag closed pnl=-3.02
+1797477559,trend_long_1h,open,BTC,1,0.002119,44834.497196,0.0333,trend-long entry
+1797477559,funding_carry,open,NOT,1,106034.133887,0.000426,0.0158,carry long f=-0.00500
+1797477559,dynamic_grid,close,DOGE,1,1051.34571,0.04467,0.0164,grid take profit pnl=+1.95
+1797477559,pairs_soleth,close,SOL,-1,0.84119,55.245533,0.0163,pair converged pnl=-1.49
+1797477559,pairs_soleth,close,ETH,1,0.034296,1391.260639,0.0167,pair converged pnl=+2.70
