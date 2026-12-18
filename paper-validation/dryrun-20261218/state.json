@@ -1,0 +1,852 @@
+{
+  "bar_ms": 1797566400000,
+  "complete": false,
+  "data_gaps": [],
+  "decisions": [
+    {
+      "action": "hold",
+      "bar_ms": 1797566400000,
+      "reason": "cash_control",
+      "sleeve": "A/CASH"
+    },
+    {
+      "action": "hold",
+      "bar_ms": 1797566400000,
+      "reason": "cash_control",
+      "sleeve": "B/CASH"
+    },
+    {
+      "action": "entry_requested",
+      "bar_ms": 1797566400000,
+      "fraction": 1,
+      "reason": "benchmark_open",
+      "side": 1,
+      "sleeve": "A/BTC-HOLD/BTC/0"
+    },
+    {
+      "action": "entry_requested",
+      "bar_ms": 1797566400000,
+      "fraction": 1,
+      "reason": "benchmark_open",
+      "side": 1,
+      "sleeve": "B/BTC-HOLD/BTC/0"
+    },
+    {
+      "action": "entry_filled",
+      "bar_ms": 1797566400000,
+      "delay_ms": 6525,
+      "reason": "benchmark_open",
+      "sleeve": "A/BTC-HOLD/BTC/0"
+    },
+    {
+      "action": "entry_filled",
+      "bar_ms": 1797566400000,
+      "delay_ms": 6525,
+      "reason": "benchmark_open",
+      "sleeve": "B/BTC-HOLD/BTC/0"
+    }
+  ],
+  "end_ms": 1797652800000,
+  "equity": [
+    {
+      "equity": {
+        "A/BLEND": 99.99999999999999,
+        "A/BTC-HOLD": 100.0,
+        "A/BTC7": 100.0,
+        "A/CASH": 100,
+        "A/T14": 100.0,
+        "A/T21": 100.0,
+        "A/T7": 100.0,
+        "A/T7-BOOK": 100.0,
+        "A/T7-STRONG": 100.0,
+        "B/BLEND": 99.99999999999999,
+        "B/BTC-HOLD": 100.0,
+        "B/BTC7": 100.0,
+        "B/CASH": 100,
+        "B/T14": 100.0,
+        "B/T21": 100.0,
+        "B/T7": 100.0,
+        "B/T7-BOOK": 100.0,
+        "B/T7-STRONG": 100.0
+      },
+      "stamp_ms": 1797566400000
+    }
+  ],
+  "extended": false,
+  "fills": [
+    {
+      "bar_ms": 1797566400000,
+      "book_ms": 1797566406200,
+      "delay_ms": 6525,
+      "depth_slippage": 0.0,
+      "depth_slippage_bps": 0,
+      "fee": 0.045000000000000005,
+      "fill_ms": 1797566406525,
+      "kind": "entry",
+      "mid": 44725.5,
+      "price": 44726.0,
+      "quantity": 0.0022358359790725754,
+      "reason": "benchmark_open",
+      "side": 1,
+      "sleeve": "A/BTC-HOLD/BTC/0",
+      "slippage_bps": 0.11179304870823133,
+      "spread_bps": 0.22358609741646265,
+      "spread_cost": 0.0011179179895362877
+    },
+    {
+      "bar_ms": 1797566400000,
+      "book_ms": 1797566406200,
+      "delay_ms": 6525,
+      "depth_slippage": 0.0,
+      "depth_slippage_bps": 0,
+      "fee": 0.044882541000000005,
+      "fill_ms": 1797566406525,
+      "kind": "entry",
+      "mid": 44725.5,
+      "price": 44726.0,
+      "quantity": 0.00223,
+      "reason": "benchmark_open",
+      "side": 1,
+      "sleeve": "B/BTC-HOLD/BTC/0",
+      "slippage_bps": 0.11179304870823133,
+      "spread_bps": 0.22358609741646265,
+      "spread_cost": 0.001115
+    }
+  ],
+  "funding": [],
+  "funding_ms": 1797566400000,
+  "marks": {
+    "BTC": 44722.0,
+    "ETH": 1427.8,
+    "HYPE": 62.765,
+    "SOL": 55.525
+  },
+  "observed_bars": 1,
+  "sleeves": {
+    "A/BLEND/BTC/14": {
+      "asset": "BTC",
+      "balance": 8.333333333333334,
+      "days": 14,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "BLEND"
+    },
+    "A/BLEND/BTC/21": {
+      "asset": "BTC",
+      "balance": 8.333333333333334,
+      "days": 21,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "BLEND"
+    },
+    "A/BLEND/BTC/7": {
+      "asset": "BTC",
+      "balance": 8.333333333333334,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "BLEND"
+    },
+    "A/BLEND/ETH/14": {
+      "asset": "ETH",
+      "balance": 8.333333333333334,
+      "days": 14,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "BLEND"
+    },
+    "A/BLEND/ETH/21": {
+      "asset": "ETH",
+      "balance": 8.333333333333334,
+      "days": 21,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "BLEND"
+    },
+    "A/BLEND/ETH/7": {
+      "asset": "ETH",
+      "balance": 8.333333333333334,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "BLEND"
+    },
+    "A/BLEND/HYPE/14": {
+      "asset": "HYPE",
+      "balance": 8.333333333333334,
+      "days": 14,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "BLEND"
+    },
+    "A/BLEND/HYPE/21": {
+      "asset": "HYPE",
+      "balance": 8.333333333333334,
+      "days": 21,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "BLEND"
+    },
+    "A/BLEND/HYPE/7": {
+      "asset": "HYPE",
+      "balance": 8.333333333333334,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "BLEND"
+    },
+    "A/BLEND/SOL/14": {
+      "asset": "SOL",
+      "balance": 8.333333333333334,
+      "days": 14,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "BLEND"
+    },
+    "A/BLEND/SOL/21": {
+      "asset": "SOL",
+      "balance": 8.333333333333334,
+      "days": 21,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "BLEND"
+    },
+    "A/BLEND/SOL/7": {
+      "asset": "SOL",
+      "balance": 8.333333333333334,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "BLEND"
+    },
+    "A/BTC-HOLD/BTC/0": {
+      "asset": "BTC",
+      "balance": 99.955,
+      "days": 0,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": {
+        "entry": {
+          "bar_ms": 1797566400000,
+          "book_ms": 1797566406200,
+          "delay_ms": 6525,
+          "depth_slippage": 0.0,
+          "depth_slippage_bps": 0,
+          "fee": 0.045000000000000005,
+          "fill_ms": 1797566406525,
+          "kind": "entry",
+          "mid": 44725.5,
+          "price": 44726.0,
+          "quantity": 0.0022358359790725754,
+          "reason": "benchmark_open",
+          "side": 1,
+          "sleeve": "A/BTC-HOLD/BTC/0",
+          "slippage_bps": 0.11179304870823133,
+          "spread_bps": 0.22358609741646265,
+          "spread_cost": 0.0011179179895362877
+        },
+        "funding": 0.0,
+        "peak": 0.0
+      },
+      "strategy": "BTC-HOLD"
+    },
+    "A/BTC7/BTC/7": {
+      "asset": "BTC",
+      "balance": 100.0,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "BTC7"
+    },
+    "A/T14/BTC/14": {
+      "asset": "BTC",
+      "balance": 25.0,
+      "days": 14,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "T14"
+    },
+    "A/T14/ETH/14": {
+      "asset": "ETH",
+      "balance": 25.0,
+      "days": 14,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "T14"
+    },
+    "A/T14/HYPE/14": {
+      "asset": "HYPE",
+      "balance": 25.0,
+      "days": 14,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "T14"
+    },
+    "A/T14/SOL/14": {
+      "asset": "SOL",
+      "balance": 25.0,
+      "days": 14,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "T14"
+    },
+    "A/T21/BTC/21": {
+      "asset": "BTC",
+      "balance": 25.0,
+      "days": 21,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "T21"
+    },
+    "A/T21/ETH/21": {
+      "asset": "ETH",
+      "balance": 25.0,
+      "days": 21,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "T21"
+    },
+    "A/T21/HYPE/21": {
+      "asset": "HYPE",
+      "balance": 25.0,
+      "days": 21,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "T21"
+    },
+    "A/T21/SOL/21": {
+      "asset": "SOL",
+      "balance": 25.0,
+      "days": 21,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "T21"
+    },
+    "A/T7-BOOK/BTC/7": {
+      "asset": "BTC",
+      "balance": 25.0,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "T7-BOOK"
+    },
+    "A/T7-BOOK/ETH/7": {
+      "asset": "ETH",
+      "balance": 25.0,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "T7-BOOK"
+    },
+    "A/T7-BOOK/HYPE/7": {
+      "asset": "HYPE",
+      "balance": 25.0,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "T7-BOOK"
+    },
+    "A/T7-BOOK/SOL/7": {
+      "asset": "SOL",
+      "balance": 25.0,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "T7-BOOK"
+    },
+    "A/T7-STRONG/BTC/7": {
+      "asset": "BTC",
+      "balance": 25.0,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "T7-STRONG"
+    },
+    "A/T7-STRONG/ETH/7": {
+      "asset": "ETH",
+      "balance": 25.0,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "T7-STRONG"
+    },
+    "A/T7-STRONG/HYPE/7": {
+      "asset": "HYPE",
+      "balance": 25.0,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "T7-STRONG"
+    },
+    "A/T7-STRONG/SOL/7": {
+      "asset": "SOL",
+      "balance": 25.0,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "T7-STRONG"
+    },
+    "A/T7/BTC/7": {
+      "asset": "BTC",
+      "balance": 25.0,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "T7"
+    },
+    "A/T7/ETH/7": {
+      "asset": "ETH",
+      "balance": 25.0,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "T7"
+    },
+    "A/T7/HYPE/7": {
+      "asset": "HYPE",
+      "balance": 25.0,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "T7"
+    },
+    "A/T7/SOL/7": {
+      "asset": "SOL",
+      "balance": 25.0,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "A",
+      "pending": null,
+      "position": null,
+      "strategy": "T7"
+    },
+    "B/BLEND/BTC/14": {
+      "asset": "BTC",
+      "balance": 8.333333333333334,
+      "days": 14,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "BLEND"
+    },
+    "B/BLEND/BTC/21": {
+      "asset": "BTC",
+      "balance": 8.333333333333334,
+      "days": 21,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "BLEND"
+    },
+    "B/BLEND/BTC/7": {
+      "asset": "BTC",
+      "balance": 8.333333333333334,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "BLEND"
+    },
+    "B/BLEND/ETH/14": {
+      "asset": "ETH",
+      "balance": 8.333333333333334,
+      "days": 14,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "BLEND"
+    },
+    "B/BLEND/ETH/21": {
+      "asset": "ETH",
+      "balance": 8.333333333333334,
+      "days": 21,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "BLEND"
+    },
+    "B/BLEND/ETH/7": {
+      "asset": "ETH",
+      "balance": 8.333333333333334,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "BLEND"
+    },
+    "B/BLEND/HYPE/14": {
+      "asset": "HYPE",
+      "balance": 8.333333333333334,
+      "days": 14,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "BLEND"
+    },
+    "B/BLEND/HYPE/21": {
+      "asset": "HYPE",
+      "balance": 8.333333333333334,
+      "days": 21,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "BLEND"
+    },
+    "B/BLEND/HYPE/7": {
+      "asset": "HYPE",
+      "balance": 8.333333333333334,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "BLEND"
+    },
+    "B/BLEND/SOL/14": {
+      "asset": "SOL",
+      "balance": 8.333333333333334,
+      "days": 14,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "BLEND"
+    },
+    "B/BLEND/SOL/21": {
+      "asset": "SOL",
+      "balance": 8.333333333333334,
+      "days": 21,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "BLEND"
+    },
+    "B/BLEND/SOL/7": {
+      "asset": "SOL",
+      "balance": 8.333333333333334,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "BLEND"
+    },
+    "B/BTC-HOLD/BTC/0": {
+      "asset": "BTC",
+      "balance": 99.955117459,
+      "days": 0,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": {
+        "entry": {
+          "bar_ms": 1797566400000,
+          "book_ms": 1797566406200,
+          "delay_ms": 6525,
+          "depth_slippage": 0.0,
+          "depth_slippage_bps": 0,
+          "fee": 0.044882541000000005,
+          "fill_ms": 1797566406525,
+          "kind": "entry",
+          "mid": 44725.5,
+          "price": 44726.0,
+          "quantity": 0.00223,
+          "reason": "benchmark_open",
+          "side": 1,
+          "sleeve": "B/BTC-HOLD/BTC/0",
+          "slippage_bps": 0.11179304870823133,
+          "spread_bps": 0.22358609741646265,
+          "spread_cost": 0.001115
+        },
+        "funding": 0.0,
+        "peak": 0.0
+      },
+      "strategy": "BTC-HOLD"
+    },
+    "B/BTC7/BTC/7": {
+      "asset": "BTC",
+      "balance": 100.0,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "BTC7"
+    },
+    "B/T14/BTC/14": {
+      "asset": "BTC",
+      "balance": 25.0,
+      "days": 14,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "T14"
+    },
+    "B/T14/ETH/14": {
+      "asset": "ETH",
+      "balance": 25.0,
+      "days": 14,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "T14"
+    },
+    "B/T14/HYPE/14": {
+      "asset": "HYPE",
+      "balance": 25.0,
+      "days": 14,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "T14"
+    },
+    "B/T14/SOL/14": {
+      "asset": "SOL",
+      "balance": 25.0,
+      "days": 14,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "T14"
+    },
+    "B/T21/BTC/21": {
+      "asset": "BTC",
+      "balance": 25.0,
+      "days": 21,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "T21"
+    },
+    "B/T21/ETH/21": {
+      "asset": "ETH",
+      "balance": 25.0,
+      "days": 21,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "T21"
+    },
+    "B/T21/HYPE/21": {
+      "asset": "HYPE",
+      "balance": 25.0,
+      "days": 21,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "T21"
+    },
+    "B/T21/SOL/21": {
+      "asset": "SOL",
+      "balance": 25.0,
+      "days": 21,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "T21"
+    },
+    "B/T7-BOOK/BTC/7": {
+      "asset": "BTC",
+      "balance": 25.0,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "T7-BOOK"
+    },
+    "B/T7-BOOK/ETH/7": {
+      "asset": "ETH",
+      "balance": 25.0,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "T7-BOOK"
+    },
+    "B/T7-BOOK/HYPE/7": {
+      "asset": "HYPE",
+      "balance": 25.0,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "T7-BOOK"
+    },
+    "B/T7-BOOK/SOL/7": {
+      "asset": "SOL",
+      "balance": 25.0,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "T7-BOOK"
+    },
+    "B/T7-STRONG/BTC/7": {
+      "asset": "BTC",
+      "balance": 25.0,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "T7-STRONG"
+    },
+    "B/T7-STRONG/ETH/7": {
+      "asset": "ETH",
+      "balance": 25.0,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "T7-STRONG"
+    },
+    "B/T7-STRONG/HYPE/7": {
+      "asset": "HYPE",
+      "balance": 25.0,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "T7-STRONG"
+    },
+    "B/T7-STRONG/SOL/7": {
+      "asset": "SOL",
+      "balance": 25.0,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "T7-STRONG"
+    },
+    "B/T7/BTC/7": {
+      "asset": "BTC",
+      "balance": 25.0,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "T7"
+    },
+    "B/T7/ETH/7": {
+      "asset": "ETH",
+      "balance": 25.0,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "T7"
+    },
+    "B/T7/HYPE/7": {
+      "asset": "HYPE",
+      "balance": 25.0,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "T7"
+    },
+    "B/T7/SOL/7": {
+      "asset": "SOL",
+      "balance": 25.0,
+      "days": 7,
+      "last_exit_bar": null,
+      "ledger": "B",
+      "pending": null,
+      "position": null,
+      "strategy": "T7"
+    }
+  },
+  "trades": []
+}

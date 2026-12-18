@@ -1,0 +1,6 @@
+{"sleeve": "A/CASH", "bar_ms": 1797566400000, "action": "hold", "reason": "cash_control"}
+{"sleeve": "B/CASH", "bar_ms": 1797566400000, "action": "hold", "reason": "cash_control"}
+{"sleeve": "A/BTC-HOLD/BTC/0", "bar_ms": 1797566400000, "action": "entry_requested", "reason": "benchmark_open", "side": 1, "fraction": 1}
+{"sleeve": "B/BTC-HOLD/BTC/0", "bar_ms": 1797566400000, "action": "entry_requested", "reason": "benchmark_open", "side": 1, "fraction": 1}
+{"sleeve": "A/BTC-HOLD/BTC/0", "bar_ms": 1797566400000, "action": "entry_filled", "reason": "benchmark_open", "delay_ms": 6525}
+{"sleeve": "B/BTC-HOLD/BTC/0", "bar_ms": 1797566400000, "action": "entry_filled", "reason": "benchmark_open", "delay_ms": 6525}
