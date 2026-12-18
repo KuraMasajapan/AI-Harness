@@ -33,3 +33,4 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1797572796,dynamic_grid,close,DOGE,-1,1000.852984,0.045725,0.016,grid take profit pnl=+0.09
 1797595724,xsec_rotation,close,XRP,1,58.491061,0.760284,0.0156,rotation pnl=-0.15
 1797595724,xsec_rotation,open,ETH,1,0.031117,1435.943794,0.0156,mom leader -1.12%
+1797615840,btc_alt_leadlag,open,ETH,1,0.058213,1499.050326,0.0305,leadlag bmove=+3.7%
