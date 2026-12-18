@@ -62,12 +62,12 @@
       "closed_stress_pnl": 0,
       "data_gaps": {},
       "draw": 0,
-      "ending_equity": 100.13888823800563,
-      "equity_change_pct": 0.13888823800563,
+      "ending_equity": 101.34802155610139,
+      "equity_change_pct": 1.3480215561013864,
       "fees": 0.045000000000000005,
       "forced_closes": 0,
       "forced_net_pnl": 0,
-      "funding": -0.005858624964450209,
+      "funding": -0.011083438756204446,
       "group": "control",
       "ledger": "A",
       "long": {
@@ -80,7 +80,7 @@
         "win_rate": null
       },
       "loss": 0,
-      "max_drawdown_pct": 0.0,
+      "max_drawdown_pct": 0.6748322345280285,
       "open_positions": 1,
       "sell_fills": 0,
       "short": {
@@ -96,7 +96,7 @@
       "slippage": 0.0,
       "spread": 0.0011179179895362877,
       "strategy": "BTC-HOLD",
-      "stress_pnl": 0.13888823800563443,
+      "stress_pnl": 1.3480215561013864,
       "weekly_95pct_ci": {
         "avg_trade_pnl": null,
         "mean_vs_btc_hold": null,
@@ -530,12 +530,12 @@
       "closed_stress_pnl": 0,
       "data_gaps": {},
       "draw": 0,
-      "ending_equity": 100.13852571192679,
-      "equity_change_pct": 0.13852571192678464,
+      "ending_equity": 101.34450295023566,
+      "equity_change_pct": 1.344502950235671,
       "fees": 0.044882541000000005,
       "forced_closes": 0,
       "forced_net_pnl": 0,
-      "funding": -0.005843332781568001,
+      "funding": -0.011054508764363001,
       "group": "control",
       "ledger": "B",
       "long": {
@@ -548,7 +548,7 @@
         "win_rate": null
       },
       "loss": 0,
-      "max_drawdown_pct": 0.0,
+      "max_drawdown_pct": 0.6730732241111475,
       "open_positions": 1,
       "sell_fills": 0,
       "short": {
@@ -564,7 +564,7 @@
       "slippage": 0.0,
       "spread": 0.001115,
       "strategy": "BTC-HOLD",
-      "stress_pnl": 0.13852571192678909,
+      "stress_pnl": 1.3445029502356647,
       "weekly_95pct_ci": {
         "avg_trade_pnl": null,
         "mean_vs_btc_hold": null,
