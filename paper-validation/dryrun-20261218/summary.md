@@ -38,8 +38,8 @@ Verification: not_eligible; not included in main scores.
 | Ledger | Strategy | Closed | W/L/D | Net win rate | Avg. trade ($) | NAV change | Max DD | Fees | Funding | Slippage | Stress ($) | Open |
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | A | CASH | 0 | 0/0/0 | N/A | N/A | 0.00% | 0.00% | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0 |
-| A | BTC-HOLD | 0 | 0/0/0 | N/A | N/A | 0.00% | 0.00% | 0.0450 | 0.0000 | 0.0000 | 0.0000 | 1 |
+| A | BTC-HOLD | 0 | 0/0/0 | N/A | N/A | 0.14% | 0.00% | 0.0450 | -0.0059 | 0.0000 | 0.1389 | 1 |
 | B | CASH | 0 | 0/0/0 | N/A | N/A | 0.00% | 0.00% | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0 |
-| B | BTC-HOLD | 0 | 0/0/0 | N/A | N/A | 0.00% | 0.00% | 0.0449 | 0.0000 | 0.0000 | 0.0000 | 1 |
+| B | BTC-HOLD | 0 | 0/0/0 | N/A | N/A | 0.14% | 0.00% | 0.0449 | -0.0058 | 0.0000 | 0.1385 | 1 |
 
 See summary.json for direction, spreads, skips, data gaps, and whole-week intervals; weekly_summary.csv for paired UTC-week comparisons. No forced closes.

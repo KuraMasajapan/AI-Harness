@@ -1,5 +1,5 @@
 {
-  "bar_ms": 1797566400000,
+  "bar_ms": 1797580800000,
   "complete": false,
   "data_gaps": [],
   "decisions": [
@@ -70,6 +70,29 @@
         "B/T7-STRONG": 100.0
       },
       "stamp_ms": 1797566400000
+    },
+    {
+      "equity": {
+        "A/BLEND": 99.99999999999999,
+        "A/BTC-HOLD": 100.13888823800563,
+        "A/BTC7": 100.0,
+        "A/CASH": 100,
+        "A/T14": 100.0,
+        "A/T21": 100.0,
+        "A/T7": 100.0,
+        "A/T7-BOOK": 100.0,
+        "A/T7-STRONG": 100.0,
+        "B/BLEND": 99.99999999999999,
+        "B/BTC-HOLD": 100.13852571192679,
+        "B/BTC7": 100.0,
+        "B/CASH": 100,
+        "B/T14": 100.0,
+        "B/T21": 100.0,
+        "B/T7": 100.0,
+        "B/T7-BOOK": 100.0,
+        "B/T7-STRONG": 100.0
+      },
+      "stamp_ms": 1797580800000
     }
   ],
   "extended": false,
@@ -113,13 +136,122 @@
       "spread_cost": 0.001115
     }
   ],
-  "funding": [],
-  "funding_ms": 1797566400000,
+  "funding": [
+    {
+      "amount": -0.001030528159459822,
+      "asset": "BTC",
+      "entry_ms": 1797566406525,
+      "hour_ms": 1797570000000,
+      "mark": 44622.0,
+      "rate": 1.03293e-05,
+      "sleeve": "A/BTC-HOLD/BTC/0"
+    },
+    {
+      "amount": -0.001027838274858,
+      "asset": "BTC",
+      "entry_ms": 1797566406525,
+      "hour_ms": 1797570000000,
+      "mark": 44622.0,
+      "rate": 1.03293e-05,
+      "sleeve": "B/BTC-HOLD/BTC/0"
+    },
+    {
+      "amount": -0.0009000371931315119,
+      "asset": "BTC",
+      "entry_ms": 1797566406525,
+      "hour_ms": 1797573600000,
+      "mark": 44810.0,
+      "rate": 8.9835e-06,
+      "sleeve": "A/BTC-HOLD/BTC/0"
+    },
+    {
+      "amount": -0.0008976879160500001,
+      "asset": "BTC",
+      "entry_ms": 1797566406525,
+      "hour_ms": 1797573600000,
+      "mark": 44810.0,
+      "rate": 8.9835e-06,
+      "sleeve": "B/BTC-HOLD/BTC/0"
+    },
+    {
+      "amount": -0.001252934534722533,
+      "asset": "BTC",
+      "entry_ms": 1797566406525,
+      "hour_ms": 1797577200000,
+      "mark": 44831.0,
+      "rate": 1.25e-05,
+      "sleeve": "A/BTC-HOLD/BTC/0"
+    },
+    {
+      "amount": -0.0012496641250000003,
+      "asset": "BTC",
+      "entry_ms": 1797566406525,
+      "hour_ms": 1797577200000,
+      "mark": 44831.0,
+      "rate": 1.25e-05,
+      "sleeve": "B/BTC-HOLD/BTC/0"
+    },
+    {
+      "amount": -0.0007384843491481466,
+      "asset": "BTC",
+      "entry_ms": 1797566406525,
+      "hour_ms": 1797580800000,
+      "mark": 44810.0,
+      "rate": 7.371e-06,
+      "sleeve": "A/BTC-HOLD/BTC/0"
+    },
+    {
+      "amount": -0.0007365567573000001,
+      "asset": "BTC",
+      "entry_ms": 1797566406525,
+      "hour_ms": 1797580800000,
+      "mark": 44810.0,
+      "rate": 7.371e-06,
+      "sleeve": "B/BTC-HOLD/BTC/0"
+    },
+    {
+      "amount": -0.001248965925859679,
+      "asset": "BTC",
+      "entry_ms": 1797566406525,
+      "hour_ms": 1797584400000,
+      "mark": 44689.0,
+      "rate": 1.25e-05,
+      "sleeve": "A/BTC-HOLD/BTC/0"
+    },
+    {
+      "amount": -0.0012457058750000001,
+      "asset": "BTC",
+      "entry_ms": 1797566406525,
+      "hour_ms": 1797584400000,
+      "mark": 44689.0,
+      "rate": 1.25e-05,
+      "sleeve": "B/BTC-HOLD/BTC/0"
+    },
+    {
+      "amount": -0.0006876748021285158,
+      "asset": "BTC",
+      "entry_ms": 1797566406525,
+      "hour_ms": 1797588000000,
+      "mark": 44390.0,
+      "rate": 6.9288e-06,
+      "sleeve": "A/BTC-HOLD/BTC/0"
+    },
+    {
+      "amount": -0.0006858798333600001,
+      "asset": "BTC",
+      "entry_ms": 1797566406525,
+      "hour_ms": 1797588000000,
+      "mark": 44390.0,
+      "rate": 6.9288e-06,
+      "sleeve": "B/BTC-HOLD/BTC/0"
+    }
+  ],
+  "funding_ms": 1797588000000,
   "marks": {
-    "BTC": 44722.0,
-    "ETH": 1427.8,
-    "HYPE": 62.765,
-    "SOL": 55.525
+    "BTC": 44810.0,
+    "ETH": 1431.0,
+    "HYPE": 63.152,
+    "SOL": 55.647
   },
   "observed_bars": 1,
   "sleeves": {
@@ -245,7 +377,7 @@
     },
     "A/BTC-HOLD/BTC/0": {
       "asset": "BTC",
-      "balance": 99.955,
+      "balance": 99.94914137503557,
       "days": 0,
       "last_exit_bar": null,
       "ledger": "A",
@@ -270,7 +402,7 @@
           "spread_bps": 0.22358609741646265,
           "spread_cost": 0.0011179179895362877
         },
-        "funding": 0.0,
+        "funding": -0.005858624964450208,
         "peak": 0.0
       },
       "strategy": "BTC-HOLD"
@@ -607,7 +739,7 @@
     },
     "B/BTC-HOLD/BTC/0": {
       "asset": "BTC",
-      "balance": 99.955117459,
+      "balance": 99.94927412621844,
       "days": 0,
       "last_exit_bar": null,
       "ledger": "B",
@@ -632,7 +764,7 @@
           "spread_bps": 0.22358609741646265,
           "spread_cost": 0.001115
         },
-        "funding": 0.0,
+        "funding": -0.005843332781568001,
         "peak": 0.0
       },
       "strategy": "BTC-HOLD"
