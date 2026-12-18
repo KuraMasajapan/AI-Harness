@@ -1,0 +1,179 @@
+name: paper-validation-24h
+
+"on":
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Verification run ID (subsequent scheduled ticks resume it)
+        type: string
+        default: dryrun-20261218
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-validation
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      STATE_DIR: /tmp/validation-state
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: development
+          fetch-depth: 1
+
+      - name: Prepare isolated state checkout
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$STATE_DIR"
+          git -C "$STATE_DIR" init -q
+          git -C "$STATE_DIR" remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          git -C "$STATE_DIR" config credential.helper '!gh auth git-credential'
+          git -C "$STATE_DIR" config user.name "paper-validation-bot"
+          git -C "$STATE_DIR" config user.email "paper-validation@users.noreply.github.com"
+          if git -C "$STATE_DIR" ls-remote --exit-code --heads origin paper-validation-state >/dev/null; then
+            git -C "$STATE_DIR" fetch -q --depth=1 origin refs/heads/paper-validation-state
+            git -C "$STATE_DIR" switch -q -c paper-validation-state FETCH_HEAD
+          else
+            status=$?
+            if [[ "$status" != 2 ]]; then exit "$status"; fi
+            git -C "$STATE_DIR" switch -q --orphan paper-validation-state
+          fi
+
+      - name: Select manually activated run and pin its development commit
+        id: select
+        env:
+          INPUT_RUN_ID: ${{ inputs.run_id }}
+        run: |
+          active=""
+          if [[ -f "$STATE_DIR/active-run" ]]; then
+            active="$(<"$STATE_DIR/active-run")"
+            [[ "$active" =~ ^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$ ]]
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            run_id="${INPUT_RUN_ID:-dryrun-20261218}"
+          elif [[ -n "$active" ]]; then
+            run_id="$active"
+            if python3 -c 'import json, sys; sys.exit(not json.load(open(sys.argv[1]))["complete"])' \
+              "$STATE_DIR/paper-validation/$run_id/state.json"; then
+              echo "The active 24-hour verification is complete."
+              exit 0
+            fi
+          else
+            echo "Dispatch this workflow manually to activate a verification run."
+            exit 0
+          fi
+          [[ "$run_id" =~ ^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$ ]]
+          if [[ -n "$active" && "$run_id" != "$active" ]]; then
+            python3 -c 'import json, sys; sys.exit(not json.load(open(sys.argv[1]))["complete"])' \
+              "$STATE_DIR/paper-validation/$active/state.json" || {
+                echo "::error::The active verification must finish before starting another run."
+                exit 1
+              }
+          fi
+          manifest="$STATE_DIR/paper-validation/$run_id/manifest.json"
+          if [[ -f "$manifest" ]]; then
+            commit="$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["code_commit"])' "$manifest")"
+            [[ "$commit" =~ ^[0-9a-f]{40}$ ]]
+            if [[ "$commit" != "$(git rev-parse HEAD)" ]]; then
+              development="$(git rev-parse HEAD)"
+              git fetch --no-tags --unshallow origin development
+              git merge-base --is-ancestor "$commit" "$development"
+              git switch -q --detach "$commit"
+            fi
+          fi
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+
+      - name: Run one public-data verification tick
+        id: tick
+        if: steps.select.outputs.run_id != ''
+        env:
+          RUN_ID: ${{ steps.select.outputs.run_id }}
+        run: |
+          python3 projects/paper-validation/cli.py --mode live --once \
+            --run-id "$RUN_ID" --state-dir "$STATE_DIR" --report
+          printf '%s\n' "$RUN_ID" > "$STATE_DIR/active-run"
+
+      - name: Poll through the next nearby 4h close
+        if: steps.tick.outcome == 'success'
+        env:
+          RUN_ID: ${{ steps.select.outputs.run_id }}
+          PYTHONPATH: projects/paper-validation
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          import time
+
+          from cli import clock
+          from config import BAR
+          from engine import Engine
+          from manifest import read_json, run_directory
+          from market_data import PublicMarket
+          from reporting import write_reports
+          from runner import Runner
+
+          directory = run_directory(Path(os.environ["STATE_DIR"]), os.environ["RUN_ID"])
+          manifest = read_json(directory / "manifest.json")
+          state = read_json(directory / "state.json")
+          if state["complete"]:
+              raise SystemExit
+          market_settings = manifest["market"]
+          window = market_settings["delay_ms"] + market_settings["entry_wait_after_delay_ms"]
+          now = clock()
+          bar = now // BAR * BAR
+          if now >= bar + window:
+              bar += BAR
+          bar = max(bar, manifest["start_ms"], state["bar_ms"])
+          if bar > state["end_ms"] or bar - now > 31 * 60_000:
+              raise SystemExit
+
+          # A half-hour snapshot alone cannot observe the preregistered fill window.
+          print(f"Polling live around UTC bar close {bar}", flush=True)
+          time.sleep(max(0, (bar - clock()) / 1000))
+          engine = Engine(manifest, state)
+          runner = Runner(directory, engine, PublicMarket(clock), clock)
+          try:
+              while True:
+                  runner.tick()
+                  remaining = (bar + window - clock()) / 1000
+                  if remaining <= 0 or state["complete"]:
+                      break
+                  time.sleep(min(market_settings["poll_seconds"], remaining))
+          finally:
+              write_reports(directory, manifest, state)
+          PY
+
+      - name: Commit and push verification state
+        if: ${{ !cancelled() && steps.select.outputs.run_id != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ steps.select.outputs.run_id }}
+        run: |
+          if [[ ! -f "$STATE_DIR/active-run" || "$(<"$STATE_DIR/active-run")" != "$RUN_ID" ]]; then
+            exit 0
+          fi
+          git -C "$STATE_DIR" add -- active-run "paper-validation/$RUN_ID" ':!**/run.lock'
+          if ! git -C "$STATE_DIR" diff --cached --quiet; then
+            git -C "$STATE_DIR" commit -q -m "Verification tick $(date -u +%Y-%m-%dT%H:%MZ)"
+            git -C "$STATE_DIR" push -q origin paper-validation-state:paper-validation-state
+          fi
+
+      - name: Upload verification state and reports
+        uses: actions/upload-artifact@v4
+        if: always() && steps.select.outputs.run_id != ''
+        with:
+          name: paper-validation-state
+          path: |
+            /tmp/validation-state/paper-validation
+            !/tmp/validation-state/**/run.lock
+          retention-days: 30
