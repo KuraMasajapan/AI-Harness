@@ -34,3 +34,5 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1797595724,xsec_rotation,close,XRP,1,58.491061,0.760284,0.0156,rotation pnl=-0.15
 1797595724,xsec_rotation,open,ETH,1,0.031117,1435.943794,0.0156,mom leader -1.12%
 1797615840,btc_alt_leadlag,open,ETH,1,0.058213,1499.050326,0.0305,leadlag bmove=+3.7%
+1797628786,trend_long_1h,open,BTC,1,0.002082,45552.569198,0.0332,trend-long entry
+1797628786,btc_alt_leadlag,close,ETH,1,0.058213,1494.050147,0.0304,lag closed pnl=-0.32
