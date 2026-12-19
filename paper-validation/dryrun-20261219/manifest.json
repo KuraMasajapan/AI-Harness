@@ -1,0 +1,267 @@
+{
+  "code_commit": "474d7481024f97505d1abbfd724938f362b18bb9",
+  "ledgers": {
+    "A": {
+      "fractional": true,
+      "initial_usd": 100
+    },
+    "B": {
+      "entry_fee_headroom": true,
+      "initial_usd": 100,
+      "min_notional_applies_to_entries": true,
+      "min_notional_usd": 10,
+      "rounding": "down",
+      "size_decimals": {
+        "BTC": 5,
+        "ETH": 4,
+        "HYPE": 2,
+        "SOL": 2
+      }
+    }
+  },
+  "market": {
+    "data_types": [
+      "meta",
+      "candleSnapshot",
+      "fundingHistory",
+      "l2Book"
+    ],
+    "delay_ms": 5000,
+    "entry_wait_after_delay_ms": 30000,
+    "funding_mark_proxy": "closed hourly candle at settlement",
+    "funding_publication_grace_ms": 120000,
+    "max_book_age_ms": 30000,
+    "poll_seconds": 1,
+    "public_info_url": "https://api.hyperliquid.xyz/info"
+  },
+  "maximum_end_ms": 1797753600000,
+  "mode": "verify",
+  "real_money_verdict": "NO-GO",
+  "run_id": "dryrun-20261219",
+  "schema": 1,
+  "scoring": {
+    "drawdown": "closed 4h candle marks; retain last known mark and flag data gaps",
+    "historical_reserve_excluded": true,
+    "primary": [
+      "T21",
+      "T7"
+    ],
+    "stress": "double depth slippage on same fills; unchanged spread",
+    "taker_rate_per_side": 0.00045,
+    "target_closes_per_primary_per_ledger": 100,
+    "terminal": "mark open positions to the last closed 4h candle, no forced close",
+    "verify_scores_excluded": true,
+    "weekly": "UTC ISO weeks, paired NAV changes vs CASH and BTC-HOLD; whole-week bootstrap",
+    "win_rate": "wins / (wins + losses); null if zero denominator; exact-zero draw"
+  },
+  "signals": {
+    "annual_vol_bars": 120,
+    "assets": [
+      "BTC",
+      "ETH",
+      "SOL",
+      "HYPE"
+    ],
+    "bar_ms": 14400000,
+    "book_entry_cap_reference": "execution price vs best quote, in bps of mid",
+    "book_entry_caps_bps": {
+      "BTC": 2,
+      "ETH": 2,
+      "HYPE": 6,
+      "SOL": 4
+    },
+    "cash_band": 0.01,
+    "momentum_bars_per_day": 6,
+    "regime_time_utc": "00:00",
+    "strong_entry_band": 0.02,
+    "trail_of_entry_gross": 0.08,
+    "vol_target": 0.2,
+    "warmup_bars": 200
+  },
+  "start_ms": 1797667200000,
+  "strategies": {
+    "BLEND": {
+      "group": "comparison",
+      "sleeves": [
+        [
+          "BTC",
+          7
+        ],
+        [
+          "BTC",
+          14
+        ],
+        [
+          "BTC",
+          21
+        ],
+        [
+          "ETH",
+          7
+        ],
+        [
+          "ETH",
+          14
+        ],
+        [
+          "ETH",
+          21
+        ],
+        [
+          "SOL",
+          7
+        ],
+        [
+          "SOL",
+          14
+        ],
+        [
+          "SOL",
+          21
+        ],
+        [
+          "HYPE",
+          7
+        ],
+        [
+          "HYPE",
+          14
+        ],
+        [
+          "HYPE",
+          21
+        ]
+      ]
+    },
+    "BTC-HOLD": {
+      "group": "control",
+      "sleeves": [
+        [
+          "BTC",
+          0
+        ]
+      ]
+    },
+    "BTC7": {
+      "group": "comparison",
+      "sleeves": [
+        [
+          "BTC",
+          7
+        ]
+      ]
+    },
+    "CASH": {
+      "group": "control",
+      "sleeves": []
+    },
+    "T14": {
+      "group": "comparison",
+      "sleeves": [
+        [
+          "BTC",
+          14
+        ],
+        [
+          "ETH",
+          14
+        ],
+        [
+          "SOL",
+          14
+        ],
+        [
+          "HYPE",
+          14
+        ]
+      ]
+    },
+    "T21": {
+      "group": "primary",
+      "sleeves": [
+        [
+          "BTC",
+          21
+        ],
+        [
+          "ETH",
+          21
+        ],
+        [
+          "SOL",
+          21
+        ],
+        [
+          "HYPE",
+          21
+        ]
+      ]
+    },
+    "T7": {
+      "group": "primary",
+      "sleeves": [
+        [
+          "BTC",
+          7
+        ],
+        [
+          "ETH",
+          7
+        ],
+        [
+          "SOL",
+          7
+        ],
+        [
+          "HYPE",
+          7
+        ]
+      ]
+    },
+    "T7-BOOK": {
+      "group": "exploratory",
+      "sleeves": [
+        [
+          "BTC",
+          7
+        ],
+        [
+          "ETH",
+          7
+        ],
+        [
+          "SOL",
+          7
+        ],
+        [
+          "HYPE",
+          7
+        ]
+      ]
+    },
+    "T7-STRONG": {
+      "group": "exploratory",
+      "sleeves": [
+        [
+          "BTC",
+          7
+        ],
+        [
+          "ETH",
+          7
+        ],
+        [
+          "SOL",
+          7
+        ],
+        [
+          "HYPE",
+          7
+        ]
+      ]
+    }
+  },
+  "target_end_ms": 1797753600000,
+  "uncommitted_project_changes": false,
+  "verification": null
+}
