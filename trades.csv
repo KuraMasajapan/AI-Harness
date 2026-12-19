@@ -39,3 +39,5 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1797641364,volatility_breakout,open,ETH,1,0.058413,1540.754522,0.0315,vol breakout long
 1797641364,mean_reversion_z,open,SOL,-1,1.576216,59.127068,0.0326,mr short z=2.4
 1797641364,dynamic_grid,open,DOGE,-1,943.341473,0.048665,0.0161,grid upper band short
+1797698330,xsec_rotation,close,ETH,1,0.031117,1562.943437,0.017,rotation pnl=+3.93
+1797698330,xsec_rotation,open,DOGE,1,897.797401,0.050393,0.0158,mom leader +13.14%
