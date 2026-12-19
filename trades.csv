@@ -36,3 +36,6 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1797615840,btc_alt_leadlag,open,ETH,1,0.058213,1499.050326,0.0305,leadlag bmove=+3.7%
 1797628786,trend_long_1h,open,BTC,1,0.002082,45552.569198,0.0332,trend-long entry
 1797628786,btc_alt_leadlag,close,ETH,1,0.058213,1494.050147,0.0304,lag closed pnl=-0.32
+1797641364,volatility_breakout,open,ETH,1,0.058413,1540.754522,0.0315,vol breakout long
+1797641364,mean_reversion_z,open,SOL,-1,1.576216,59.127068,0.0326,mr short z=2.4
+1797641364,dynamic_grid,open,DOGE,-1,943.341473,0.048665,0.0161,grid upper band short
