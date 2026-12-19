@@ -2,13 +2,14 @@ name: paper-validation-24h
 
 "on":
   schedule:
-    - cron: "*/30 * * * *"
+    # Start before each UTC 4h close to absorb scheduler delay.
+    - cron: "50 3,7,11,15,19,23 * * *"
   workflow_dispatch:
     inputs:
       run_id:
         description: Verification run ID (subsequent scheduled ticks resume it)
         type: string
-        default: dryrun-20261218
+        default: dryrun-20261219
         required: false
 
 permissions:
@@ -60,7 +61,7 @@ jobs:
             [[ "$active" =~ ^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$ ]]
           fi
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
-            run_id="${INPUT_RUN_ID:-dryrun-20261218}"
+            run_id="${INPUT_RUN_ID:-dryrun-20261219}"
           elif [[ -n "$active" ]]; then
             run_id="$active"
             if python3 -c 'import json, sys; sys.exit(not json.load(open(sys.argv[1]))["complete"])' \
@@ -74,9 +75,17 @@ jobs:
           fi
           [[ "$run_id" =~ ^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$ ]]
           if [[ -n "$active" && "$run_id" != "$active" ]]; then
-            python3 -c 'import json, sys; sys.exit(not json.load(open(sys.argv[1]))["complete"])' \
-              "$STATE_DIR/paper-validation/$active/state.json" || {
-                echo "::error::The active verification must finish before starting another run."
+            python3 -c '
+          import json, sys, time
+          from pathlib import Path
+
+          directory = Path(sys.argv[1])
+          state = json.loads((directory / "state.json").read_text())
+          market = json.loads((directory / "manifest.json").read_text())["market"]
+          settled_by = state["end_ms"] + market["funding_publication_grace_ms"]
+          sys.exit(not (state["complete"] or time.time_ns() // 1_000_000 >= settled_by))
+          ' "$STATE_DIR/paper-validation/$active" || {
+                echo "::error::The active verification window has not finished."
                 exit 1
               }
           fi
@@ -129,15 +138,21 @@ jobs:
               raise SystemExit
           market_settings = manifest["market"]
           window = market_settings["delay_ms"] + market_settings["entry_wait_after_delay_ms"]
+
+          def deadline(bar):
+              if bar == state["end_ms"]:
+                  return bar + market_settings["funding_publication_grace_ms"]
+              return bar + window
+
           now = clock()
           bar = now // BAR * BAR
-          if now >= bar + window:
+          if now >= deadline(bar):
               bar += BAR
           bar = max(bar, manifest["start_ms"], state["bar_ms"])
           if bar > state["end_ms"] or bar - now > 31 * 60_000:
               raise SystemExit
 
-          # A half-hour snapshot alone cannot observe the preregistered fill window.
+          # Start polling at bar close; the runner enforces the preregistered fill window.
           print(f"Polling live around UTC bar close {bar}", flush=True)
           time.sleep(max(0, (bar - clock()) / 1000))
           engine = Engine(manifest, state)
@@ -145,7 +160,7 @@ jobs:
           try:
               while True:
                   runner.tick()
-                  remaining = (bar + window - clock()) / 1000
+                  remaining = (deadline(bar) - clock()) / 1000
                   if remaining <= 0 or state["complete"]:
                       break
                   time.sleep(min(market_settings["poll_seconds"], remaining))
