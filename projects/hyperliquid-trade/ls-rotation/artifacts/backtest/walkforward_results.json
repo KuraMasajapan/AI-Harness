@@ -1,0 +1,163 @@
+{
+  "folds": [
+    {
+      "fold": 0,
+      "train_start": "2026-06-20 23:00:00+00:00",
+      "train_end": "2026-09-18 23:00:00+00:00",
+      "test_end": "2026-10-18 23:00:00+00:00",
+      "params": {
+        "lookback_hours": 168,
+        "rebalance_hours": 48,
+        "legs": 3,
+        "gross_leverage": 2.5,
+        "position_leverage": 3.0,
+        "taker_fee": 0.00035,
+        "slippage": 0.0005,
+        "liquidation_fee": 0.005,
+        "max_margin_usage": 0.8,
+        "min_order_notional": 5.0,
+        "min_hourly_dollar_volume": 20000.0
+      },
+      "train_metrics": {
+        "start_equity": 100.0,
+        "final_equity": 212.40048995531006,
+        "total_return": 1.1240048995531007,
+        "annualized_return": 20.266994979329294,
+        "sharpe": 3.937251181975793,
+        "max_drawdown": -0.19975199585479508,
+        "hours": 2161,
+        "fees_paid": 4.438087196685999,
+        "net_funding_paid": 3.049376468004926,
+        "turnover_notional": 12185.54084,
+        "liquidations": 1.0,
+        "liquidation_loss_mark": 9.43481,
+        "started": 1.0
+      },
+      "oos_metrics": {
+        "start_equity": 100.0,
+        "final_equity": 122.54090145446601,
+        "total_return": 0.2254090145446601,
+        "annualized_return": 10.880153098171572,
+        "sharpe": 2.8816915772519334,
+        "max_drawdown": -0.16963546069113677,
+        "hours": 721,
+        "fees_paid": 1.31759280275,
+        "net_funding_paid": 0.37655731028429507,
+        "turnover_notional": 3764.5508649999997,
+        "liquidations": 0.0,
+        "liquidation_loss_mark": 0.0,
+        "started": 1.0
+      },
+      "selection_score": 5.5857569893724035
+    },
+    {
+      "fold": 1,
+      "train_start": "2026-07-20 23:00:00+00:00",
+      "train_end": "2026-10-18 23:00:00+00:00",
+      "test_end": "2026-11-17 23:00:00+00:00",
+      "params": {
+        "lookback_hours": 168,
+        "rebalance_hours": 48,
+        "legs": 3,
+        "gross_leverage": 2.5,
+        "position_leverage": 3.0,
+        "taker_fee": 0.00035,
+        "slippage": 0.0005,
+        "liquidation_fee": 0.005,
+        "max_margin_usage": 0.8,
+        "min_order_notional": 5.0,
+        "min_hourly_dollar_volume": 20000.0
+      },
+      "train_metrics": {
+        "start_equity": 100.0,
+        "final_equity": 230.42363561694577,
+        "total_return": 1.3042363561694579,
+        "annualized_return": 28.597532647499936,
+        "sharpe": 3.9474047402072925,
+        "max_drawdown": -0.19845971517791694,
+        "hours": 2161,
+        "fees_paid": 5.05125824035,
+        "net_funding_paid": 2.2247659422050607,
+        "turnover_notional": 14432.166401,
+        "liquidations": 0.0,
+        "liquidation_loss_mark": 0.0,
+        "started": 1.0
+      },
+      "oos_metrics": {
+        "start_equity": 100.0,
+        "final_equity": 108.23756556060496,
+        "total_return": 0.08237565560604954,
+        "annualized_return": 1.6215149650373863,
+        "sharpe": 1.5667607861166448,
+        "max_drawdown": -0.16926833090697568,
+        "hours": 721,
+        "fees_paid": 1.2494232177,
+        "net_funding_paid": 0.47753991069514756,
+        "turnover_notional": 3569.7806219999998,
+        "liquidations": 0.0,
+        "liquidation_loss_mark": 0.0,
+        "started": 1.0
+      },
+      "selection_score": 6.158958022190374
+    },
+    {
+      "fold": 2,
+      "train_start": "2026-08-19 23:00:00+00:00",
+      "train_end": "2026-11-17 23:00:00+00:00",
+      "test_end": "2026-12-16 09:00:00+00:00",
+      "params": {
+        "lookback_hours": 168,
+        "rebalance_hours": 48,
+        "legs": 3,
+        "gross_leverage": 2.5,
+        "position_leverage": 3.0,
+        "taker_fee": 0.00035,
+        "slippage": 0.0005,
+        "liquidation_fee": 0.005,
+        "max_margin_usage": 0.8,
+        "min_order_notional": 5.0,
+        "min_hourly_dollar_volume": 20000.0
+      },
+      "train_metrics": {
+        "start_equity": 100.0,
+        "final_equity": 232.2142259772981,
+        "total_return": 1.3221422597729808,
+        "annualized_return": 29.542093546464812,
+        "sharpe": 3.8812546935490357,
+        "max_drawdown": -0.19898974814583126,
+        "hours": 2161,
+        "fees_paid": 6.393361710750001,
+        "net_funding_paid": 2.358029439452593,
+        "turnover_notional": 18266.747745000004,
+        "liquidations": 0.0,
+        "liquidation_loss_mark": 0.0,
+        "started": 1.0
+      },
+      "oos_metrics": {
+        "start_equity": 100.0,
+        "final_equity": 77.61384215285452,
+        "total_return": -0.22386157847145483,
+        "annualized_return": -0.9615100515660079,
+        "sharpe": -2.6643473565573994,
+        "max_drawdown": -0.3733215789235681,
+        "hours": 683,
+        "fees_paid": 1.9498176910910043,
+        "net_funding_paid": 0.3708280228296427,
+        "turnover_notional": 3298.6074100000005,
+        "liquidations": 4.0,
+        "liquidation_loss_mark": 40.33587333333334,
+        "started": 1.0
+      },
+      "selection_score": 6.1275597168033356
+    }
+  ],
+  "aggregate": {
+    "folds": 3,
+    "mean_fold_return": 0.02797436389308494,
+    "compounded_fold_return": 0.02943343494439321,
+    "mean_fold_sharpe": 0.5947016689370597,
+    "worst_fold_return": -0.22386157847145483,
+    "worst_fold_max_drawdown": -0.3733215789235681,
+    "total_liquidations": 4
+  }
+}
