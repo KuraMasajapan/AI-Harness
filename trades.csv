@@ -41,3 +41,6 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1797641364,dynamic_grid,open,DOGE,-1,943.341473,0.048665,0.0161,grid upper band short
 1797698330,xsec_rotation,close,ETH,1,0.031117,1562.943437,0.017,rotation pnl=+3.93
 1797698330,xsec_rotation,open,DOGE,1,897.797401,0.050393,0.0158,mom leader +13.14%
+1797710292,volatility_breakout,close,ETH,1,0.058413,1543.445176,0.0316,breakout trail exit pnl=+0.13
+1797710292,pairs_soleth,close,SOL,1,0.791699,59.774013,0.0166,pair converged pnl=+1.78
+1797710292,pairs_soleth,close,ETH,-1,0.030939,1543.754606,0.0167,pair converged pnl=-2.25
