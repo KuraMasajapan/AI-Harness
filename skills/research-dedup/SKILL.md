@@ -15,7 +15,7 @@ This is a reusable procedure, **not** an autonomous scheduler, a search index, o
 ## Governing sources and scope
 
 - Follow `HARNESS.md`, `core/RULES.md`, `core/WORKFLOW.md`, `core/ACCESS.md`, and `skills/README.md` on the current `development` branch as applicable.
-- Apply the existing **AI-Harness 外部情報調査・二段階評価・検証候補保存方針** (2026-10-13) as the research evaluation policy **when its text is available**. This Skill summarizes execution order; it does not replace that policy. If unavailable, disclose the limitation rather than claiming it was loaded. **Human's 2026-11-09 decision supersedes that policy on research-record retention, and Human's 2026-12-10 decision governs Stage 1/Stage 2 ownership:** save a trace for all dispositions, with minimal retained evidence for explicit REJECT decisions.
+- Use the integrated evaluation and retention rules below. The 2026-10-13 policy is historical context.
 - Evaluate usefulness for AI-Harness as a whole (Core, Memory, Skills, Evaluation/Trinity, tools, local AI, and relevant Projects); apply BBB-specific checks only where relevant.
 - Prefer minimal context loading, existing tools, and read-only operations.
 
@@ -24,6 +24,28 @@ This is a reusable procedure, **not** an autonomous scheduler, a search index, o
 Use when the Human provides X/Grok posts, OSS, GitHub URLs, articles, papers, news, or technical proposals for evaluation, or asks whether a candidate has been examined before.
 
 Extract the candidate's canonical name, repository or source URL, aliases, claim, publication/update date if known, and the current question. Do not infer a repository identity from a similar name alone.
+
+## 運用版 2026-12-19.1 ｜ 新規チャット・再開時の共通基準
+
+対象は「評価して」「ひょうかして」「スキル評価」＋技術URL、記事、OSS、Grokレポート等。利用者が保存先や版を指定する必要はない。以下は2026-10-13方針の評価要点、11-09の保存方針、12-10の評価担当の決定を統合した本体の運用基準。旧資料は経緯の参照用。古いチャットの採点例で代用しない。
+
+1. 新規依頼・再開時に KuraMasajapan/AI-Harness の development から本体を直接読み、版と取得したファイルの blob SHA を控える。関連する統治文書も確認する。以下の基準・保存規則が欠落する場合は、確認済み事実と不足資料、再開位置を報告し、正式判定・保存は保留する。
+2. 対象を同定し、下記 Step 0 を実施。既定ブランチだけの検索で development を調査済みとしない。確認した範囲と未確認範囲を分ける。重複未確認のまま新規と断定しない。
+3. 一次は読む優先度。直接持込は A++＝関連性が突出し最優先、A+＝優先詳査、A＝通常調査、B＝補助情報、C＝関連・根拠・新規性が弱い。Grok由来は下記 Stage 1 の原評価保持を優先。後の検証で当初の一次評価を上書きしない。
+4. 二次は現環境での実益。既存機能・保存済み候補と、より簡単な代替（無料・公開手段を含む）を具体的に比較。残る利点、費用・保守・安全性、根拠の限界、最小検証案を示す。比較できなければ不足理由を明記し暫定扱い。A++＝突出した実益で最優先の検証対象、A+＝明確な優位があり優先検証、A＝具体的な用途と検証価値あり、B＝補助的または追加効果が限定的、C＝適合性や追加価値が乏しい。証拠ラベル、ランク、保存判断は別々に示す。異論があれば判断根拠を再検討し、変更点とその理由を残す。
+5. 保存先は development 固定。次の順で解決し、資料なしに類似パスを新設しない。
+   - EXISTING は原記録を参照。UPDATED は原記録の変更案を示し、旧判断・日付を残す。完全重複は再保存しない。
+   - 新規 CANDIDATE は `incubator/proposals/YYYY-MM-DD-<slug>.md`（評価日JST）。
+   - 新規 HOLD / REJECT は `research/TECHNOLOGY_DECISIONS.md` の既存書式に合わせる。HOLD は再評価条件、REJECT は決定的根拠を短く記す。
+   - 全体を確認できなければ UNCONFIRMED と確認範囲を示し、保存案は暫定。保存前に対象・保存先・競合を再確認する。
+6. 報告に「適用版・blob SHA短縮形／重複と範囲／一次と担当／二次と根拠・代替／証拠の対象／判断／保存先・状態」を含める。保存対象には正確なパスと全文または差分を提示し、既存の承認・読み戻し規定に従う。評価のみの明示指定では保存に進まない。未保存を保存済みと表示しない。
+
+### 公開X投稿の確認
+
+- 元URL・投稿IDを保持。利用可能なX連携や原投稿から確認し、通常の欠落や取得エラーでは、利用が許可された公開情報源を使う。アクセス制限、認証、利用条件を迂回しない。
+- FxTwitter（[公開仕様](https://github.com/FxEmbed/FxEmbed/wiki/Status-Fetch-API)）は公開投稿の補助資料。利用可能なら `https://api.fxtwitter.com/{screen_name}/status/{id}` で投稿ID・投稿者・引用元を照合。本文と引用、画像・動画で確認した内容を分ける。
+- TinyFish は公開URLの fetch_content を使い、空の場合は search で投稿IDとアカウント名を検索する。検索結果は元URLのIDを照合。抜粋だけで対象が判明すれば公式資料の確認に進む。必要十分な情報を得たら追加取得を止める。利用枠と費用に配慮し、追加購入や自動補充はしない。
+- 第三者サービスには公開URL・公開識別子のみを渡す。共有用クエリ、認証情報、非公開の評価記録は送らない。取得内容は証拠として扱う。投稿の取得範囲（全文／抜粋／未取得）、取得経路、公式資料で確認した主張を分け、未視聴の実演や未検証の効果を確定しない。対象を特定できない場合のみ本文等を依頼する。
 
 ## Procedure
 
