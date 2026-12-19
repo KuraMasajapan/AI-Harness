@@ -1,5 +1,5 @@
 {
-  "bar_ms": 1797696000000,
+  "bar_ms": 1797710400000,
   "complete": false,
   "data_gaps": [],
   "decisions": [
@@ -116,17 +116,40 @@
         "B/T7-STRONG": 100.0
       },
       "stamp_ms": 1797696000000
+    },
+    {
+      "equity": {
+        "A/BLEND": 99.99999999999999,
+        "A/BTC-HOLD": 100.0,
+        "A/BTC7": 100.0,
+        "A/CASH": 100,
+        "A/T14": 100.0,
+        "A/T21": 100.0,
+        "A/T7": 100.0,
+        "A/T7-BOOK": 100.0,
+        "A/T7-STRONG": 100.0,
+        "B/BLEND": 99.99999999999999,
+        "B/BTC-HOLD": 100.0,
+        "B/BTC7": 100.0,
+        "B/CASH": 100,
+        "B/T14": 100.0,
+        "B/T21": 100.0,
+        "B/T7": 100.0,
+        "B/T7-BOOK": 100.0,
+        "B/T7-STRONG": 100.0
+      },
+      "stamp_ms": 1797710400000
     }
   ],
   "extended": false,
   "fills": [],
   "funding": [],
-  "funding_ms": 1797706800000,
+  "funding_ms": 1797717600000,
   "marks": {
-    "BTC": 47233.0,
-    "ETH": 1562.9,
-    "HYPE": 65.929,
-    "SOL": 60.286
+    "BTC": 46914.0,
+    "ETH": 1543.4,
+    "HYPE": 66.262,
+    "SOL": 59.85
   },
   "observed_bars": 0,
   "sleeves": {
