@@ -194,3 +194,42 @@ Implementation: NOT IMPLEMENTED
 Installation: NONE
 
 保存は導入・アカウント接続・課金・インストール・Core/TRINITY変更を承認するものではない。
+
+## 2026-12-19 — BotArk
+
+Source: Human-submitted
+一次評価：A++
+二次評価：A+
+Evidence: CONFIRMED（公開仕様・部分的コード確認）
+Dedup: UNCONFIRMED
+Decision: HOLD
+
+投稿：
+https://x.com/dldx028/status/2133910170120126696
+
+公式：
+https://github.com/qybaihe/botark
+https://github.com/qybaihe/botark/releases/tag/v0.22.0
+
+MITライセンスのElectron製マルチAI統合環境。
+Muse、ChatGPT Dot、Grok、Hermes等を統合。
+自動メンションによる共同作業ルーム、
+ローカルMCP、Slack連携、スマホ遠隔承認を提供。
+
+叠号、Crosswalk、既存Slack連携と機能重複。
+Hermes直接対応、共同作業の制御、
+スマホ承認機能に追加の研究価値を認める。
+
+認証情報の取り扱い、非公式通信方式への依存、
+サービス利用規約との整合性、
+配布物の安全性、PC停止時の動作が未確認。
+
+本アカウントへの接続は保留。
+認証方式・外部通信・依存関係・権限境界の
+静的検証後に再評価する。
+
+共同作業ルームの設計はAI-Harness及び
+TRINITYの将来設計における参照候補とする。
+
+Implementation: NOT IMPLEMENTED
+Installation: NONE
