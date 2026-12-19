@@ -233,3 +233,18 @@ TRINITYの将来設計における参照候補とする。
 
 Implementation: NOT IMPLEMENTED
 Installation: NONE
+
+## 2026-12-04 — Qwen4-35B-A3B
+
+保存日：2026-12-19 JST（当時の評価履歴と受信記録から再構成した要約）
+Source: Grok / Harness Inbox rectnBq1BDSiJamce
+出典：https://huggingface.co/Qwen/Qwen4-35B-A3B
+Grok原評価：HIGH / CONFIRMED / EXPERIMENT
+当時の評価記録：一次 A+、二次 B
+Evidence: CONFIRMED（モデル公開仕様）
+Decision: HOLD
+
+ローカルAI候補。推論で活性化するパラメータ数だけではモデル全体のメモリ要件を判断できない。検討中のRTX 3060 12GB単体での運用には制約があり、CPU・RAMへの分散時の速度も未確認。小型モデルを優先し、手元の構成に合う量子化版のメモリ消費・応答速度と実行コードの安全性を確認できた時点で再評価する。
+
+Implementation: NOT IMPLEMENTED
+Installation: NONE
