@@ -1,6 +1,10 @@
 # Skills
 # スキル
 
+## 技術評価の入口
+
+「評価して」「スキル評価」＋技術URL、Grokレポート、過去の評価の再開時は、まず **development** の [research-dedup](https://github.com/KuraMasajapan/AI-Harness/blob/development/skills/research-dedup/SKILL.md) を直接読む。評価基準・保存先はこの本体で管理する。取得できない場合は事実確認までとし、過去の会話から正式判定を補わない。評価依頼だけでは書き込みや導入を承認したことにならない。
+
 ## 1. Purpose
 ## 1. 目的
 
