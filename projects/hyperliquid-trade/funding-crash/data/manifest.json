@@ -1,0 +1,25 @@
+{
+  "downloaded_at": "2026-12-16T10:48:52.681471+00:00",
+  "start_ms": 1765855008000,
+  "end_ms": 1797415200000,
+  "coins": {
+    "BTC": {
+      "candle_rows": 4999,
+      "funding_rows": 8767,
+      "candles": "btc_candles_1h.csv",
+      "funding": "btc_funding_1h.csv"
+    },
+    "ETH": {
+      "candle_rows": 4999,
+      "funding_rows": 8767,
+      "candles": "eth_candles_1h.csv",
+      "funding": "eth_funding_1h.csv"
+    },
+    "SOL": {
+      "candle_rows": 5003,
+      "funding_rows": 8767,
+      "candles": "sol_candles_1h.csv",
+      "funding": "sol_funding_1h.csv"
+    }
+  }
+}
