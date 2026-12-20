@@ -49,3 +49,5 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1797731049,xsec_rotation,open,ETH,1,0.028812,1564.456665,0.0158,mom leader +11.87%
 1797750566,xsec_rotation,close,ETH,1,0.028812,1543.645391,0.0156,rotation pnl=-0.62
 1797750566,xsec_rotation,open,DOGE,1,908.312124,0.049574,0.0158,mom leader +12.37%
+1797789192,xsec_rotation,close,DOGE,1,908.312124,0.049636,0.0158,rotation pnl=+0.04
+1797789192,xsec_rotation,open,ETH,1,0.028995,1549.055122,0.0157,mom leader +15.45%
