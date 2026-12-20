@@ -1,6 +1,6 @@
 # dryrun-20261219 — verify
 
-Complete: False. Real-money verdict: **NO-GO**.
+Complete: True. Real-money verdict: **NO-GO**.
 
 Verification: not_eligible; not included in main scores.
 
