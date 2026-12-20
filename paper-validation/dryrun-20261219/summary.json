@@ -3,7 +3,7 @@
   "conditions": {
     "A/BLEND": {
       "avg_trade_pnl": null,
-      "book_missing_or_stale": 0,
+      "book_missing_or_stale": 12,
       "buy_fills": 0,
       "closed": 0,
       "closed_net_pnl": 0,
@@ -40,7 +40,9 @@
         "win": 0,
         "win_rate": null
       },
-      "skips": {},
+      "skips": {
+        "book_missing_or_stale": 12
+      },
       "slippage": 0,
       "spread": 0,
       "strategy": "BLEND",
@@ -109,7 +111,7 @@
     },
     "A/BTC7": {
       "avg_trade_pnl": null,
-      "book_missing_or_stale": 0,
+      "book_missing_or_stale": 1,
       "buy_fills": 0,
       "closed": 0,
       "closed_net_pnl": 0,
@@ -146,7 +148,9 @@
         "win": 0,
         "win_rate": null
       },
-      "skips": {},
+      "skips": {
+        "book_missing_or_stale": 1
+      },
       "slippage": 0,
       "spread": 0,
       "strategy": "BTC7",
@@ -213,7 +217,7 @@
     },
     "A/T14": {
       "avg_trade_pnl": null,
-      "book_missing_or_stale": 0,
+      "book_missing_or_stale": 4,
       "buy_fills": 0,
       "closed": 0,
       "closed_net_pnl": 0,
@@ -250,7 +254,9 @@
         "win": 0,
         "win_rate": null
       },
-      "skips": {},
+      "skips": {
+        "book_missing_or_stale": 4
+      },
       "slippage": 0,
       "spread": 0,
       "strategy": "T14",
@@ -265,7 +271,7 @@
     },
     "A/T21": {
       "avg_trade_pnl": null,
-      "book_missing_or_stale": 0,
+      "book_missing_or_stale": 4,
       "buy_fills": 0,
       "closed": 0,
       "closed_net_pnl": 0,
@@ -302,7 +308,9 @@
         "win": 0,
         "win_rate": null
       },
-      "skips": {},
+      "skips": {
+        "book_missing_or_stale": 4
+      },
       "slippage": 0,
       "spread": 0,
       "strategy": "T21",
@@ -317,7 +325,7 @@
     },
     "A/T7": {
       "avg_trade_pnl": null,
-      "book_missing_or_stale": 0,
+      "book_missing_or_stale": 4,
       "buy_fills": 0,
       "closed": 0,
       "closed_net_pnl": 0,
@@ -354,7 +362,9 @@
         "win": 0,
         "win_rate": null
       },
-      "skips": {},
+      "skips": {
+        "book_missing_or_stale": 4
+      },
       "slippage": 0,
       "spread": 0,
       "strategy": "T7",
@@ -369,7 +379,7 @@
     },
     "A/T7-BOOK": {
       "avg_trade_pnl": null,
-      "book_missing_or_stale": 0,
+      "book_missing_or_stale": 4,
       "buy_fills": 0,
       "closed": 0,
       "closed_net_pnl": 0,
@@ -406,7 +416,9 @@
         "win": 0,
         "win_rate": null
       },
-      "skips": {},
+      "skips": {
+        "book_missing_or_stale": 4
+      },
       "slippage": 0,
       "spread": 0,
       "strategy": "T7-BOOK",
@@ -421,7 +433,7 @@
     },
     "A/T7-STRONG": {
       "avg_trade_pnl": null,
-      "book_missing_or_stale": 0,
+      "book_missing_or_stale": 3,
       "buy_fills": 0,
       "closed": 0,
       "closed_net_pnl": 0,
@@ -458,7 +470,10 @@
         "win": 0,
         "win_rate": null
       },
-      "skips": {},
+      "skips": {
+        "book_missing_or_stale": 3,
+        "no_signal": 1
+      },
       "slippage": 0,
       "spread": 0,
       "strategy": "T7-STRONG",
@@ -510,7 +525,9 @@
         "win": 0,
         "win_rate": null
       },
-      "skips": {},
+      "skips": {
+        "below_min_order": 12
+      },
       "slippage": 0,
       "spread": 0,
       "strategy": "BLEND",
@@ -579,7 +596,7 @@
     },
     "B/BTC7": {
       "avg_trade_pnl": null,
-      "book_missing_or_stale": 0,
+      "book_missing_or_stale": 1,
       "buy_fills": 0,
       "closed": 0,
       "closed_net_pnl": 0,
@@ -616,7 +633,9 @@
         "win": 0,
         "win_rate": null
       },
-      "skips": {},
+      "skips": {
+        "book_missing_or_stale": 1
+      },
       "slippage": 0,
       "spread": 0,
       "strategy": "BTC7",
@@ -720,7 +739,9 @@
         "win": 0,
         "win_rate": null
       },
-      "skips": {},
+      "skips": {
+        "below_min_order": 4
+      },
       "slippage": 0,
       "spread": 0,
       "strategy": "T14",
@@ -772,7 +793,9 @@
         "win": 0,
         "win_rate": null
       },
-      "skips": {},
+      "skips": {
+        "below_min_order": 4
+      },
       "slippage": 0,
       "spread": 0,
       "strategy": "T21",
@@ -824,7 +847,9 @@
         "win": 0,
         "win_rate": null
       },
-      "skips": {},
+      "skips": {
+        "below_min_order": 4
+      },
       "slippage": 0,
       "spread": 0,
       "strategy": "T7",
@@ -876,7 +901,9 @@
         "win": 0,
         "win_rate": null
       },
-      "skips": {},
+      "skips": {
+        "below_min_order": 4
+      },
       "slippage": 0,
       "spread": 0,
       "strategy": "T7-BOOK",
@@ -928,7 +955,10 @@
         "win": 0,
         "win_rate": null
       },
-      "skips": {},
+      "skips": {
+        "below_min_order": 3,
+        "no_signal": 1
+      },
       "slippage": 0,
       "spread": 0,
       "strategy": "T7-STRONG",

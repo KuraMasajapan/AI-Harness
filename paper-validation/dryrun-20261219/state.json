@@ -1,5 +1,5 @@
 {
-  "bar_ms": 1797710400000,
+  "bar_ms": 1797724800000,
   "complete": false,
   "data_gaps": [],
   "decisions": [
@@ -44,6 +44,905 @@
       "observed_ms": 1797687469873,
       "reason": "book_missing_or_stale",
       "sleeve": "B/BTC-HOLD/BTC/0"
+    },
+    {
+      "action": "hold",
+      "bar_ms": 1797724800000,
+      "reason": "cash_control",
+      "sleeve": "A/CASH"
+    },
+    {
+      "action": "hold",
+      "bar_ms": 1797724800000,
+      "reason": "cash_control",
+      "sleeve": "B/CASH"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 0.8950713642890551,
+      "bar_ms": 1797724800000,
+      "fraction": 0.22344587032885105,
+      "momentum": 0.09200603318250378,
+      "reason": "trend_signal",
+      "side": 1,
+      "sleeve": "A/BLEND/BTC/14"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 0.8950713642890551,
+      "bar_ms": 1797724800000,
+      "fraction": 0.22344587032885105,
+      "momentum": -0.20684947668245326,
+      "reason": "trend_signal",
+      "side": -1,
+      "sleeve": "A/BLEND/BTC/21"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 0.8950713642890551,
+      "bar_ms": 1797724800000,
+      "fraction": 0.22344587032885105,
+      "momentum": -0.011489906946457453,
+      "reason": "trend_signal",
+      "side": -1,
+      "sleeve": "A/BLEND/BTC/7"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 0.9697797767908114,
+      "bar_ms": 1797724800000,
+      "fraction": 0.20623238882320133,
+      "momentum": 0.17634667469154378,
+      "reason": "trend_signal",
+      "side": 1,
+      "sleeve": "A/BLEND/ETH/14"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 0.9697797767908114,
+      "bar_ms": 1797724800000,
+      "fraction": 0.20623238882320133,
+      "momentum": -0.05040689906473946,
+      "reason": "trend_signal",
+      "side": -1,
+      "sleeve": "A/BLEND/ETH/21"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 0.9697797767908114,
+      "bar_ms": 1797724800000,
+      "fraction": 0.20623238882320133,
+      "momentum": 0.07286949361877315,
+      "reason": "trend_signal",
+      "side": 1,
+      "sleeve": "A/BLEND/ETH/7"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 1.088681971422902,
+      "bar_ms": 1797724800000,
+      "fraction": 0.18370837880102028,
+      "momentum": 0.13101995037895525,
+      "reason": "trend_signal",
+      "side": 1,
+      "sleeve": "A/BLEND/HYPE/14"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 1.088681971422902,
+      "bar_ms": 1797724800000,
+      "fraction": 0.18370837880102028,
+      "momentum": 0.061279160620604976,
+      "reason": "trend_signal",
+      "side": 1,
+      "sleeve": "A/BLEND/HYPE/21"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 1.088681971422902,
+      "bar_ms": 1797724800000,
+      "fraction": 0.18370837880102028,
+      "momentum": 0.12298580997857154,
+      "reason": "trend_signal",
+      "side": 1,
+      "sleeve": "A/BLEND/HYPE/7"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 0.9172561193704325,
+      "bar_ms": 1797724800000,
+      "fraction": 0.218041608855411,
+      "momentum": 0.06445629901787607,
+      "reason": "trend_signal",
+      "side": 1,
+      "sleeve": "A/BLEND/SOL/14"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 0.9172561193704325,
+      "bar_ms": 1797724800000,
+      "fraction": 0.218041608855411,
+      "momentum": -0.14533102626652294,
+      "reason": "trend_signal",
+      "side": -1,
+      "sleeve": "A/BLEND/SOL/21"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 0.9172561193704325,
+      "bar_ms": 1797724800000,
+      "fraction": 0.218041608855411,
+      "momentum": 0.05565482446920328,
+      "reason": "trend_signal",
+      "side": 1,
+      "sleeve": "A/BLEND/SOL/7"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 0.8950713642890551,
+      "bar_ms": 1797724800000,
+      "fraction": 0.22344587032885105,
+      "momentum": -0.011489906946457453,
+      "reason": "trend_signal",
+      "side": -1,
+      "sleeve": "A/BTC7/BTC/7"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 0.8950713642890551,
+      "bar_ms": 1797724800000,
+      "fraction": 0.22344587032885105,
+      "momentum": 0.09200603318250378,
+      "reason": "trend_signal",
+      "side": 1,
+      "sleeve": "A/T14/BTC/14"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 0.9697797767908114,
+      "bar_ms": 1797724800000,
+      "fraction": 0.20623238882320133,
+      "momentum": 0.17634667469154378,
+      "reason": "trend_signal",
+      "side": 1,
+      "sleeve": "A/T14/ETH/14"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 1.088681971422902,
+      "bar_ms": 1797724800000,
+      "fraction": 0.18370837880102028,
+      "momentum": 0.13101995037895525,
+      "reason": "trend_signal",
+      "side": 1,
+      "sleeve": "A/T14/HYPE/14"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 0.9172561193704325,
+      "bar_ms": 1797724800000,
+      "fraction": 0.218041608855411,
+      "momentum": 0.06445629901787607,
+      "reason": "trend_signal",
+      "side": 1,
+      "sleeve": "A/T14/SOL/14"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 0.8950713642890551,
+      "bar_ms": 1797724800000,
+      "fraction": 0.22344587032885105,
+      "momentum": -0.20684947668245326,
+      "reason": "trend_signal",
+      "side": -1,
+      "sleeve": "A/T21/BTC/21"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 0.9697797767908114,
+      "bar_ms": 1797724800000,
+      "fraction": 0.20623238882320133,
+      "momentum": -0.05040689906473946,
+      "reason": "trend_signal",
+      "side": -1,
+      "sleeve": "A/T21/ETH/21"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 1.088681971422902,
+      "bar_ms": 1797724800000,
+      "fraction": 0.18370837880102028,
+      "momentum": 0.061279160620604976,
+      "reason": "trend_signal",
+      "side": 1,
+      "sleeve": "A/T21/HYPE/21"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 0.9172561193704325,
+      "bar_ms": 1797724800000,
+      "fraction": 0.218041608855411,
+      "momentum": -0.14533102626652294,
+      "reason": "trend_signal",
+      "side": -1,
+      "sleeve": "A/T21/SOL/21"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 0.8950713642890551,
+      "bar_ms": 1797724800000,
+      "fraction": 0.22344587032885105,
+      "momentum": -0.011489906946457453,
+      "reason": "trend_signal",
+      "side": -1,
+      "sleeve": "A/T7-BOOK/BTC/7"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 0.9697797767908114,
+      "bar_ms": 1797724800000,
+      "fraction": 0.20623238882320133,
+      "momentum": 0.07286949361877315,
+      "reason": "trend_signal",
+      "side": 1,
+      "sleeve": "A/T7-BOOK/ETH/7"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 1.088681971422902,
+      "bar_ms": 1797724800000,
+      "fraction": 0.18370837880102028,
+      "momentum": 0.12298580997857154,
+      "reason": "trend_signal",
+      "side": 1,
+      "sleeve": "A/T7-BOOK/HYPE/7"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 0.9172561193704325,
+      "bar_ms": 1797724800000,
+      "fraction": 0.218041608855411,
+      "momentum": 0.05565482446920328,
+      "reason": "trend_signal",
+      "side": 1,
+      "sleeve": "A/T7-BOOK/SOL/7"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 0.8950713642890551,
+      "bar_ms": 1797724800000,
+      "momentum": -0.011489906946457453,
+      "reason": "no_signal",
+      "sleeve": "A/T7-STRONG/BTC/7"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 0.9697797767908114,
+      "bar_ms": 1797724800000,
+      "fraction": 0.20623238882320133,
+      "momentum": 0.07286949361877315,
+      "reason": "trend_signal",
+      "side": 1,
+      "sleeve": "A/T7-STRONG/ETH/7"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 1.088681971422902,
+      "bar_ms": 1797724800000,
+      "fraction": 0.18370837880102028,
+      "momentum": 0.12298580997857154,
+      "reason": "trend_signal",
+      "side": 1,
+      "sleeve": "A/T7-STRONG/HYPE/7"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 0.9172561193704325,
+      "bar_ms": 1797724800000,
+      "fraction": 0.218041608855411,
+      "momentum": 0.05565482446920328,
+      "reason": "trend_signal",
+      "side": 1,
+      "sleeve": "A/T7-STRONG/SOL/7"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 0.8950713642890551,
+      "bar_ms": 1797724800000,
+      "fraction": 0.22344587032885105,
+      "momentum": -0.011489906946457453,
+      "reason": "trend_signal",
+      "side": -1,
+      "sleeve": "A/T7/BTC/7"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 0.9697797767908114,
+      "bar_ms": 1797724800000,
+      "fraction": 0.20623238882320133,
+      "momentum": 0.07286949361877315,
+      "reason": "trend_signal",
+      "side": 1,
+      "sleeve": "A/T7/ETH/7"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 1.088681971422902,
+      "bar_ms": 1797724800000,
+      "fraction": 0.18370837880102028,
+      "momentum": 0.12298580997857154,
+      "reason": "trend_signal",
+      "side": 1,
+      "sleeve": "A/T7/HYPE/7"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 0.9172561193704325,
+      "bar_ms": 1797724800000,
+      "fraction": 0.218041608855411,
+      "momentum": 0.05565482446920328,
+      "reason": "trend_signal",
+      "side": 1,
+      "sleeve": "A/T7/SOL/7"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 0.8950713642890551,
+      "bar_ms": 1797724800000,
+      "fraction": 0.22344587032885105,
+      "momentum": 0.09200603318250378,
+      "reason": "below_min_order",
+      "side": 1,
+      "sleeve": "B/BLEND/BTC/14"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 0.8950713642890551,
+      "bar_ms": 1797724800000,
+      "fraction": 0.22344587032885105,
+      "momentum": -0.20684947668245326,
+      "reason": "below_min_order",
+      "side": -1,
+      "sleeve": "B/BLEND/BTC/21"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 0.8950713642890551,
+      "bar_ms": 1797724800000,
+      "fraction": 0.22344587032885105,
+      "momentum": -0.011489906946457453,
+      "reason": "below_min_order",
+      "side": -1,
+      "sleeve": "B/BLEND/BTC/7"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 0.9697797767908114,
+      "bar_ms": 1797724800000,
+      "fraction": 0.20623238882320133,
+      "momentum": 0.17634667469154378,
+      "reason": "below_min_order",
+      "side": 1,
+      "sleeve": "B/BLEND/ETH/14"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 0.9697797767908114,
+      "bar_ms": 1797724800000,
+      "fraction": 0.20623238882320133,
+      "momentum": -0.05040689906473946,
+      "reason": "below_min_order",
+      "side": -1,
+      "sleeve": "B/BLEND/ETH/21"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 0.9697797767908114,
+      "bar_ms": 1797724800000,
+      "fraction": 0.20623238882320133,
+      "momentum": 0.07286949361877315,
+      "reason": "below_min_order",
+      "side": 1,
+      "sleeve": "B/BLEND/ETH/7"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 1.088681971422902,
+      "bar_ms": 1797724800000,
+      "fraction": 0.18370837880102028,
+      "momentum": 0.13101995037895525,
+      "reason": "below_min_order",
+      "side": 1,
+      "sleeve": "B/BLEND/HYPE/14"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 1.088681971422902,
+      "bar_ms": 1797724800000,
+      "fraction": 0.18370837880102028,
+      "momentum": 0.061279160620604976,
+      "reason": "below_min_order",
+      "side": 1,
+      "sleeve": "B/BLEND/HYPE/21"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 1.088681971422902,
+      "bar_ms": 1797724800000,
+      "fraction": 0.18370837880102028,
+      "momentum": 0.12298580997857154,
+      "reason": "below_min_order",
+      "side": 1,
+      "sleeve": "B/BLEND/HYPE/7"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 0.9172561193704325,
+      "bar_ms": 1797724800000,
+      "fraction": 0.218041608855411,
+      "momentum": 0.06445629901787607,
+      "reason": "below_min_order",
+      "side": 1,
+      "sleeve": "B/BLEND/SOL/14"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 0.9172561193704325,
+      "bar_ms": 1797724800000,
+      "fraction": 0.218041608855411,
+      "momentum": -0.14533102626652294,
+      "reason": "below_min_order",
+      "side": -1,
+      "sleeve": "B/BLEND/SOL/21"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 0.9172561193704325,
+      "bar_ms": 1797724800000,
+      "fraction": 0.218041608855411,
+      "momentum": 0.05565482446920328,
+      "reason": "below_min_order",
+      "side": 1,
+      "sleeve": "B/BLEND/SOL/7"
+    },
+    {
+      "action": "entry_requested",
+      "annual_vol": 0.8950713642890551,
+      "bar_ms": 1797724800000,
+      "fraction": 0.22344587032885105,
+      "momentum": -0.011489906946457453,
+      "reason": "trend_signal",
+      "side": -1,
+      "sleeve": "B/BTC7/BTC/7"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 0.8950713642890551,
+      "bar_ms": 1797724800000,
+      "fraction": 0.22344587032885105,
+      "momentum": 0.09200603318250378,
+      "reason": "below_min_order",
+      "side": 1,
+      "sleeve": "B/T14/BTC/14"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 0.9697797767908114,
+      "bar_ms": 1797724800000,
+      "fraction": 0.20623238882320133,
+      "momentum": 0.17634667469154378,
+      "reason": "below_min_order",
+      "side": 1,
+      "sleeve": "B/T14/ETH/14"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 1.088681971422902,
+      "bar_ms": 1797724800000,
+      "fraction": 0.18370837880102028,
+      "momentum": 0.13101995037895525,
+      "reason": "below_min_order",
+      "side": 1,
+      "sleeve": "B/T14/HYPE/14"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 0.9172561193704325,
+      "bar_ms": 1797724800000,
+      "fraction": 0.218041608855411,
+      "momentum": 0.06445629901787607,
+      "reason": "below_min_order",
+      "side": 1,
+      "sleeve": "B/T14/SOL/14"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 0.8950713642890551,
+      "bar_ms": 1797724800000,
+      "fraction": 0.22344587032885105,
+      "momentum": -0.20684947668245326,
+      "reason": "below_min_order",
+      "side": -1,
+      "sleeve": "B/T21/BTC/21"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 0.9697797767908114,
+      "bar_ms": 1797724800000,
+      "fraction": 0.20623238882320133,
+      "momentum": -0.05040689906473946,
+      "reason": "below_min_order",
+      "side": -1,
+      "sleeve": "B/T21/ETH/21"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 1.088681971422902,
+      "bar_ms": 1797724800000,
+      "fraction": 0.18370837880102028,
+      "momentum": 0.061279160620604976,
+      "reason": "below_min_order",
+      "side": 1,
+      "sleeve": "B/T21/HYPE/21"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 0.9172561193704325,
+      "bar_ms": 1797724800000,
+      "fraction": 0.218041608855411,
+      "momentum": -0.14533102626652294,
+      "reason": "below_min_order",
+      "side": -1,
+      "sleeve": "B/T21/SOL/21"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 0.8950713642890551,
+      "bar_ms": 1797724800000,
+      "fraction": 0.22344587032885105,
+      "momentum": -0.011489906946457453,
+      "reason": "below_min_order",
+      "side": -1,
+      "sleeve": "B/T7-BOOK/BTC/7"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 0.9697797767908114,
+      "bar_ms": 1797724800000,
+      "fraction": 0.20623238882320133,
+      "momentum": 0.07286949361877315,
+      "reason": "below_min_order",
+      "side": 1,
+      "sleeve": "B/T7-BOOK/ETH/7"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 1.088681971422902,
+      "bar_ms": 1797724800000,
+      "fraction": 0.18370837880102028,
+      "momentum": 0.12298580997857154,
+      "reason": "below_min_order",
+      "side": 1,
+      "sleeve": "B/T7-BOOK/HYPE/7"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 0.9172561193704325,
+      "bar_ms": 1797724800000,
+      "fraction": 0.218041608855411,
+      "momentum": 0.05565482446920328,
+      "reason": "below_min_order",
+      "side": 1,
+      "sleeve": "B/T7-BOOK/SOL/7"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 0.8950713642890551,
+      "bar_ms": 1797724800000,
+      "momentum": -0.011489906946457453,
+      "reason": "no_signal",
+      "sleeve": "B/T7-STRONG/BTC/7"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 0.9697797767908114,
+      "bar_ms": 1797724800000,
+      "fraction": 0.20623238882320133,
+      "momentum": 0.07286949361877315,
+      "reason": "below_min_order",
+      "side": 1,
+      "sleeve": "B/T7-STRONG/ETH/7"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 1.088681971422902,
+      "bar_ms": 1797724800000,
+      "fraction": 0.18370837880102028,
+      "momentum": 0.12298580997857154,
+      "reason": "below_min_order",
+      "side": 1,
+      "sleeve": "B/T7-STRONG/HYPE/7"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 0.9172561193704325,
+      "bar_ms": 1797724800000,
+      "fraction": 0.218041608855411,
+      "momentum": 0.05565482446920328,
+      "reason": "below_min_order",
+      "side": 1,
+      "sleeve": "B/T7-STRONG/SOL/7"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 0.8950713642890551,
+      "bar_ms": 1797724800000,
+      "fraction": 0.22344587032885105,
+      "momentum": -0.011489906946457453,
+      "reason": "below_min_order",
+      "side": -1,
+      "sleeve": "B/T7/BTC/7"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 0.9697797767908114,
+      "bar_ms": 1797724800000,
+      "fraction": 0.20623238882320133,
+      "momentum": 0.07286949361877315,
+      "reason": "below_min_order",
+      "side": 1,
+      "sleeve": "B/T7/ETH/7"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 1.088681971422902,
+      "bar_ms": 1797724800000,
+      "fraction": 0.18370837880102028,
+      "momentum": 0.12298580997857154,
+      "reason": "below_min_order",
+      "side": 1,
+      "sleeve": "B/T7/HYPE/7"
+    },
+    {
+      "action": "skip",
+      "annual_vol": 0.9172561193704325,
+      "bar_ms": 1797724800000,
+      "fraction": 0.218041608855411,
+      "momentum": 0.05565482446920328,
+      "reason": "below_min_order",
+      "side": 1,
+      "sleeve": "B/T7/SOL/7"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/BLEND/BTC/14"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/BLEND/BTC/21"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/BLEND/BTC/7"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/BLEND/ETH/14"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/BLEND/ETH/21"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/BLEND/ETH/7"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/BLEND/HYPE/14"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/BLEND/HYPE/21"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/BLEND/HYPE/7"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/BLEND/SOL/14"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/BLEND/SOL/21"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/BLEND/SOL/7"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/BTC7/BTC/7"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/T14/BTC/14"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/T14/ETH/14"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/T14/HYPE/14"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/T14/SOL/14"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/T21/BTC/21"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/T21/ETH/21"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/T21/HYPE/21"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/T21/SOL/21"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/T7-BOOK/BTC/7"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/T7-BOOK/ETH/7"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/T7-BOOK/HYPE/7"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/T7-BOOK/SOL/7"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/T7-STRONG/ETH/7"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/T7-STRONG/HYPE/7"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/T7-STRONG/SOL/7"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/T7/BTC/7"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/T7/ETH/7"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/T7/HYPE/7"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "A/T7/SOL/7"
+    },
+    {
+      "action": "skip",
+      "bar_ms": 1797724800000,
+      "observed_ms": 1797733578764,
+      "reason": "book_missing_or_stale",
+      "sleeve": "B/BTC7/BTC/7"
     }
   ],
   "end_ms": 1797753600000,
@@ -139,17 +1038,40 @@
         "B/T7-STRONG": 100.0
       },
       "stamp_ms": 1797710400000
+    },
+    {
+      "equity": {
+        "A/BLEND": 99.99999999999999,
+        "A/BTC-HOLD": 100.0,
+        "A/BTC7": 100.0,
+        "A/CASH": 100,
+        "A/T14": 100.0,
+        "A/T21": 100.0,
+        "A/T7": 100.0,
+        "A/T7-BOOK": 100.0,
+        "A/T7-STRONG": 100.0,
+        "B/BLEND": 99.99999999999999,
+        "B/BTC-HOLD": 100.0,
+        "B/BTC7": 100.0,
+        "B/CASH": 100,
+        "B/T14": 100.0,
+        "B/T21": 100.0,
+        "B/T7": 100.0,
+        "B/T7-BOOK": 100.0,
+        "B/T7-STRONG": 100.0
+      },
+      "stamp_ms": 1797724800000
     }
   ],
   "extended": false,
   "fills": [],
   "funding": [],
-  "funding_ms": 1797717600000,
+  "funding_ms": 1797732000000,
   "marks": {
-    "BTC": 46914.0,
-    "ETH": 1543.4,
-    "HYPE": 66.262,
-    "SOL": 59.85
+    "BTC": 47060.0,
+    "ETH": 1563.6,
+    "HYPE": 66.556,
+    "SOL": 60.261
   },
   "observed_bars": 0,
   "sleeves": {
