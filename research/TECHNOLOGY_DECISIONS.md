@@ -248,3 +248,23 @@ Decision: HOLD
 
 Implementation: NOT IMPLEMENTED
 Installation: NONE
+
+## 2026-12-21 — Grok Observer HOLD
+
+Source: Grok Observer / Harness Inbox。観測日はJST。Grok原評価と二次評価は別。research-dedup 2026-12-19.1（blob 2e1f6d664b91）。developmentの提案・調査Markdown 202件と判断台帳を照合。未保存の草稿、実機動作は未確認。直近の観測12-17〜12-21の9件を評価（候補3件は個別Proposal）。過去の空欄147件は未照合で、連続した全期間の評価済みとは扱わない。
+
+- MolmoWeb2 / Ollama v0.40.24 — https://github.com/ollama/ollama/releases/tag/v0.40.24
+  recNwcR1mMPAEHFwd、12-18。Grok HIGH / CONFIRMED / EXPERIMENT（ローカル操作）。二次 A / CONFIRMED（モデル・拡張対応） / HOLD。Obscuraとは別の画像ベース操作だが、GPUなしWindowsの速度・成功率は未確認。まず既存ブラウザ・定型APIを優先。対象PCで架空の読み取り課題を比較できる段階で再評価。
+- Ollama v0.40.23 — https://github.com/ollama/ollama/releases/tag/v0.40.23
+  recIgHMD5lWTi3Py4、12-17。Grok MEDIUM / CONFIRMED / EXPERIMENT（ローカル推論）。二次 B / CONFIRMED（変更内容） / HOLD。Metal最適化はApple Silicon向け、+15%は公式リリースで未確認。既存Qwen4判断を維持し、Windowsでの小型モデル比較が必要になれば再評価する。
+- Deem-4B — https://huggingface.co/eschatialabs/Deem-4B
+  recTdH8sdZtdejGQm、12-21。Grok MEDIUM / SINGLE REPORT / EXPERIMENT（ローカル判定）。二次 B / CONFIRMED（モデル配布）・UNVERIFIED（Auto-mode運用） / HOLD。元投稿 https://x.com/surlymochan/status/2134281732689924323 の本文、低信頼時の振り分け、日本語精度は未確認。固定ルールと人の承認を優先し、曖昧な日本語の判定を補助させる具体的需要が出た時に再評価する。
+- uai — https://github.com/all-uncensored-ai/all-uncensored-ai
+  recsxmVyU1yMKXz6n、12-19。Grok MEDIUM / CONFIRMED / EXPERIMENT（機器に合う設定）。二次 B / CONFIRMED（公開機能） / HOLD。ハードウェア判定・コンテキスト調整は確認、Windows CPUでの精度と速度は未確認。Ollama手動設定とllmfitで代替し、PC構成確定後に手動設定で困る場合だけ再評価する。
+- Humanbound — https://www.humanbound.ai/docs/cli/local-engine
+  rec6PEqWTV9ZTaoiq、12-19。Grok MEDIUM / CONFIRMED / EXPERIMENT（オフライン防御評価）。二次 B / CONFIRMED（公開機能） / HOLD。Ollama利用のローカル防御評価を文書確認。Apple M2での速度は開発元測定でWindows CPUや検出精度に外挿しない。ダミーツールの既存回帰テストで不足する指標が出たら再評価する。
+- Codex共有枠の異常報告 — https://github.com/openai/codex/issues/68496
+  recnWfnl0wy4dX2bb、12-17。Grok HIGH / MULTIPLE REPORTS / EXPERIMENT・Human review（利用枠と作業中断）。二次 A / CONFIRMED（共有枠）・MULTIPLE REPORTS（個別異常） / HOLD。公式 https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan 。既存Astra更新記録と制度説明は重複するが、異常の共通原因やBOSSの枠切れとの関係は未確認。進捗を小分け保存し、同条件で利用画面の前後差を再現できた時に再評価する。
+
+Implementation: NOT IMPLEMENTED
+Installation: NONE
