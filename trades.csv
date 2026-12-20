@@ -47,3 +47,5 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1797731049,trend_long_1h,close,BTC,1,0.002082,46969.787238,0.0342,trend exit pnl=+2.92
 1797731049,xsec_rotation,close,DOGE,1,897.797401,0.049799,0.0156,rotation pnl=-0.55
 1797731049,xsec_rotation,open,ETH,1,0.028812,1564.456665,0.0158,mom leader +11.87%
+1797750566,xsec_rotation,close,ETH,1,0.028812,1543.645391,0.0156,rotation pnl=-0.62
+1797750566,xsec_rotation,open,DOGE,1,908.312124,0.049574,0.0158,mom leader +12.37%
