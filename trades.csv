@@ -51,3 +51,5 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1797750566,xsec_rotation,open,DOGE,1,908.312124,0.049574,0.0158,mom leader +12.37%
 1797789192,xsec_rotation,close,DOGE,1,908.312124,0.049636,0.0158,rotation pnl=+0.04
 1797789192,xsec_rotation,open,ETH,1,0.028995,1549.055122,0.0157,mom leader +15.45%
+1797801121,funding_carry,close,MEME,1,136142.646464,0.000342,0.0163,carry edge gone pnl=+1.47
+1797801121,dynamic_grid,close,DOGE,-1,943.341473,0.049215,0.0162,grid take profit pnl=-0.53
