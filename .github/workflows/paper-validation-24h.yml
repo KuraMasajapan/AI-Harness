@@ -1,15 +1,12 @@
 name: paper-validation-24h
 
 "on":
-  schedule:
-    # Start before each UTC 4h close to absorb scheduler delay.
-    - cron: "50 3,7,11,15,19,23 * * *"
   workflow_dispatch:
     inputs:
       run_id:
-        description: Verification run ID (subsequent scheduled ticks resume it)
+        description: Verification run ID (reuse it on each dispatch)
         type: string
-        default: dryrun-20261219
+        default: dryrun-20261221
         required: false
 
 permissions:
@@ -60,19 +57,7 @@ jobs:
             active="$(<"$STATE_DIR/active-run")"
             [[ "$active" =~ ^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$ ]]
           fi
-          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
-            run_id="${INPUT_RUN_ID:-dryrun-20261219}"
-          elif [[ -n "$active" ]]; then
-            run_id="$active"
-            if python3 -c 'import json, sys; sys.exit(not json.load(open(sys.argv[1]))["complete"])' \
-              "$STATE_DIR/paper-validation/$run_id/state.json"; then
-              echo "The active 24-hour verification is complete."
-              exit 0
-            fi
-          else
-            echo "Dispatch this workflow manually to activate a verification run."
-            exit 0
-          fi
+          run_id="${INPUT_RUN_ID:-dryrun-20261221}"
           [[ "$run_id" =~ ^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$ ]]
           if [[ -n "$active" && "$run_id" != "$active" ]]; then
             python3 -c '
