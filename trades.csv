@@ -53,3 +53,6 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1797789192,xsec_rotation,open,ETH,1,0.028995,1549.055122,0.0157,mom leader +15.45%
 1797801121,funding_carry,close,MEME,1,136142.646464,0.000342,0.0163,carry edge gone pnl=+1.47
 1797801121,dynamic_grid,close,DOGE,-1,943.341473,0.049215,0.0162,grid take profit pnl=-0.53
+1797812732,mean_reversion_z,close,SOL,-1,1.576216,59.235941,0.0327,mr converged pnl=-0.20
+1797812732,pairs_ethbtc,close,ETH,-1,0.03058,1532.953519,0.0164,pair converged pnl=-1.89
+1797812732,pairs_ethbtc,close,BTC,1,0.000985,46212.371286,0.0159,pair converged pnl=+0.51
