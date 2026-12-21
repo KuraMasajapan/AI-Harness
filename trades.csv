@@ -56,3 +56,5 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1797812732,mean_reversion_z,close,SOL,-1,1.576216,59.235941,0.0327,mr converged pnl=-0.20
 1797812732,pairs_ethbtc,close,ETH,-1,0.03058,1532.953519,0.0164,pair converged pnl=-1.89
 1797812732,pairs_ethbtc,close,BTC,1,0.000985,46212.371286,0.0159,pair converged pnl=+0.51
+1797833088,funding_carry,open,BIGTIME,1,9049.272049,0.004423,0.014,carry long f=-0.00112
+1797833088,dynamic_grid,open,DOGE,1,943.437467,0.04841,0.016,grid lower band long
