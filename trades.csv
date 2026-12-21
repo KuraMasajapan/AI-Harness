@@ -58,3 +58,9 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1797812732,pairs_ethbtc,close,BTC,1,0.000985,46212.371286,0.0159,pair converged pnl=+0.51
 1797833088,funding_carry,open,BIGTIME,1,9049.272049,0.004423,0.014,carry long f=-0.00112
 1797833088,dynamic_grid,open,DOGE,1,943.437467,0.04841,0.016,grid lower band long
+1797866695,xsec_rotation,close,ETH,1,0.028995,1480.151758,0.015,rotation pnl=-2.01
+1797866695,xsec_rotation,open,DOGE,1,935.730578,0.047768,0.0156,mom leader +1.23%
+1797866695,xsec_rotation,close,BTC,-1,0.000988,45166.522917,0.0156,rotation pnl=+0.02
+1797866695,xsec_rotation,open,XRP,-1,59.777874,0.747731,0.0156,mom laggard -2.96%
+1797866695,pairs_ethbtc,open,ETH,1,0.029964,1480.448249,0.0155,pair z=-2.1
+1797866695,pairs_ethbtc,open,BTC,-1,0.000982,45157.477122,0.0155,pair hedge
