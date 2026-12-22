@@ -287,3 +287,43 @@ TRINITYの人間承認・独立検証、OpenRigのチーム編成、Orcaの遠�
 
 Implementation: NOT IMPLEMENTED
 Installation: NONE
+
+## 2026-12-22 — Asian Canal Environment（Leartes Studios）
+
+- Source: Human-submitted / https://t.co/lXGta0ssAn → https://assetstore.unity.com/packages/3d/environments/fantasy/asian-canal-environment-267011
+- Research-dedup: 2026-12-19.1（2e1f6d664b91）
+- Dedup: UNCONFIRMED。development 848ad88 の801パス・Proposal203件のファイル名、判断台帳、関連3提案（Astra 3D Studio、Papercraft、OpenGame GUI）、Harness Inboxの名称・URL・要約を照合し同一記録なし。全本文・未同期草稿は未確認。
+- Stage 1: A+（ChatGPT、運河・東洋風街並みの3D制作との関連性）
+- Stage 2: B（Unityでの直接利用には魅力、現行ブラウザとAI開発環境では制約が大きい）
+- Evidence: CONFIRMED（商品・仕様・規約の記載）、UNVERIFIED（変換・実機性能・以前の販売価格）
+- Decision: HOLD
+
+公式商品ページは2026-12-22 JST確認時FREE。過去$87.99と期間は未確認。254の固有メッシュ、52マテリアル、162テクスチャ（1K/2K）、最大4段階のLOD、独自コリジョン、例示マップを掲載。ポリゴン数は約1K〜32Kとの説明。2.6GB、v1.0（2023-11-29）、Unity 2021.3.6、URP/HDRP向け、Built-in非対応。モデル実物・品質・最新Unity互換性は未検証。Godot版 https://leartesstudios.gumroad.com/l/asiancanale も掲載されるが無料・同一許諾とは未確認。
+
+Standard Unity Asset Store EULA／Extension Asset。https://unity.com/legal/as-terms および https://assetstore.unity.com/browse/eula-faq を確認。無料でもOSSではない。通常の非Restrictedアセットは条件付きで他エンジンの製品へ組み込み可能だが単体配布・抽出可能な配布を避ける必要があり、AI/MLへの入力・生成工程利用は明示的許諾なしに行わない。別ストアCosmosも https://cosmos.leartesstudios.com/ai-policy でAI参照・訓練利用を制限しているため無条件の代替経路ではない。
+
+『宵の泊地』はブラウザ・iPhone向け。UnityのShader Graph等は直接転用できるとは限らず、素材変換、軽量化、公開方法・利用許諾の確認が必要。OpenGame GUIはUIの資料、Astra 3D Studioは比較手順であり、今回は実素材。代替は既存の独自制作と https://polyhaven.com/license のCC0素材（石材・木材等、同等の街並みセットは未確認）。Unity主体のプロジェクト、または許諾済み且つ配布条件を満たせる環境ができた場合、搭載候補の橋・灯籠・建物を少数選び手動で導入し、同カメラで見た目・容量・iPhone描画性能を比較する。購入・取得・AIへのアップロード・変換・公開は未実施。
+
+Implementation: NOT IMPLEMENTED
+Installation: NONE
+
+## 2026-12-22 — Christmas Giving: The 3D Worlds Unreal Unity Godot Engine Bundle（Leartes Studios／Humble Bundle）
+
+- Source: Human-submitted / https://t.co/hlKJtIuZDh → https://www.humblebundle.com/software/christmas-giving-3d-worlds-software
+- Research-dedup: 2026-12-19.1（2e1f6d664b91）
+- Dedup: UNCONFIRMED。development 848ad88 の801パス・Proposal203件のファイル名、判断台帳、関連3提案、Harness Inboxの名称・URL・要約を照合し同一記録なし。全本文・未同期草稿は未確認。
+- Stage 1: A+（ChatGPT、冬景色とクリスマスの街づくりに関連）
+- Stage 2: B（割安だが現行のAI主体・ブラウザ向け制作との制約）
+- Evidence: CONFIRMED（販売元の価格表示、内容、ライセンス案内）、UNVERIFIED（実物・変換・実機性能・個別のファイル対応）
+- Decision: HOLD
+
+Humble公式は2026-12-22 JST時点で12パック$5、合計MSRP $1,670と表示。キーはCosmosで引換、期限は2028-01-04と表示。販売終了日は公式ページのカウントダウンから確定できず、複数の価格情報サイトでは2027-01-04 19:00 UTC（日本時間1/5 04:00）と掲載。公式の購入画面で再確認する必要あり。全点を全エンジンで使用できるとは限らず、12点中6点は商品名にUnreal Engine／UE5を明記。個別形式は未確認。
+
+用途候補：Christmas Decorations Megapack（装飾）、The Christmas Market（屋台）、Norwegian Winter Island Village Megapack（雪の港・村）。Frozen Norseは販売元ページ https://cosmos.leartesstudios.com/bot/environments/frozen-norse-environment にUnity/Unreal対応と102メッシュを掲載。その他の候補も含め、バンドルの実際の取得形式と権利は未検証。
+
+販売元FAQ https://cosmos.leartesstudios.com/frequently-asked-questions はHumble Bundleの提供素材をStudio Licenseと説明。条件付きで商用製品に組み込めるが、OSSではない。https://cosmos.leartesstudios.com/ai-policy および https://cosmos.leartesstudios.com/legal/digital-asset-licensing-contract のAI入力・訓練・素材単体再配布制限に注意。AI補助による技術的処理と、生成AIへの素材参照入力は別扱い。Studio LicenseでAIへの素材入力が許諾されるとは判断しない。
+
+Asian Canal Environmentと共通する制約は、AIへの入力の可否・ブラウザ向け変換・モバイル性能・公開時の素材配布条件。『宵の泊地』では現行の独自制作・CC0素材を優先し、将来の人手主体のUnity/Godot/Unreal開発で必要になった場合に再評価する。セール期限だけを理由に購入しない。許諾・形式・容量を確認できた場合に少数モデルでA/B比較。購入、キー取得、引換、変換、AIへの素材入力、公開は未実施。
+
+Implementation: NOT IMPLEMENTED
+Installation: NONE
