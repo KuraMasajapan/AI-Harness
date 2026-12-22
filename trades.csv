@@ -69,3 +69,9 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1797936612,trend_long_1h,open,BTC,1,0.002138,45629.577334,0.0341,trend-long entry
 1797936612,xsec_rotation,close,ETH,1,0.029559,1476.952075,0.0153,rotation pnl=-0.90
 1797936612,xsec_rotation,open,DOGE,1,925.416916,0.047861,0.0155,mom leader +4.39%
+1797979758,volatility_breakout,open,ETH,1,0.057736,1559.956448,0.0315,vol breakout long
+1797979758,mean_reversion_z,open,SOL,-1,1.511727,61.538826,0.0326,mr short z=2.4
+1797979758,btc_alt_leadlag,open,ETH,1,0.055735,1559.956432,0.0304,leadlag bmove=+7.4%
+1797979758,dynamic_grid,close,DOGE,1,943.437467,0.051524,0.017,grid take profit pnl=+2.92
+1797979758,pairs_soleth,open,SOL,-1,0.736112,61.538836,0.0159,pair z=2.2
+1797979758,pairs_soleth,open,ETH,1,0.029039,1559.956216,0.0159,pair hedge
