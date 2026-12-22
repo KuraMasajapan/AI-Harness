@@ -268,3 +268,22 @@ Source: Grok Observer / Harness Inbox。観測日はJST。Grok原評価と二次
 
 Implementation: NOT IMPLEMENTED
 Installation: NONE
+
+## 2026-12-22 — Naive（Naïve）
+
+- Source: Human-submitted / https://t.co/FNcdaJJSy5 → https://usenaive.ai/
+- Research-dedup: 2026-12-19.1（blob 2e1f6d664b91）
+- Dedup: UNCONFIRMED。development c666315d の800パス・Proposal202件のファイル名、関連Proposal7件の本文、判断台帳、Harness Inboxの名称・URL・説明を照合し同一記録なし。全本文と未保存草稿は未照合。
+- Stage 1: A+（ChatGPT。自律型組織、役割別委任、常駐運用との関連性）
+- Stage 2: B（設計参照に価値あり、現環境での導入効果は限定的）
+- Evidence: CONFIRMED（公式仕様・料金・公開スターターテンプレート。実行性能・安全性は未検証）
+- Decision: HOLD
+
+公式 https://usenaive.ai/docs/hosting/ceo-agent はCEOによる役割別採用、タスクカード割当、実行開始、結果集約と予算設定を説明。MCP・REST・SDK・CLI・ChatGPT掲載アプリに対応するが、PlusのカスタムMCPおよびDotsからの利用、既存Museの起動は未確認（https://usenaive.ai/docs/connect/chatgpt）。公開 https://github.com/usenaive/naive-starter-template はMITのSaaS例であり、ホスト基盤全体のOSS性は未確認。
+
+https://usenaive.ai/docs/platform/pricing の現行記載では無料実行枠なし。Standard $20/月・1,000 credits、Plus $60・3,000、Pro $200・10,000（50 credits=$1）。使用分はクレジットから消費し不足時追加。旧資料の無料クレジット記述とは不一致。ホスト側Autopilotは既定ON、メール・投稿・公開・デプロイ等が事前承認なし。外部エージェント用承認設定とホストチームの設定は別。支出上限が通信・公開を許可する根拠にはならない。https://usenaive.ai/privacy も参照。
+
+TRINITYの人間承認・独立検証、OpenRigのチーム編成、Orcaの遠隔操作、Agent Autoloopの待機再開と重複するが、事業テンプレート・担当者別タスク/コスト管理・実資源の一体化は参考価値あり。現行Dots＋Harnessを置き換えない。無料の比較として既存構成で架空の依頼3件を役割別に割当、承認待ち・コストと完了証跡をカード化する。外部実行が具体的に必要になり、費用・権限設定（Autopilot OFF、最小権限、予算上限）を事前確認でき、合成データだけの隔離検証で既存構成に対する利点を測れる場合に再評価。
+
+Implementation: NOT IMPLEMENTED
+Installation: NONE
