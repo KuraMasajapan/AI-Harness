@@ -66,3 +66,6 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1797866695,pairs_ethbtc,open,BTC,-1,0.000982,45157.477122,0.0155,pair hedge
 1797910407,xsec_rotation,close,DOGE,1,935.730578,0.04796,0.0157,rotation pnl=+0.16
 1797910407,xsec_rotation,open,ETH,1,0.029559,1506.850894,0.0156,mom leader +5.63%
+1797936612,trend_long_1h,open,BTC,1,0.002138,45629.577334,0.0341,trend-long entry
+1797936612,xsec_rotation,close,ETH,1,0.029559,1476.952075,0.0153,rotation pnl=-0.90
+1797936612,xsec_rotation,open,DOGE,1,925.416916,0.047861,0.0155,mom leader +4.39%
