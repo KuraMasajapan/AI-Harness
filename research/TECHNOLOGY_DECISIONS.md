@@ -327,3 +327,31 @@ Asian Canal Environmentと共通する制約は、AIへの入力の可否・ブ�
 
 Implementation: NOT IMPLEMENTED
 Installation: NONE
+
+## 2026-12-22 — Zoes（旧 Anywhere）
+
+- Source: Human-submitted / https://zoes.dev/
+- Official repo: https://github.com/usezoes/zoes （旧 mingo023/anywhere、mingo023/zoes）
+- Research-dedup: 2026-12-19.1（2e1f6d664b91）
+- Dedup: UNCONFIRMED。developmentの805パス、技術判断台帳、Orca・Paseoの既存提案、Harness InboxのZoes、zoes.dev、mingo023、Anywhereを照合。同一記録なし。全本文・未同期草稿は未確認。
+- Stage 1: A+（ChatGPT、Windows/iPhoneによる複数エージェント開発の関連性）
+- Stage 2: B（既存候補との重複が大きく、主環境でのモバイル接続未検証）
+- Evidence: CONFIRMED（MIT、リリース、公式機能とコード）、UNVERIFIED（実機・安全性・利用量節約）
+- Decision: HOLD
+
+2026-12-22 JST、v0.1.103（534ca84）のWindows x64インストーラおよびZIP、Linux x64、Mac、各OSのpocketd配布を確認。アプリ自体に課金や専用モデルはなく、既存CLI・契約を使用するためCodex利用枠は増えない。14種類のCLI対応（Codex・Claude Code・Hermes等）、作業ツリー別並行作業、差分・PR確認、会話/変更のSSH移送、MCP経由の他エージェントへの分担、CLI、定期実行。pocketd（Go）がログイン時に常駐し画面を閉じても稼働するが、ホスト停止時は実行されずWindows更新時は端末が終了。iPhone版はTestFlight公開β。公式ペアリング手順はMacとTailscaleを前提に記載し、Windows直接接続は未検証。
+https://github.com/usezoes/zoes/releases/tag/v0.1.103
+https://zoes.dev/docs/install
+https://zoes.dev/docs/agents
+https://zoes.dev/docs/architecture
+https://zoes.dev/docs/iphone
+https://zoes.dev/docs/delegation
+
+安全性：Windows配布は公式文書上未署名。Codex起動コードにはAsk（read-only/on-request）、Edits（workspace-write/on-request）、Full（danger-full-access/never）が明示され、Fullを使用しない。Usage表示は既存CLIのアクセストークンでchatgpt.comの利用状況エンドポイントを参照する実装。専用サーバーへの転送と同義ではないがAPI安定性やローカル秘密保護は未検証。MCP分担ツールはCodexでデフォルト承認、親のアクセス権継承、既定同時実行上限6/親・12/ホスト・深さ3（公式）。worktreeはセキュリティ隔離ではなく、分担数の増加は消費枠を増やし得る。通知は運営者の中継サービス経由、通常通知暗号化・Live Activity例外は公式説明であり独立監査未実施。
+https://github.com/usezoes/zoes/blob/v0.1.103/packages/pocketd/internal/launch/codex.go
+https://github.com/usezoes/zoes/blob/v0.1.103/packages/pocketd/internal/accounts/codex.go
+
+代替：T3 Code（https://t3.codes/）はiOS・Webと既存契約・多エージェント連携、Orca（2026-12-17）、Paseo（2026-12-06）はworktree単位の並列・遠隔管理、公式Codex Remoteは既存Codexのみの遠隔利用の基準。Zoesの実益はログイン常駐、構造化したBoard、SSH上の会話/作業移送およびHermesへのMCP分担という一体構成。Muse本体の外部起動、Dotクラウドの既存タスク制御、モデル利用枠拡大の実証なし。現状T3 Code・Orca・公式Remoteを優先し、WindowsからiPhone接続できることとSSH移送に明確な実益がある場合に再評価。隔離ダミーrepo・無秘密・Ask権限・分担上限1から、安全な拒否、再接続、差分保持、消費枠を比較する。インストール、実機実行、認証・設定変更なし。
+
+Implementation: NOT IMPLEMENTED
+Installation: NONE
