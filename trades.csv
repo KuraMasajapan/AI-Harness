@@ -64,3 +64,5 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1797866695,xsec_rotation,open,XRP,-1,59.777874,0.747731,0.0156,mom laggard -2.96%
 1797866695,pairs_ethbtc,open,ETH,1,0.029964,1480.448249,0.0155,pair z=-2.1
 1797866695,pairs_ethbtc,open,BTC,-1,0.000982,45157.477122,0.0155,pair hedge
+1797910407,xsec_rotation,close,DOGE,1,935.730578,0.04796,0.0157,rotation pnl=+0.16
+1797910407,xsec_rotation,open,ETH,1,0.029559,1506.850894,0.0156,mom leader +5.63%
