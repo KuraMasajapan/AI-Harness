@@ -79,3 +79,5 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1797995338,xsec_rotation,open,BTC,1,0.000941,47338.74043,0.0156,mom leader +0.96%
 1797995338,mean_reversion_z,close,SOL,-1,1.511727,58.779895,0.0311,mr converged pnl=+4.14
 1797995338,btc_alt_leadlag,close,ETH,1,0.055735,1524.447108,0.0297,lag closed pnl=-2.01
+1798020105,pairs_soleth,close,SOL,-1,0.736112,58.912899,0.0152,pair converged pnl=+1.92
+1798020105,pairs_soleth,close,ETH,1,0.029039,1516.048157,0.0154,pair converged pnl=-1.29
