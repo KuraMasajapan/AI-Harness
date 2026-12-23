@@ -1,7 +1,7 @@
 # GROWgle — Osaka Second Pass Progress Checkpoint
 
 Date: 2026-10-14
-State: CHECKPOINT / OSAKA_SECOND_PASS_IN_PROGRESS
+State: CHECKPOINT / OSAKA_SECOND_PASS_COMPLETE_SELECTIVE
 
 ## Purpose
 
@@ -12,8 +12,8 @@ First Pass:
 - COMPLETE
 
 Second Pass:
-- ACTIVE
-- 重点地域の差分探索を進行中
+- COMPLETE_SELECTIVE
+- 重点地域の差分探索完了
 - Publication Gate導入済み
 - 全件再検索はしない
 
@@ -237,16 +237,26 @@ Stopping:
 
 ---
 
-## Exact next action
+## Closeout status
 
-1. 泉佐野 — 低負担 aviation / logistics public access
-2. 大阪狭山 — 狭山池 hands-on
-3. 田尻 — airport / fishery direct access
-4. 忠岡 — blanket / textile child access
-5. 松原 — manufacturing / youth public gateway
-6. 必要なら四條畷・箕面をselective補完
-7. 大阪Second Pass closeout
-8. 次県へ移行
+Priority gaps resolved:
+1. 泉佐野 — KIX無料親子環境ツアー
+2. 大阪狭山 — 狭山池博物館child hands-on
+3. 田尻 — 漁港朝市こども店長
+4. 忠岡 — 繊維 / プリント / 染色 public access
+5. 松原 — FactorISM + 企業STEAM
+
+Remaining selective WATCH:
+- 四條畷
+- 箕面
+- 高石
+- 岸和田
+- 忠岡の毛布そのもの
+
+These are not blockers.
+
+Next:
+- 次県Second Passへ移行
 
 ---
 
