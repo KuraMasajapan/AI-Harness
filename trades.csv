@@ -81,3 +81,8 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1797995338,btc_alt_leadlag,close,ETH,1,0.055735,1524.447108,0.0297,lag closed pnl=-2.01
 1798020105,pairs_soleth,close,SOL,-1,0.736112,58.912899,0.0152,pair converged pnl=+1.92
 1798020105,pairs_soleth,close,ETH,1,0.029039,1516.048157,0.0154,pair converged pnl=-1.29
+1798046344,trend_long_1h,close,BTC,1,0.002138,46889.294931,0.0351,trend exit pnl=+2.66
+1798046344,funding_carry,close,NOT,1,106034.133887,0.000267,0.0099,carry edge gone pnl=-16.88
+1798046344,funding_carry,close,BIGTIME,1,9049.272049,0.003904,0.0124,carry edge gone pnl=-4.72
+1798046344,volatility_breakout,close,ETH,1,0.057736,1506.128935,0.0304,breakout trail exit pnl=-3.14
+1798046344,dynamic_grid,open,DOGE,1,965.407123,0.048662,0.0164,grid lower band long
