@@ -380,3 +380,25 @@ Installation: NONE
 - 2026-12-06の作者検査は257件ok、43件401/403/429/503等、移動・破損0と報告。200系は安全性の証明ではなく、43件の正常なブラウザ動作も今回未実証。擬似Safari UA、16並列curl、DNS-over-HTTPS・外部readerへのURL転送を含むcheck_links.pyは実行しない。build.pyはREADME/HTML生成、render_images.pyはPlaywrightの画像生成、template.html/docs/index.htmlは外部Google Fonts・favicon取得とlocalStorage、innerHTMLを使用（エスケープ処理あり）。静的確認で主要コードに明白な窃取処理は見つからないが完全な安全監査ではない。根のLICENSEなし・GitHubライセンス情報nullのため、一覧を一括転載または改変配布しない。権利問題の2件（pdfdrive、Sci-Hub）は除外。検査・Webhook・ファイル変換サイトへ秘密/個人情報を入力しない。Webhook.site無料はURL IDを知る人が閲覧でき、urlscan.ioは可視性設定がある。Vercel Hobbyは個人的・非商用用途。
 - 参考候補：Squoosh https://github.com/GoogleChromeLabs/squoosh （端末内画像圧縮、利用情報の分析あり）、Responsively https://github.com/responsively-org/responsively-app （AGPL-3.0、画面サイズ比較、実機Safariの代替ではない）、IT-Tools https://github.com/CorentinTh/it-tools （GPL-3.0、自前運用可能）。未導入・未実機検証。既存20選を優先し、未評価の候補を目的別に個別の公式資料・ライセンス・コード・費用で照合。必要時のみダミー入力で最小検証を別途承認。リスト全体の導入価値が確認でき、再配布許諾と安全な取扱いが明確になれば再評価。
 - Sources: https://github.com/Moh4696/300-free-resource-websites/blob/aaf4073d79629be8f356879fcbfffde14ec34579/data/tools.json ; https://github.com/Moh4696/300-free-resource-websites/blob/aaf4073d79629be8f356879fcbfffde14ec34579/audit.md ; https://github.com/Moh4696/300-free-resource-websites/blob/aaf4073d79629be8f356879fcbfffde14ec34579/scripts/check_links.py ; https://docs.webhook.site/ ; https://docs.urlscan.io/pages/visibility ; https://vercel.com/pricing 。コード実行・導入・外部への個人情報送信・Airtable変更なし。
+
+## 2026-12-24 — OpenCognit Desktop（ADE）
+
+- Source: Human-submitted / https://opencognit.com/x/
+- Official repo: https://github.com/OpenCognit/OpenCognit
+- Version: [v0.21.0](https://github.com/OpenCognitOS/opencognit-releases/releases/tag/v0.21.0)（2026-12-21 UTC）
+- 評価基準: research-dedup 2026-12-19.1（2e1f6d664b91）
+- Stage 1: A+（ChatGPT、複数CLI・Harness・使用量管理への関連性）
+- Stage 2: B（既存の遠隔・並列開発と重複、独自の管理画面は有用だが導入の安全性と実益が未実証）
+- Evidence: CONFIRMED（公式資料とmainのライセンス・配布実在）／CONFLICTING（Pro料金・更新期間の公式記載）／UNVERIFIED（実機・安全性・節約効果）
+- Dedup: UNCONFIRMED。development 811パス、技術判断台帳、Orca/Paseo提案本文、Harness InboxのOpenCognit検索を照合。完全一致なし、全本文・未保存草稿は未網羅。
+- Decision: HOLD
+
+Windows/Linux/macOS（Apple Silicon beta）上のローカルADE。既存のCodex、Claude Code、Gemini、Hermes、他のCLI等を並列起動し、タスク分担・承認・Git worktree・レビュー・共有ルール・Graphifyによる依存関係・利用量を管理する。モデルや無料AI枠の提供ではない。無料は同時4エージェント・2プロジェクト、期限なし、モデル契約・利用枠は既存のまま。Proは提示URL/手引きで$49、トップページでは$129→$90のクリスマス表示、規約は12か月更新、販売ページは永久更新と不一致。購入不要、条件は決済前確認必須。デスクトップ版は独自ライセンス・非OSS（main 27パス、README/LICENSEの明記）。旧legacy、CLI・プラグイン・スキルの公開コードは別物。公式Windows配布は約186.6 MB、リリースにSHA256と更新署名情報が存在するが実ファイル及びAuthenticode未検証。
+
+実用上の追加価値：Harnessの指示過多・参照切れ・MCP不一致の点検、グラフによる変更影響の可視化、Codex CLIログのモデル・日・プロジェクト別トークン集計とCSV出力。API価格換算は実請求額とは別、Hermes/Cursorは集計対象外、Dot/ChatGPTクラウドタスクの消費量まで計測できる証拠はない。iPhoneは無料のSafariホーム画面アプリ（Tailscale経由、PCで実行・常駐が必要）、ネイティブApp Store版はない。
+
+安全性：公式はローカル保持・署名更新・シェル実行チェックを説明するが、デスクトップ本体は独立ソース監査不能。Guardrailsの制約として自作スクリプト内部の処理を検査できない、Grok端末フック非対応、Hermes/Kimiのファイル操作に保護漏れ、プロジェクト内.envの読取非制限、通常のプログラム内部の資格情報利用は検出できない旨を明記。自律モード・承認迂回・スキル市場の自動インストールを無効化し、秘密なしの別OSユーザー/VM、読み取り最小権限で検証する。主契約のアカウントや機密repoをいきなり接続しない。
+
+代替：Orca/Paseo/Zoes/ZLI・公式Codex Remote、AI-Harness/TRINITYの独立承認と既存Graphifyを優先。今の環境で導入を急がず、必要になれば無料の隔離環境で同じダミーrepo・Codex CLI 1体について、ログの集計正確性、承認拒否と保護範囲、iPhone接続切断復帰、常駐負荷を比較し、明確な追加価値が出たら再評価する。UIの設計思想のみ活用可能。インストール、接続、認証、実機実行なし。
+
+- Sources: https://opencognit.com/x/ ; https://opencognit.com/ ; https://opencognit.com/docs/en/license/ ; https://opencognit.com/terms/ ; https://github.com/OpenCognit/OpenCognit/blob/main/LICENSE.md ; https://opencognit.com/security/ ; https://opencognit.com/docs/en/guardrails/ ; https://opencognit.com/docs/en/usage/ ; https://opencognit.com/docs/en/harness/ ; https://opencognit.com/app/
