@@ -4056,3 +4056,23 @@ This changes queue priority, not research depth or classification rules.
 
 Next:
 build a coverage-gap queue from the existing 12-prefecture corpus and recover the thinnest municipalities first.
+
+
+## 41. Osaka Second Pass closeout
+
+Detailed checkpoint:
+- `projects/GROWgle/OSAKA/CHECKPOINT_OSAKA_SECOND_PASS_2026-10-14.md`
+- `projects/GROWgle/OSAKA/CHECKPOINT_OSAKA_SECOND_PASS_PROGRESS_2026-10-14.md`
+
+State:
+**OSAKA_SECOND_PASS_COMPLETE_SELECTIVE**
+
+Key findings:
+- event countではなくPUBLIC Gatewayを優先
+- industry / university / heritage / marineをREGIONAL_NETWORKで管理
+- high-value / high-barrier activitiesはRESEARCH_ONLY
+- KIX / 泉州OF / 古墳ネットワーク等は自治体境界を越えて保持
+- Publication Gateが大都市圏でも有効
+
+Next:
+**Kyoto Second Pass**
