@@ -835,3 +835,324 @@ Examples:
 
 このGateway単位でPUBLIC候補を管理すると、
 大量イベントのノイズを避けながらGROWgleの価値を維持できる。
+
+
+---
+
+## 22. 泉佐野 / KIX — PUBLIC AVIATION GATEWAY CONFIRMED
+
+### KIXわくわく環境探検隊 親子環境ツアー2026
+
+2026-08-17 / 19。
+
+対象:
+- 小学4〜6年生
+- 保護者同伴
+- 各日25組
+- 一般家庭から直接応募
+- 参加費無料
+
+内容:
+- 水素燃料電池バス体験乗車
+- 空港環境関連施設
+- 航空機運航時の環境対策
+- 通常立入不可エリアを含む施設見学
+
+Official:
+https://www.kansai-airport.or.jp/event/2026oyakokankyotour
+https://www.kansai-airports.co.jp/news/j-260717-pressrelease-kixenvironmentaltour2026/
+
+Classification:
+- ELEMENTARY_HIGH / FAMILY
+- AVIATION / ENVIRONMENT / INFRASTRUCTURE
+- OPEN_APPLICATION / LOTTERY
+- FREE
+
+Publication:
+ACCESS_GATE: PASS
+PUBLIC_STATUS: PUBLIC_LIST_PRIORITY
+
+Assessment:
+泉佐野 / KIXは、高額特別企画だけではなく
+**無料・直接応募型の子ども航空学習Gateway**を持つ。
+
+既確認の1人35,000円航空業界特別体験ツアーは引き続き:
+RESEARCH_ONLY / SPONSORED_ELIGIBLE。
+
+State:
+**VERY_HIGH_MATURITY / AVIATION_PUBLIC_GATEWAY_CONFIRMED**
+
+---
+
+## 23. 大阪狭山市 — MUSEUM PUBLIC PROGRAM GAP RESOLVED
+
+### ジュニア・ミュージアムラボ2026
+
+2026-09-13。
+狭山池博物館開館25周年企画。
+
+- 参加はどなたでも
+- 博物館仕事体験は中学生以下
+- 小3以下は保護者同伴
+- 缶バッジ
+- デザインフラッグ
+- 拓本
+- ジオラマ
+- 生きもの調査
+- 展示解説
+等。
+
+Official:
+https://sayamaikehaku.osakasayama.osaka.jp/?p=6873
+
+Publication:
+ACCESS_GATE: PASS
+PUBLIC_STATUS: PUBLIC_LIST_PRIORITY
+
+### さやまいけはくぶつかんのなつやすみ2026
+
+小学生以下対象の青写真ポストカード制作等。
+材料費300円。
+直接応募可能。
+
+Official:
+https://sayamaikehaku.osakasayama.osaka.jp/?p=6725
+
+Publication:
+ACCESS_GATE: PASS
+PUBLIC_STATUS: PUBLIC_LIST
+
+### 狭山池バードウォッチング
+
+2026-11 / 2027-03。
+- どなたでも
+- 小4以下保護者同伴
+- 参加無料
+
+Official:
+https://sayamaikehaku.osakasayama.osaka.jp/?p=6895
+
+Assessment:
+狭山池博物館は
+**治水・土木・歴史・博物館仕事・自然観察**
+を横断する常設SOURCE MASTER。
+
+State:
+**VERY_HIGH_MATURITY / WATER_HISTORY_MUSEUM_GATEWAY**
+
+---
+
+## 24. 田尻町 — FISHERY / MARKET WORKS GATEWAY
+
+### 田尻漁港 日曜朝市「こども店長」2026
+
+2026-07-05 / 08-02。
+
+子どもが
+- 魚屋
+- 八百屋
+等と一緒に店長として店舗を手伝う。
+
+Official:
+https://tajiri-asaichi.com/2026/06/30/2026%E5%B9%B4%E3%80%80%E3%81%93%E3%81%A9%E3%82%82%E5%BA%97%E9%95%B7%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88/
+
+Classification:
+- ELEMENTARY
+- WORKS / ENTRE / FISHERY / LOCAL_MARKET
+- REGIONAL_ASSET_CONNECTED
+
+Publication:
+ACCESS_GATE: PASS
+PUBLIC_STATUS: PUBLIC_LIST_PRIORITY
+
+Current SOURCE continuity:
+田尻漁港日曜朝市は2026年12月も通常開催、
+2027年1月の開催予定も公開済み。
+
+Source:
+https://tajiri-asaichi.com/
+
+Assessment:
+田尻は「関空を眺める町」だけでなく、
+**漁港・市場・地域商業を子どもの仕事体験へ変換するSOURCE**を持つ。
+
+State:
+**HIGH_MATURITY / FISHERY_MARKET_WORKS_CONNECTED**
+
+---
+
+## 25. 忠岡町 — TEXTILE PUBLIC GATEWAY CONFIRMED
+
+### 泉州オープンファクトリー2026
+
+2026-11-16〜23。
+小学生〜大人対象。
+工場見学、ワークショップ、農業体験等。
+無料中心。
+
+Official:
+https://senshu-of.com/report/10
+https://senshu-of.com/openfactories
+
+### notatall — 衣類プリント / シルクスクリーン
+
+忠岡町の衣類プリント事業者。
+
+2026:
+- 幼稚園児から参加可
+- 中学生以下保護者同伴
+- 基本無料
+- 希望者は500円プリント体験
+- シルクスクリーン印刷を実体験
+
+Source:
+https://www.senshu-of.com/openfactories/103
+
+Publication:
+ACCESS_GATE: PASS
+PUBLIC_STATUS: PUBLIC_LIST
+
+### 日本アカネ再生機構 / かさや儀平
+
+忠岡町の染織工房。
+
+2026:
+- 日本茜の染色
+- 小学生以上 / 幼稚園児対応回あり
+- 1,500円程度のhands-on
+- 地域の染織文化を学ぶ
+
+Source:
+https://senshu-of.com/openfactories/45
+https://www.senshu-of.com/openfactories/91
+
+Publication:
+ACCESS_GATE: PASS / CONDITIONAL by program
+PUBLIC_STATUS: PUBLIC_LIST
+
+Assessment:
+毛布そのものの子ども体験は未確定だが、
+**繊維・衣類プリント・染色**への一般公開導線は成立。
+
+State:
+**HIGH_MATURITY / TEXTILE_PUBLIC_GATEWAY_CONFIRMED**
+
+---
+
+## 26. 松原市 — DISTRIBUTED INDUSTRY / STEAM GATEWAY
+
+### FactorISM 2026
+
+2026-10-22〜25。
+松原市を含む広域オープンファクトリーネットワーク。
+105社規模。
+
+Official:
+https://www.m-osaka.com/manufacture/open_factory/
+
+Classification:
+- REGIONAL_NETWORK
+- INDUSTRIAL_CLUSTER
+- PUBLIC_FACTORY_GATEWAY
+
+個別プログラムは年齢・料金・direct applicationを確認後にPublic判定。
+
+### パナソニック 親子ソーラーハウス工作教室
+
+2026-08-18。
+小4〜6。
+親子で工作しながら
+エネルギーの「創・蓄・省」を学ぶ。
+
+Official:
+https://www.city.matsubara.lg.jp/docs/page17891.html
+
+Publication:
+ACCESS_GATE: PASS
+PUBLIC_STATUS: PUBLIC_LIST
+
+Assessment:
+松原は単一大型SOURCEではなく、
+**広域工場ネットワーク + 企業STEAM + 公民館 / 広報SOURCE**
+の分散型。
+
+State:
+**HIGH_MATURITY / DISTRIBUTED_WORKS_GATEWAY**
+
+---
+
+## 27. 泉州 REGIONAL_NETWORK
+
+### 泉州オープンファクトリー2026
+
+2026-11-16〜23。
+
+Area:
+忠岡〜阪南を中心とする泉州地域。
+
+- 工場見学
+- ワークショップ
+- 農業
+- 歴史文化
+- 企業 / 店舗との接触
+- 小学生〜大人
+
+Official:
+https://senshu-of.com/report/10
+https://senshu-of.com/openfactories
+
+Data model:
+**REGIONAL_NETWORK / INDUSTRIAL_CLUSTER / PUBLIC_ACCESS_FACTORY**
+
+Important:
+自治体ごとのHIT件数ではなく、
+**泉州全体で子どもが地域産業へアクセスできるGateway**
+として保持する。
+
+---
+
+## 28. Osaka Second Pass closeout
+
+Priority checkpoint gaps:
+- 泉佐野: RESOLVED
+- 大阪狭山: RESOLVED
+- 田尻: RESOLVED
+- 忠岡: RESOLVED sufficiently for selective closeout
+- 松原: RESOLVED
+
+Medium selective gaps:
+- 四條畷: 里山→小中高hands-on
+- 箕面: 森林 / 昆虫の深いhands-on
+- 高石: 工場公開の継続性
+- 岸和田: だんじりchild access
+- 忠岡: 毛布そのもののchild hands-on
+
+These remain WATCH, not blockers.
+
+### Final state
+
+**OSAKA_SECOND_PASS_COMPLETE_SELECTIVE**
+
+大阪府を無差別にSecond Passし続ける追加価値は低下。
+
+Reopen only when:
+- 新しいCURRENT募集
+- 新制度
+- 新PUBLIC Gateway
+- access条件改善
+- 新しいYOUTH ACTION
+- REGIONAL_NETWORK更新
+
+### Osaka-specific conclusion
+
+大阪はイベント数の多さより、
+**地域資産を一般家庭へ開くGatewayの密度**
+で見る方がGROWgleに適する。
+
+Representative layers:
+- INDUSTRIAL_GATEWAY
+- UNIVERSITY_SOURCE
+- HERITAGE_GATEWAY
+- MARINE_GATEWAY
+- PUBLIC_ACCESS_FACTORY
+- REGIONAL_NETWORK
