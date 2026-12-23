@@ -355,3 +355,11 @@ https://github.com/usezoes/zoes/blob/v0.1.103/packages/pocketd/internal/accounts
 
 Implementation: NOT IMPLEMENTED
 Installation: NONE
+
+## 2026-12-23 — ZLI
+- Source: Human-submitted / https://github.com/RosMengHeang/ZLI
+- Stage 1: A+（並行実装・比較・統合を一画面で行えるため）。Stage 2: B / HOLD。Evidence: CONFIRMED（公式v0.1.29の資料・コード・配布・CI定義；実機未検証）。
+- Dedup: UNCONFIRMED。development 811パス（再帰一覧）、技術判断台帳、Paseo・Orca・CC Switch・Mercuryの4提案本文、Harness Inbox 206件を照合し同一候補なし。全本文・未保存草稿は未網羅。
+- MIT、Windows/macOS/Linux向け。既存CLI・認証・利用枠を使用し、AI枠は増えない。Git worktree分離、2〜4案Best of N、差分レビュー・統合、ブラウザ、外部サービス連携。worktreeはセキュリティ隔離ではない。Windowsインストーラー未署名。Codexにread-only/on-request、workspace-write/on-request、dangerFullAccess/neverのモードがあり、後者は禁止推奨。zli.jsonで秘密を複製し得る。公式の外部中継は任意・既定OFF、暗号化は作者説明。iPhone配布は公式README上Expo招待テスター限定、PR#267で実機iPhone・実スマホ経由リレー未テストを明記。
+- 既存Orca/Paseo/Zoes・公式Codex Remoteと重複。独自の評価価値はBest of N＋レビュー・採択の一体UI。公式Remoteを優先し、署名済み配布または隔離環境での安全確認、一般iPhone利用、並列比較の利得が明確になれば再評価。ダミーrepo・秘密なし・read-only→制限編集・2案同条件で比較し、権限、差分、消費枠を確認する。
+- Sources: https://github.com/RosMengHeang/ZLI/releases/tag/v0.1.29 ; https://github.com/RosMengHeang/ZLI/blob/v0.1.29/v2/apps/server/src/providers/CodexProviderAdapter.ts ; https://github.com/RosMengHeang/ZLI/blob/v0.1.29/v2/apps/mobile/README.md ; https://github.com/RosMengHeang/ZLI/pull/267 ; https://github.com/RosMengHeang/ZLI/blob/v0.1.29/v2/apps/web/src/sessions/bestOf.ts 。未インストール・認証/実行なし。
