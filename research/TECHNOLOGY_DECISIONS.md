@@ -363,3 +363,11 @@ Installation: NONE
 - MIT、Windows/macOS/Linux向け。既存CLI・認証・利用枠を使用し、AI枠は増えない。Git worktree分離、2〜4案Best of N、差分レビュー・統合、ブラウザ、外部サービス連携。worktreeはセキュリティ隔離ではない。Windowsインストーラー未署名。Codexにread-only/on-request、workspace-write/on-request、dangerFullAccess/neverのモードがあり、後者は禁止推奨。zli.jsonで秘密を複製し得る。公式の外部中継は任意・既定OFF、暗号化は作者説明。iPhone配布は公式README上Expo招待テスター限定、PR#267で実機iPhone・実スマホ経由リレー未テストを明記。
 - 既存Orca/Paseo/Zoes・公式Codex Remoteと重複。独自の評価価値はBest of N＋レビュー・採択の一体UI。公式Remoteを優先し、署名済み配布または隔離環境での安全確認、一般iPhone利用、並列比較の利得が明確になれば再評価。ダミーrepo・秘密なし・read-only→制限編集・2案同条件で比較し、権限、差分、消費枠を確認する。
 - Sources: https://github.com/RosMengHeang/ZLI/releases/tag/v0.1.29 ; https://github.com/RosMengHeang/ZLI/blob/v0.1.29/v2/apps/server/src/providers/CodexProviderAdapter.ts ; https://github.com/RosMengHeang/ZLI/blob/v0.1.29/v2/apps/mobile/README.md ; https://github.com/RosMengHeang/ZLI/pull/267 ; https://github.com/RosMengHeang/ZLI/blob/v0.1.29/v2/apps/web/src/sessions/bestOf.ts 。未インストール・認証/実行なし。
+
+## 2026-12-23 — Topography（Piers Cowburn）
+- Source: Human-submitted / https://typo.toys/topography/
+- Research-dedup: 2026-12-19.1（2e1f6d664b91）
+- Dedup: UNCONFIRMED。development 811パス、技術判断台帳、Astra 3D Studio・Papercraft・One Square Metreの提案本文、Harness InboxのTopography/typo.toys/THREE.Terrain検索で同一候補なし。全本文・未保存草稿は未網羅。
+- Stage 1: A+（ChatGPT、ゲーム地形・箱庭制作への応用）。Stage 2: B / HOLD（直接転用）。Evidence: CONFIRMED（公式画面の編集操作・2048px PNG・共有リンク・WebGPU要件）、UNVERIFIED（公開ソース、改変・商用・素材再利用許諾、3D書き出し、描画性能）。
+- ブラシによる盛土・掘削、地層・水位・天候・植生・建築を組み合わせる。浮遊島や紙工作風表現は制作参考。クラウドブラウザではWebGPU非対応表示で描画不可、コード取得はHTTP 403。画像出力は標高データ・GLBとは異なる。原作のコード・素材を取得・流用せず、許諾とゲーム用出力の確認後に直接導入を再評価する。
+- 代替： https://github.com/IceCreamYou/THREE.Terrain （MIT、標高画像入出力・地形生成/編集・植生配置）および https://github.com/m-w-marker/heightmap-level-generator （MIT、公式READMEは商用出力利用可・CC0テクスチャ、16bit標高・GLB・配置JSONを明記）。いずれも実機未検証。独自最小実証は浮遊島1つ、ブラシで高さ変更、地層段差・水際・地形に沿った植生と衝突判定、同じ視点からの比較、Windows/iPhone性能と再読込時の形状一致を測定。制作時のAI消費は未計測、ゲーム内の描画自体は推論不要の構成を目指す。ASTRA HIGHの試作は別途承認。本編変更・インストール・実装なし。
