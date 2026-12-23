@@ -4076,3 +4076,20 @@ Key findings:
 
 Next:
 **Kyoto Second Pass**
+
+
+## 42. Kyoto Second Pass started
+
+Checkpoint:
+- `projects/GROWgle/KYOTO/CHECKPOINT_KYOTO_SECOND_PASS_2026-12-23.md`
+
+Initial focus:
+- 京都市 traditional craft public access
+- 宇治 / 宇治田原 / 和束 tea experience access
+- 精華 / けいはんな research-city gateway
+
+Key Kyoto rule:
+**観光商品と子どもの通常掲載価値を分離する。**
+
+State:
+**KYOTO_SECOND_PASS_ACTIVE**
