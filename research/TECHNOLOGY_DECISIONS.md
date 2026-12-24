@@ -486,3 +486,42 @@ OpenHandsの2026-12-10発効一般プライバシーポリシーは、入力・�
 OpenHandsはMITのOSSハーネス/Agent Canvas、Cloud、Enterprise、Python Software Agent SDKを提供。CLI/ACP経由でCodex等の利用、MCP・Skills・自動化が可能。自己ホスト版はソフト無料、モデル・実行資源は別費用。Teams通常月$500（10席）。Cloudは単一ユーザー向けホスト型で同時会話制限、GitHub等の権限承認が必要。Factory Droid/既存Codex・Dotと実行基盤が重複するが、オープンなSDK/自己ホスト・ACPが差分。特典より、必要時にデータ提供なしの隔離構成を比較する。申込・アカウント接続・同意・実装・課金・Airtable変更なし。
 
 Sources: https://www.openhands.dev/freetokens ; https://www.openhands.dev/privacy ; https://www.micro1.ai/legal/privacy-policy ; https://www.openhands.dev/blog/openhands-joins-micro1 ; https://www.micro1.ai/blog/micro1-acquires-openhands ; https://github.com/OpenHands/OpenHands ; https://docs.openhands.dev/overview/introduction ; https://docs.openhands.dev/openhands/usage/agent-canvas/acp-agents ; https://www.openhands.dev/pricing
+
+## 2026-12-24 — Hello（国産パーソナルAIアシスタント）
+
+- Source: Human-submitted / https://hello.ai/
+- 評価基準: research-dedup 2026-12-19.1（2e1f6d664b91）
+- Stage 1: A+（既存のMuse・Dotと比較できる生活支援AI）
+- Stage 2: A（050電話の発着信・途中交代、グループチャット内の個別AI、MCP連携に具体的な検証価値。料金とデータ取扱いの制約から導入保留）
+- Evidence: CONFIRMED（法人情報、運営者発表、App Store掲載、プライバシーポリシーの記載）／UNVERIFIED（実動作、無料枠・通話料金、モデル別性能）
+- Dedup: UNCONFIRMED（development技術判断台帳、GitHub既定ブランチのhello.ai検索に一致なし。development全本文・未保存草稿未確認）
+- Decision: HOLD
+
+東京都渋谷区の株式会社HelloAI（2026年11月11日設立、法人番号5011001181749）が12月24日に正式提供開始。国内法人による開発・提供は確認、国産基盤モデルや国内完結処理ではない。公式ポリシー3・6章はOpenRouter、Together AI等の外部AI事業者への情報送信と国内外での処理・保存を規定。学習への利用制限と保存制限の設定を説明するが、例外あり。電話は日本の050番号、録音・文字起こし・本人交代。録音は電話事業者に期限を定めず保存され、アカウント削除で直ちには消えない（7章）。グループ投稿は他参加者AIのメモリーに記録され得る（3.5）。18歳以上対象。アプリは無料ダウンロード、Plus 3,480円、Max 9,800円、5,000クレジット1,500円（App Store表示）。無料利用量、課金周期、電話料金、採用モデル・実機性能は未確認。既存Dot・Museと重複する調査、日程、記憶以外では電話とグループ協調が差分。メイン口座・Gmail・電話転送・連絡先・機密情報を接続せず、費用・権限・削除条件を確認した上で読み取り中心の無料試用を再評価条件とする。登録・課金・インストール・連携なし。
+
+- Sources: https://info.gbiz.go.jp/hojin/ichiran?hojinBango=5011001181749 ; https://prtimes.com/main/html/rd/p/000000001.000195812.html ; https://apps.apple.com/jp/app/hello-ai/id6820157034 ; https://hello.ai/ja/privacy
+
+## 2026-12-22 — Monoid（AFK-surf、旧still.fail表記）
+
+- Source: Human-submitted https://t.co/tEnUKzYdxi → https://github.com/AFK-surf/monoid
+- Research-dedup: 2026-12-19.1（2e1f6d664b91）
+- Dedup: UNCONFIRMED。development 804パス、台帳、Orca/Paseo/OpenMausBot/Crosswalkの既存記録、Harness InboxのMonoid/still.fail名称・URL検索で同一記録未発見。全本文・未保存草稿未照合。
+- Stage 1: A+（ChatGPT、複数エージェント・Windows/iPhone遠隔運用との高い関連性）
+- Stage 2: B（管理設計には価値、現環境への安全な追加導入は限定的）
+- Evidence: CONFIRMED（公式README、MIT、公開実装、公開Issueの存在）／UNVERIFIED（製品の実機動作・安全性・不具合再現）
+- Decision: HOLD
+
+公式READMEではCodex、Claude Code、Cursor、Hermes Agent等15ランタイム、macOS/Linux/Windows/DockerのStation、iOS/Android/Webクライアント、Slack/Feishu/Telegram/Comma連携、iroh暗号化通信、利用枠ダッシュボード、複数Stationへの自動バックアップを記載。無料枠は2workspace、各2人・3Station・3rig。モデル料金・ホスト稼働費は別。AI実行にはStation稼働が必要で、iPhoneアプリだけでPC停止中に既存ローカルAgentが動くわけではない。Discordと既存Muse/Dotsの直接起動は未確認。GitHub最新Release APIは404、公式配布サイト・プライバシーページ・App Store直接取得は未成功。公開資料による配布の説明と実機検証は別。
+
+重大な注意：https://github.com/AFK-surf/monoid/blob/main/SECURITY.md はStationのOS権限を用い、workspace membershipはOSサンドボックスではないと明記。さらに https://github.com/AFK-surf/monoid/blob/main/station/src/agents/codex.ts の1480行付近（取得blob 1fd9ad1de100）で通常Codexセッションに approvalPolicy=never、sandbox=danger-full-access を指定し、textOnlyはread-onlyに切替。Safe modeはデバイス・メンバーの参加承認であり、個々のシェル操作の承認と同じでない。既定のStation間複製は転送時暗号化、保存先は非暗号化とREADMEに記載。公式ビルドのテレメトリも既定で送信。アカウント共有・利用制限回避は禁止（https://openai.com/policies/row-terms-of-use/）。単一本人の正規契約のみを想定し、複数アカウント自動切替による制限回避や意図しないAPI課金を採用しない。
+
+Windows/iPhoneでの動作・利用枠取得は公開コード（station/src/platform/windows.ts、station/src/accounts/quota.ts、station/src/agents/hermes.ts、station/src/slack/module.ts）で実装の存在を確認した段階。iOSの更新が長時間止まっても正常表示されるとの未解決報告 https://github.com/AFK-surf/monoid/issues/14913 がある（独立再現なし）。Safe mode待機不具合修正PR #14940 も進行中。安定版は未検証。Orca/Paseoは遠隔コーディング、OpenMausBotはチーム設定、HermesはチャットAI、公式Codex Remoteは本人の既存セッション操作に向く。Monoidの差分は複数実行機とチャットをまとめる管理画面・P2P移送・共有記憶であり、既存Muse起動経路を代替する証拠はない。
+
+再評価条件：Codexの権限を実行単位で制御でき、同期停止を検出・回復できる版で、秘密情報なしの隔離環境・単一本人のアカウント・ダミーリポジトリを使い、WindowsとiPhoneの接続／再接続・承認拒否・バックアップ範囲・費用を公式Remote/Orcaと比較。常駐コスト、セキュリティ負担、追加価値を判断する。現時点では本体導入せず、管理画面と状態検知の設計のみ参考。
+
+Implementation: NOT IMPLEMENTED
+Installation: NONE
+
+## 2026-12-24 — Codex旧TUI hidden recapの利用枠異常
+
+Source: Grok Observer rec8itBdB2aOZeDF1（12/22 17:43 JST）。一次 MEDIUM / CONFIRMED / ABSORB。二次 A / SINGLE REPORT（利用者ログ）・CONFIRMED（Issueと更新推奨、終了状態）／HOLD（監視・注意事項）。Dedup UPDATED：12/21台帳の共有利用枠異常recnWfnl0wy4dX2bbと関連する個別新事例。公式Issue https://github.com/openai/codex/issues/69565 の12/20ログ報告では古い0.161.0・0.166.0 TUIが自動更新された0.179.0 app-serverへ接続、利用者操作なしに数秒ごとのrecapが起き、復元した週枠が13時間44分で枯渇と主張。同一環境の新しめ2版では報告なし。投稿主自身もクリーンな再現を未実施、Supportは課金集計を確認できないと報告。Contributorは更新を推奨し12/20にNot plannedでクローズしたためGrokの「open」は更新、修正版・普遍的因果・利用枠復元は未確認。BOSSの枠切れ原因とは断定せず、長期間開いた旧CLIを終了、クライアント更新、作業前後に利用量確認を推奨。実行中の作業を無断停止せず、更新も未実施。異常を観測したら公式情報・再現条件・記録時刻を照合して再評価。
