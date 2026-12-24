@@ -82,3 +82,11 @@ Human Authority、Source of Truth、権限境界、検証機構の撤廃を正�
 2026-10-13評価方針原文は未確認。
 
 本記録は実装、インストール、認証、Core変更、TRINITYのsealed境界変更を承認しない。
+
+## 2026-12-24 — Pydantic AI Harness / Freehand 実装追加
+
+Grok Observer recxtwoZ3D8myhCf7（12/23 17:42 JST）。一次 HIGH / CONFIRMED / EXPERIMENT。二次 A+ / CONFIRMED（公式実装仕様）／UNVERIFIED（削減の独立追試）／CANDIDATE。Dedup UPDATED：元研究は上記正本、Pydantic実装は新しい選択肢。元のA++を変更しない。
+
+公式 https://pydantic.dev/docs/ai/harness/freehand/ と https://github.com/pydantic/pydantic-ai を確認。PydanticのFreehandは一つのshell、短い指示、モデル編集可能な会話ファイルと各ターンの使用量・時間・既知費用を表示する。PaxのFreehandプラグインで通常Coder等を切り替え、出力をファイルに退避し、標準では自動圧縮なし。独立したPermissions、SpendLimitsやsandbox workspaceと合成可能。既存Microsoft論文の数値はPydantic単独の実績ではない。MITプロジェクトだがモデル・VM費用は別。ローカルworkspaceのshellはルート外へアクセス可能、既定の会話ファイルはPOSIX所有者のみ、独自パスは権限・git除外が自動保証されず、会話毎に区別が必要。既存ガバナンスを維持し、同じ短い課題で従来/Freehand/必要最小ツールを同モデル、同安全境界、成功率・トークン・逸脱・時間で比較。インストール・認証・実行なし。
+
+
