@@ -470,3 +470,19 @@ Replitは自然言語からWeb/モバイルアプリや業務ツールを構築�
 既存のLovable、Codex＋ChatGPT Sites、GitHub＋Vercel/Supabaseと重複。独自の利点は一体化された開発・プレビュー・DB付き公開とiOS/Androidアプリの試作。米国での公開ホスティング、権限とデータ保護、試用後の課金・移行が課題。適格かつ費用上限を確認できる場合だけ、個人情報なしの小規模アプリで消費クレジット、GitHub持ち出し、公開停止・データ移行を比較する。導入・登録・課金・実装・Airtable変更なし。
 
 Sources: https://replit.com/holiday-promo-2026 ; https://replit.com/ ; https://docs.replit.com/billing/plans/replit-pro ; https://docs.replit.com/billing/plans/starter-plan ; https://docs.replit.com/billing/ai-billing ; https://docs.replit.com/features/agent/overview ; https://docs.replit.com/learn/projects-and-artifacts/replit-deployments ; https://docs.replit.com/learn/projects-and-artifacts/version-control
+
+## 2026-12-25 — OpenHands × micro1 $100クレジット（12 Days of OpenHands Day11）
+
+- Source: Human-submitted / https://t.co/7afitXbpP9 / https://www.openhands.dev/freetokens
+- 評価基準: research-dedup 2026-12-19.1（2e1f6d664b91）
+- Stage 1: A+（ChatGPT、開発クレジットとOSSハーネスの実用性）。Stage 2: B / HOLD（特典参加）。OpenHands自体はデータ共有を伴わないローカル運用の参考候補。
+- Evidence: CONFIRMED（公式特典、実フォーム、一般プライバシーポリシー、micro1買収発表、MITの公開repoと公式製品仕様）。UNVERIFIED（採択・日本資格、クレジット期限、対象モデル、特典固有の提供データ項目・二次利用・撤回条件・実測性能）。
+- Dedup: UNCONFIRMED。development 814パス、技術判断台帳、Harness InboxのOpenHands/freetokens/micro1検索で該当記録なし。全本文・未保存草稿は未網羅。
+
+公式応募は審査制、承認後100ドル分の開発クレジット。公式フォームをブラウザで読取確認：必須はメール、GitHubユーザー名、開発予定の説明、両社ポリシーの確認と3項目のmicro1への提供同意。利用中のagent interaction dataはmicro1のAIモデル学習へ共有される。締切・有効期限・対象国・超過費用は公開画面に明記なし。2026-12-21、micro1はOpenHandsの買収契約を発表。両社はデータ提供と無料トークンの交換を説明し、OSSを独自LLMでデータ共有なしに継続使用する選択肢も明記。
+
+OpenHandsの2026-12-10発効一般プライバシーポリシーは、入力・コード・エージェントのステップ、ツール呼出、結果等を個人情報を含むコンテンツとして挙げ、学習・改善に利用する場合や、匿名化等を施したデータを第三者に共有・ライセンス・販売する場合を明記。削除請求は既に匿名化またはライセンスされたデータには影響しない。特典固有の匿名化・保持期間・撤回・秘密情報除外・提供先範囲は未確認。非公開AI-Harness、家族情報、懸賞台帳、勤務先や顧客データは投入しない。仮に参加を再評価するなら、本人が全条件確認・同意した上で、権利を保有する公開前提のダミーrepo・合成データだけを独立環境で使用。主GitHub・秘密を接続しない。
+
+OpenHandsはMITのOSSハーネス/Agent Canvas、Cloud、Enterprise、Python Software Agent SDKを提供。CLI/ACP経由でCodex等の利用、MCP・Skills・自動化が可能。自己ホスト版はソフト無料、モデル・実行資源は別費用。Teams通常月$500（10席）。Cloudは単一ユーザー向けホスト型で同時会話制限、GitHub等の権限承認が必要。Factory Droid/既存Codex・Dotと実行基盤が重複するが、オープンなSDK/自己ホスト・ACPが差分。特典より、必要時にデータ提供なしの隔離構成を比較する。申込・アカウント接続・同意・実装・課金・Airtable変更なし。
+
+Sources: https://www.openhands.dev/freetokens ; https://www.openhands.dev/privacy ; https://www.micro1.ai/legal/privacy-policy ; https://www.openhands.dev/blog/openhands-joins-micro1 ; https://www.micro1.ai/blog/micro1-acquires-openhands ; https://github.com/OpenHands/OpenHands ; https://docs.openhands.dev/overview/introduction ; https://docs.openhands.dev/openhands/usage/agent-canvas/acp-agents ; https://www.openhands.dev/pricing
