@@ -402,3 +402,13 @@ Windows/Linux/macOS（Apple Silicon beta）上のローカルADE。既存のCode
 代替：Orca/Paseo/Zoes/ZLI・公式Codex Remote、AI-Harness/TRINITYの独立承認と既存Graphifyを優先。今の環境で導入を急がず、必要になれば無料の隔離環境で同じダミーrepo・Codex CLI 1体について、ログの集計正確性、承認拒否と保護範囲、iPhone接続切断復帰、常駐負荷を比較し、明確な追加価値が出たら再評価する。UIの設計思想のみ活用可能。インストール、接続、認証、実機実行なし。
 
 - Sources: https://opencognit.com/x/ ; https://opencognit.com/ ; https://opencognit.com/docs/en/license/ ; https://opencognit.com/terms/ ; https://github.com/OpenCognit/OpenCognit/blob/main/LICENSE.md ; https://opencognit.com/security/ ; https://opencognit.com/docs/en/guardrails/ ; https://opencognit.com/docs/en/usage/ ; https://opencognit.com/docs/en/harness/ ; https://opencognit.com/app/
+
+## 2026-12-25 — Tinyplanet（lasseastrup）
+
+- Source: Human-submitted / https://t.co/n4KOrGTPlB / https://github.com/lasseastrup/Tinyplanet
+- 評価基準: research-dedup 2026-12-19.1（2e1f6d664b91）
+- Stage 1: A+（ChatGPT、ブラウザ3D世界の生成・ゲームへの応用）。Stage 2: A / HOLD（技術参考は有用、直接導入は保留）。
+- Evidence: CONFIRMED（mainの公開コード、package.json 0.1.0、公式デモ2ページのHTTP 200、操作・GLB出力コード）。UNVERIFIED（実機描画・性能、出力素材とコードの再利用許諾）。
+- Dedup: UNCONFIRMED。development 814パス、技術判断台帳、One Square Metre/Astra 3D Studio本文、Harness InboxのTinyplanet/lasseastrup検索で同一記録なし。全本文・未保存草稿は未網羅。
+
+惑星編集 https://lasseastrup.github.io/Tinyplanet/ （ドラッグ回転・スクロール拡大、Rでランダム生成）、飛行ゲーム https://lasseastrup.github.io/Tinyplanet/game.html （WASD/矢印操縦、Shift加速、Space攻撃、Nで新世界、HでHUD非表示、Mでミュート、タッチ/ゲームパッド対応）。TypeScript/Three.jsのシード付き手続き生成で、球状地形、気候、植生・集落、海・雲・照明を一体化。GLBは地形、海、植生・建物・雲などのインスタンスを出力できるが、大気と層状雲等のシェーダーは含まない。対応エンジンの拡張互換性は要検証。生成・描画時にAI推論を要求する構成ではない。Topographyは地形編集参考、One Square Metreは植生表現、Astra 3D Studioは同条件比較であり、球状世界生成・飛行は追加価値。現行mainの再帰ツリーにライセンスファイルなし、GitHub license=null。READMEのゲーム用出力案内だけで商用・改変・再配布許諾を断定しない。権利を確認できるまでは公式デモ・設計参考に限定。再評価条件：作者の許諾確認後、1惑星のGLB読み込み、植生・海・陰影の差、PC/iPhoneの描画性能を確認。未インストール・未試作・トークン未計測・Airtable変更なし。
