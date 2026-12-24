@@ -94,3 +94,6 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1798080018,dynamic_grid,close,DOGE,1,965.407123,0.049815,0.0168,grid take profit pnl=+1.10
 1798080018,pairs_ethbtc,close,ETH,1,0.029964,1530.346716,0.016,pair converged pnl=+1.48
 1798080018,pairs_ethbtc,close,BTC,-1,0.000982,47137.720574,0.0162,pair converged pnl=-1.96
+1798104387,xsec_rotation,close,ETH,-1,0.029034,1572.757499,0.016,rotation pnl=-1.44
+1798104387,xsec_rotation,open,XRP,-1,55.584405,0.792581,0.0154,mom laggard +1.32%
+1798104387,dynamic_grid,open,DOGE,-1,938.708568,0.050561,0.0166,grid upper band short
