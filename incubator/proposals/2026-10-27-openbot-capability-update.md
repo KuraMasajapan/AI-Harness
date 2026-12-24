@@ -100,3 +100,9 @@ Prefer extracting:
 - agent collaboration concepts
 
 Do not adopt the unrestricted runtime model without a separate enforcement-layer review.
+
+## 2026-12-24 — OpenBot v0.95.0 再評価
+
+Grok Observer recLHBS7DxmcByW6r（12/22 17:43 JST）。一次 HIGH / CONFIRMED / EXPERIMENT。二次 B / CONFIRMED（資料・API）／HOLD（直接導入）。Dedup UPDATED：GitHub APIでnightly-labs/openbotとopenbot-hub/openbotの同一ID 1332461149を確認。10/20・10/27正本のUI参照評価は維持。
+
+公式 https://github.com/openbot-hub/openbot 、https://github.com/openbot-hub/openbot/security 、https://github.com/openbot-hub/openbot/releases/tag/v0.95.0 。v0.95.0公開は12/22 UTC、約19,111 stars（確認時）。Codex/Claude等、局所データ、モバイル、MCP・チーム運用。現行PolyForm Noncommercial 1.0.0、商用は別契約。0.1.11以前のApache-2.0と現行版を混同しない。SECURITYは既定全アクセス、Workspace only・Ask firstは提供元/OS次第で、ホスト隔離ではない旨を明記。11/26には認証済みタブの閲覧制限や資格情報露出等のアドバイザリが公表されているが、現行版の修正状況は未確認。UI/HITLとSkill移植の設計参照のみ維持し、Orca/Paseo/既存Harnessの承認制御を優先。追加費用・Windows/iPhone・権限境界・秘密なしのダミーrepoで優位性を実証できる場合のみ再評価。インストールなし。
