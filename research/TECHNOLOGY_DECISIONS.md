@@ -412,3 +412,45 @@ Windows/Linux/macOS（Apple Silicon beta）上のローカルADE。既存のCode
 - Dedup: UNCONFIRMED。development 814パス、技術判断台帳、One Square Metre/Astra 3D Studio本文、Harness InboxのTinyplanet/lasseastrup検索で同一記録なし。全本文・未保存草稿は未網羅。
 
 惑星編集 https://lasseastrup.github.io/Tinyplanet/ （ドラッグ回転・スクロール拡大、Rでランダム生成）、飛行ゲーム https://lasseastrup.github.io/Tinyplanet/game.html （WASD/矢印操縦、Shift加速、Space攻撃、Nで新世界、HでHUD非表示、Mでミュート、タッチ/ゲームパッド対応）。TypeScript/Three.jsのシード付き手続き生成で、球状地形、気候、植生・集落、海・雲・照明を一体化。GLBは地形、海、植生・建物・雲などのインスタンスを出力できるが、大気と層状雲等のシェーダーは含まない。対応エンジンの拡張互換性は要検証。生成・描画時にAI推論を要求する構成ではない。Topographyは地形編集参考、One Square Metreは植生表現、Astra 3D Studioは同条件比較であり、球状世界生成・飛行は追加価値。現行mainの再帰ツリーにライセンスファイルなし、GitHub license=null。READMEのゲーム用出力案内だけで商用・改変・再配布許諾を断定しない。権利を確認できるまでは公式デモ・設計参考に限定。再評価条件：作者の許諾確認後、1惑星のGLB読み込み、植生・海・陰影の差、PC/iPhoneの描画性能を確認。未インストール・未試作・トークン未計測・Airtable変更なし。
+
+## 2026-12-25 — AetherHub（GPUオーケストレーション／Muse連携）
+
+- Source: Human-submitted / https://github.com/mingzi206-gh/AetherHub / https://pypi.org/project/aetherhub/
+- Version: main 8df2924e391e（2026-12-24 UTC）、pyproject.toml v0.2.5（Beta、Python 3.11+、Colab公式CLIは3.12+）
+- 評価基準: research-dedup 2026-12-19.1（2e1f6d664b91）
+- Stage 1: A++（ChatGPT、GPU購入・低固定費運用・Muse連携に直結）。Stage 2: A+（統合機能・選択肢は魅力的、実環境の適合未検証）。Decision: HOLD（現行Museへの導入・認証・無料GPUの外部API化は保留）。
+- Evidence: CONFIRMED（GitHubのApache-2.0ライセンス本文、PyPI公開、MCP/認証/クラウドGPU制御コード、ModelScopeの24/192GB掲載とAMD新規対象者への100時間告知、AMD中国のポイント換算、Google/Kaggle公式利用条件）。UNVERIFIED（日本の本人アカウントの資格、即時確保、Museでの連携、全経路の公式許可、安全性、性能、実費）。
+- Dedup: UNCONFIRMED。development 814パス・技術判断台帳・Kaggle無料GPU/OLLAMA KVキャッシュ/GPU-Unlock関連本文、Harness InboxのAetherHub/mingzi206/ModelScope/Radeon Cloud検索を照合。同一候補なし、全本文・未保存草稿は未網羅。
+
+### 実際の仕組み
+AetherHubはGPUを提供する会社ではなく、手持ちのローカルGPU・SSHサーバー・クラウドGPUにモデルを配置し、OpenAI互換・Anthropic互換の推論APIとローカルstdio MCPで統合管理するOSS。llama.cpp/Strata/vLLM等を選ぶ。画像・動画・音声エンジンにも対応を案内しているが実機は未検証。Muse本体のGPT等が無料になる、既存Museトークン枠が増える、という意味ではない。MCPの起動・読取・停止機能を別モデルへ委譲する構成は検討できるが、BOSSのMuse隔離環境でstdio MCP・Python・ネットワーク・永続プロセスが動作するかは未確認。
+
+### 投稿の5構成を照合
+- ModelScope AMD 192GB：公式トップに期間限定無料GPUとして掲載。AMD×ModelScope 2.0告知は適格な新規ADP登録者へのNotebook 100時間付与を明記。既加入者の再取得不可。正確なGPU型番、100時間と192GBの同一割当、日本居住者の申請資格、本人認証、期限・混雑、外部API運用の許諾は使用前に確認。70BのBF16重みは概算140GB、別途KVキャッシュ等が必要で、192GBでも全モデル・性能を保証しない。
+- ModelScope NVIDIA 24GB：公式容量掲載確認。A10型番、付与時間、本人認証、AMDとの同時起動可否は未確認。
+- AMD Radeon Cloud 48GB：中国サイトの開発者プログラムは1ポイント＝1時間換算、券の30日有効、本人1アカウントを明記。無料・無制限ではなくポイントや待機列の制約あり。48GB構成は公式ドメイン掲載の実習テンプレートでも確認。日本資格・現在の実割当未確認。
+- Kaggle T4×2：公式発表・Notebook文書、既存研究と整合。2枚のVRAMは自動で単一大容量にならずモデル分割が必要。無料枠・空きは変動。規約は個人の内部・非商用用途を原則とし、外部推論サーバーの可否は確認できない。AetherHubのKaggleコードには公開トンネルを介したサービスURL取得があり常用非推奨。
+- Google Colab T4：無料GPU自体は公式FAQで確認、特定GPU/時間は保証なし。無料枠のNotebook UIを回避するWeb UI中心の利用やリモート制御、全枠での制限回避目的の複数アカウント利用・リモートプロキシ接続は禁止と記載。公式CLIで許可されたNotebook計算を行うのと、外部常駐推論ゲートウェイ化は別。Pro/Pro+/Google AI有料契約の高性能GPUも利用枠・空きに従い、無料化・確実な配分ではない。現在のBOSSの契約・残高を前提にしない。
+
+### セキュリティ・課金
+認証を公式OAuth等に移す設計は有益だが、秘密を一切扱わないわけではない。ModelScopeコードはアクセストークンからセッションCookieを得てLinuxの0600ファイルへ保存する。Colab認証はGoogle Drive.fileスコープを追加するコードあり。RadeonのCookieインポート、暗号化資格情報同期、ブラウザ遠隔認証・トンネルの代替経路も残存。SECURITY.mdのloopback・管理者キー・再帰マスキング対策は設計上の対策で完全な監査ではない。MCP課金ガードで明示的に列挙された有料ノードIDはcolab-a100、全GPU・別経路に同等の予算制限が働く保証なし。残高枯渇停止・アイドル解放は実機未検証。uvxもコード・依存を取得して実行するため「インストール不要＝安全」とみなさない。主アカウント、資格情報、個人情報、私有repoを投入せず、認証・登録・課金・規約迂回は行わない。
+
+### 比較・次の検証
+既存のKaggle無料GPU研究（A+）やOllama KVキャッシュ量子化（A+）は単体の利用・省メモリが中心。AetherHubの差分は複数GPU・モデルの選択、起動/停止、API共通化。最初はAetherHubなしでModelScope/AMD公式案内から日本の資格・期限・無料残量と用途条件を確認し、認証やGPU起動は別途承認。適格なら公式Notebook内で許可される小型モデル1つの短時間推論、VRAM・待機・生成速度・停止後残高を測定。AetherHubは次段階で秘密なしの隔離環境に固定版を置き、依存・通信先・MCP read-only・支出ゼロ制御を検証し、明確な優位があれば再評価。複数アカウントによる枠の回避、外部プロキシへの迂回、無料枠での禁止されたサーバー化は禁止。未インストール、未認証、未起動、費用・トークン未計測、Airtable変更なし。
+
+### 一次資料
+- https://github.com/mingzi206-gh/AetherHub/blob/main/LICENSE
+- https://github.com/mingzi206-gh/AetherHub/blob/main/SECURITY.md
+- https://github.com/mingzi206-gh/AetherHub/blob/main/mcp_server.py
+- https://github.com/mingzi206-gh/AetherHub/blob/main/compute/modelscope.py
+- https://github.com/mingzi206-gh/AetherHub/blob/main/compute/colab.py
+- https://github.com/mingzi206-gh/AetherHub/blob/main/compute/kaggle.py
+- https://www.modelscope.cn/
+- https://www.modelscope.cn/posts/437059
+- https://developer.amd.com.cn/developer-program-intro
+- https://developer.amd.com.cn/radeon/templates/5843/preview
+- https://research.google.com/colaboratory/faq.html
+- https://github.com/googlecolab/google-colab-cli
+- https://www.kaggle.com/docs/notebooks
+- https://www.kaggle.com/terms
+- https://www.kaggle.com/aup
