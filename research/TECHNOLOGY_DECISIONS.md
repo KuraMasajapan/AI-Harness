@@ -454,3 +454,19 @@ AetherHubはGPUを提供する会社ではなく、手持ちのローカルGPU�
 - https://www.kaggle.com/docs/notebooks
 - https://www.kaggle.com/terms
 - https://www.kaggle.com/aup
+
+## 2026-12-25 — Replit Pro holiday promo 2026
+
+- Source: Human-submitted / https://replit.com/holiday-promo-2026
+- 評価基準: research-dedup 2026-12-19.1（2e1f6d664b91）
+- Stage 1: A+（ChatGPT、iPhone中心のアプリ開発・期間限定無料枠）。Stage 2: B / HOLD（本人環境の対象資格が確認できず、既存環境との重複と継続費用が大きい）。
+- Evidence: CONFIRMED（公式特典条件・価格表示・Agent/DB/公開機能）。UNVERIFIED（日本の本人の業務用ドメイン資格、キャンペーン付与クレジット・満了後条件・実機品質）。
+- Dedup: UNCONFIRMED。development 814パス、技術判断台帳、Lovable提案本文、Harness InboxのReplit/holiday-promo-2026検索で該当する同一記録なし。全本文・未保存草稿は未網羅。
+
+Replitは自然言語からWeb/モバイルアプリや業務ツールを構築し、コード編集・テスト・認証・DB・GitHub連携・ホスティングをまとめる商用クラウド開発環境。Proは最大15人、並列Agent最大10件、予算設定、クレジット繰越、DB復旧最大28日。公式ホームの通常表示はCore月$20、Pro月$100（年払い換算$90/月）、Proの基準クレジット$100相当。販促で付与されるクレジット・終了時の具体的な扱いは明記なし。AI、公開、DB/ストレージは同じ枠の消費対象で無制限ではない。2026年11月から新規Starter提供終了、適格者のCore3日トライアル案内あり。
+
+特典は対象企業ドメインの業務用メールで2026-12-10〜12-31 23:59 PST（日本時間2027-01-01 16:59）に新規登録し、認証後2か月。個人メール・既存契約に紐づくメールは除外、カード不要、1人1回、譲渡不可、勤務先の規則遵守。勤務先メールを個人目的で使わず、本人資格・無料枠・超過停止・更新条件確認後のみ検討する。申込なし。
+
+既存のLovable、Codex＋ChatGPT Sites、GitHub＋Vercel/Supabaseと重複。独自の利点は一体化された開発・プレビュー・DB付き公開とiOS/Androidアプリの試作。米国での公開ホスティング、権限とデータ保護、試用後の課金・移行が課題。適格かつ費用上限を確認できる場合だけ、個人情報なしの小規模アプリで消費クレジット、GitHub持ち出し、公開停止・データ移行を比較する。導入・登録・課金・実装・Airtable変更なし。
+
+Sources: https://replit.com/holiday-promo-2026 ; https://replit.com/ ; https://docs.replit.com/billing/plans/replit-pro ; https://docs.replit.com/billing/plans/starter-plan ; https://docs.replit.com/billing/ai-billing ; https://docs.replit.com/features/agent/overview ; https://docs.replit.com/learn/projects-and-artifacts/replit-deployments ; https://docs.replit.com/learn/projects-and-artifacts/version-control
