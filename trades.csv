@@ -97,3 +97,9 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1798104387,xsec_rotation,close,ETH,-1,0.029034,1572.757499,0.016,rotation pnl=-1.44
 1798104387,xsec_rotation,open,XRP,-1,55.584405,0.792581,0.0154,mom laggard +1.32%
 1798104387,dynamic_grid,open,DOGE,-1,938.708568,0.050561,0.0166,grid upper band short
+1798130714,xsec_rotation,close,XRP,-1,55.584405,0.814382,0.0158,rotation pnl=-1.23
+1798130714,xsec_rotation,open,ETH,-1,0.027952,1579.741777,0.0155,mom laggard +2.13%
+1798130714,mean_reversion_z,open,SOL,-1,1.571506,61.552824,0.0339,mr short z=2.3
+1798130714,btc_alt_leadlag,open,ETH,1,0.053864,1580.058438,0.0298,leadlag bmove=+2.6%
+1798130714,pairs_ethbtc,open,ETH,1,0.02793,1580.058222,0.0154,pair z=-2.3
+1798130714,pairs_ethbtc,open,BTC,-1,0.000887,49738.018383,0.0154,pair hedge
