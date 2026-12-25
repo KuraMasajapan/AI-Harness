@@ -103,3 +103,4 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1798130714,btc_alt_leadlag,open,ETH,1,0.053864,1580.058438,0.0298,leadlag bmove=+2.6%
 1798130714,pairs_ethbtc,open,ETH,1,0.02793,1580.058222,0.0154,pair z=-2.3
 1798130714,pairs_ethbtc,open,BTC,-1,0.000887,49738.018383,0.0154,pair hedge
+1798164790,btc_alt_leadlag,close,ETH,1,0.053864,1567.042839,0.0295,lag closed pnl=-0.73
