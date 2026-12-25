@@ -525,3 +525,18 @@ Installation: NONE
 ## 2026-12-24 — Codex旧TUI hidden recapの利用枠異常
 
 Source: Grok Observer rec8itBdB2aOZeDF1（12/22 17:43 JST）。一次 MEDIUM / CONFIRMED / ABSORB。二次 A / SINGLE REPORT（利用者ログ）・CONFIRMED（Issueと更新推奨、終了状態）／HOLD（監視・注意事項）。Dedup UPDATED：12/21台帳の共有利用枠異常recnWfnl0wy4dX2bbと関連する個別新事例。公式Issue https://github.com/openai/codex/issues/69565 の12/20ログ報告では古い0.161.0・0.166.0 TUIが自動更新された0.179.0 app-serverへ接続、利用者操作なしに数秒ごとのrecapが起き、復元した週枠が13時間44分で枯渇と主張。同一環境の新しめ2版では報告なし。投稿主自身もクリーンな再現を未実施、Supportは課金集計を確認できないと報告。Contributorは更新を推奨し12/20にNot plannedでクローズしたためGrokの「open」は更新、修正版・普遍的因果・利用枠復元は未確認。BOSSの枠切れ原因とは断定せず、長期間開いた旧CLIを終了、クライアント更新、作業前後に利用量確認を推奨。実行中の作業を無断停止せず、更新も未実施。異常を観測したら公式情報・再現条件・記録時刻を照合して再評価。
+
+
+## 2026-12-25 — ChatGPT Plusの画像生成と共有利用枠の急減報告
+
+Source: Grok Observer rec4ri64F8hugeeHT（12/25 17:42 JST、原投稿 https://x.com/Ojiccho_0274/status/2136381950499991723）。一次 MEDIUM / SINGLE REPORT（消費量）・CONFIRMED（共有枠） / EXPERIMENT・monitor personal usage。二次 A / CONFIRMED（公式制度・投稿本文の存在）・SINGLE REPORT（個別の消費量） / HOLD（監視・注意事項）。Research-dedup 2026-12-19.1（2e1f6d664b91）。Dedup UPDATED：既存台帳の12/21共有利用枠異常（recnWfnl0wy4dX2bb）及び12/24旧TUI recap（rec8itBdB2aOZeDF1）と関連する、画像生成時の別事例。12/25版台帳 blob 283c77c0f45d、既存Inbox、関連記録を照合。原投稿は公開FxTwitter APIで投稿ID・投稿者・日時・本文一致、添付証拠なし。1枚の背景画像を依頼して成果物を確認できないまま5時間表示が約61ポイント減少したという投稿者申告であり、同一条件の前後スクリーンショット、実消費トークン、モデル・速度・並行作業・再試行・計測遅延等は不明。「1枚あたり61%」という一般的な価格・上限とは断定できない。
+
+OpenAI公式ガイド（https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits 、https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-chatgpt-and-codex 、https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt ）は共有枠対象のPlusでは5時間と週間の両方に残量が必要、画像生成・音声・高推論・Codexが同一枠を使用し、Instantのテキスト（検索・ファイル質問・Pythonを含む）は虐待防止上の制約を除き対象外と説明。Plus展開途上のため個別アカウントの状態は設定→利用状況を確認。残量から生成枚数を固定換算できない。BOSSの実際の枯渇原因・61ポイント再現・不具合の有無・修正・復元は未確認。
+
+既存の利用枠注意事項を補足するだけで、導入ツールは不要。比較対象：Instantテキストで構成を詰め、既存画像・SVG/CSS・公開権利確認済み素材で代替できる場合を優先。画像生成が必要な場合は少数から、作業前後に5時間／週間の残量と時刻、モデル・サイズ・成否を記録。同時実行や再試行を分離し、更新遅延を考慮。異常発生時は公式サポートへアカウント固有の証跡を提示する選択肢。追加実験は利用枠に余裕がある場合に個別承認を得る。今回、新規画像生成・Work/Codex・設定変更・購入・独立再現なし。
+
+関連する未保存の11/30制度報告 recIU6YhxnLeZWhHA（17:43 JST）：Grok一次 MEDIUM / CONFIRMED / KEEP・monitor actual start。元URL https://help.openai.com/en/articles/understanding-chatgpt-and-codex-usage-limits は取得不能だったが、上記の現行公式ガイドで制度を確認。二次 A / CONFIRMED（制度） / HOLD（利用計画・監視）、Dedup UPDATED（12/21既存制度説明と重複するので独立ファイルを作らず同じ台帳に統合）。個人の正確な枠量や全アカウントの開始日時は未確認。
+
+## 2026-12-25 — Memora（OpenAI互換のメモリプロキシ）
+
+Source: Grok Observer rechWWwcDjOpECBjp（12/5 17:43 JST）。一次 MEDIUM / CONFIRMED / EXPERIMENT。二次 B / CONFIRMED（README f13243a2b9ea、MIT LICENSE 71f4d4d7dc80）・UNVERIFIED（実測） / HOLD（12/10既評価・未保存の判断維持）。Dedup EXISTING（過去12/10評価済み、development台帳保存未確認）。公式 https://github.com/Nikeshchaudhary52494/memora 。OpenAI互換base_urlとセッションヘッダーで記憶を付加、PostgreSQL＋pgvectorに保存し、外部または自前のLLM/embedding APIで要約・事実抽出・検索。上流へ検索記憶を注入するため、ローカルDBであってもクラウドへの個人情報非送信は保証されない。回収エラーでメモリ無しにフォールバック、バックグラウンド失敗の見落とし、セッション混同、削除/隔離・ログ、APIキー扱い、追加モデル費・ホスト費のリスク。既存のHindsight/MCP記憶、Harnessの明示的コンテキスト管理で代替可能。BOSSのゼロナレッジ金庫用途には不適合。秘密保持を前提にしない合成データ、完全ローカルの上流・抽出・埋込を確認できる構成で別途承認後に比較し、セッション混同・削除・費用・障害・記憶再現性に明確な改善がある時のみ再評価。導入・接続・課金なし。
