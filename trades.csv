@@ -104,3 +104,5 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1798130714,pairs_ethbtc,open,ETH,1,0.02793,1580.058222,0.0154,pair z=-2.3
 1798130714,pairs_ethbtc,open,BTC,-1,0.000887,49738.018383,0.0154,pair hedge
 1798164790,btc_alt_leadlag,close,ETH,1,0.053864,1567.042839,0.0295,lag closed pnl=-0.73
+1798189647,xsec_rotation,close,ETH,-1,0.027952,1591.959416,0.0156,rotation pnl=-0.36
+1798189647,xsec_rotation,open,DOGE,-1,870.426435,0.050638,0.0154,mom laggard +5.99%
