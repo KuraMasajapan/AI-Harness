@@ -68,3 +68,12 @@ OpenUSDは場面・形状・材質・物理設定等を階層に分けて扱え�
 - GLB検証は両方エラー0・警告0。質量・摩擦・反発・衝突設定等はメタデータとして保存。簡易鉛直落下のみ独自計算で検証、PhysX等の実挙動・摩擦・回転・破損の再現ではない。
 - CPU描画（SwiftShader）の配置後0.38fps（PC幅）、0.79fps（スマホ模擬幅）。実GPU／iPhone実機の性能・他素材への一般化は未検証。開発指定GPT-6.3 Astra High、トークン消費未計測、実行時AI呼出し0。
 - 一次A++／二次A+、CANDIDATE維持。外観・Web表示への再利用は実証済み、物理シミュレーション本番採用は保留。素材単位のライセンス・出典・改変内容保持が条件。前作の[Poly Haven実証](../../experiments/quality-root-prototype/3d/2026-12-26-poly-haven-miniature-room/REPORT.md)と補完関係。
+
+## 2026-12-26 追試：掛け時計のUSD直接読み込み
+
+[実証REPORT](../../experiments/quality-root-prototype/3d/2026-12-26-simready-usd-wallclock/REPORT.md)。
+
+- NVIDIA固定版の壁時計 decor_wallClock_taiwanese_d01、個別CC BY 4.0、9ファイル22,033,228 Bを照合。Three.js r188公式USDLoaderを使用。
+- 原本入口USDAは外部参照を自動合成できず0メッシュ。バイナリ幾何USDCを直接指定すると5メッシュ（本体・ガラス・針3本）、UV、法線、外寸を取得。原本USDから直接幾何を読めることは確認。
+- 材質USDAが解析エラー。公式アルベドの手動接続、ガラス非表示、針位置補正によってKōshi箱庭の壁への配置を確認した。GLB変換、flatten、USDZ再包装はなし。配置では旧Three.jsへメモリ内でバッファをコピー。完全な材質・外部参照の自動再現は不合格、GLB比較・完全PBR・物理・可動・iPhone実機は未検証。
+- 判断：SimReady素材候補A+を維持するが、原本入口を直接読んで質感まで自動再現する用途はHOLD。現行のWeb実装では依存参照、材質補正又は変換を要する場合がある。短時間試作の失敗条件も保持。既存サイト・本番は変更なし。開発トークン未計測。
