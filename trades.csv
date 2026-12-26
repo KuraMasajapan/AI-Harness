@@ -114,3 +114,6 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1798297566,xsec_rotation,open,XRP,1,55.01398,0.805391,0.0155,mom leader +8.98%
 1798297566,pairs_ethbtc,close,ETH,1,0.02793,1575.842169,0.0154,pair converged pnl=-0.13
 1798297566,pairs_ethbtc,close,BTC,-1,0.000887,49317.938492,0.0153,pair converged pnl=+0.36
+1798313162,trend_long_1h,open,BTC,1,0.00213,49466.963568,0.0369,trend-long entry
+1798313162,xsec_rotation,close,XRP,1,55.01398,0.806869,0.0155,rotation pnl=+0.07
+1798313162,xsec_rotation,open,BTC,1,0.000897,49466.953516,0.0155,mom leader +5.16%
