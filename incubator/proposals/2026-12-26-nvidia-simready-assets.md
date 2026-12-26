@@ -60,3 +60,11 @@ OpenUSDは場面・形状・材質・物理設定等を階層に分けて扱え�
 
 保存案：development / incubator/proposals/2026-12-26-nvidia-simready-assets.md
 保存は採用・素材ダウンロード・インストール・実装・外部接続の承認ではない。
+
+## 2026-12-26 追試：Lightwell II（実証済みの範囲）
+
+- [実証報告](../../experiments/quality-root-prototype/3d/2026-12-26-lightwell-simready/REPORT.md) ／ [本人限定デモ](https://lightwell-simready-lab-km26.sunnysole15.chatgpt.site)。前作Lightwellは変更なし。
+- NVIDIA公式固定版の箱 box_cube_a06 と花瓶 decor_vase_a01 を個別CC BY 4.0確認後、合計44ファイル・12,525,064 B取得。USD合成からGLBへ変換、合計1,223,676 B。実寸・材質・形状を維持し、全周観察、元の部屋と配置後の同カメラ・照明比較を確認。三角形24,392追加、描画4 calls追加。原本・GLB・変換コード・計測証拠はLibraryのZIPに保存。
+- GLB検証は両方エラー0・警告0。質量・摩擦・反発・衝突設定等はメタデータとして保存。簡易鉛直落下のみ独自計算で検証、PhysX等の実挙動・摩擦・回転・破損の再現ではない。
+- CPU描画（SwiftShader）の配置後0.38fps（PC幅）、0.79fps（スマホ模擬幅）。実GPU／iPhone実機の性能・他素材への一般化は未検証。開発指定GPT-6.3 Astra High、トークン消費未計測、実行時AI呼出し0。
+- 一次A++／二次A+、CANDIDATE維持。外観・Web表示への再利用は実証済み、物理シミュレーション本番採用は保留。素材単位のライセンス・出典・改変内容保持が条件。前作の[Poly Haven実証](../../experiments/quality-root-prototype/3d/2026-12-26-poly-haven-miniature-room/REPORT.md)と補完関係。
