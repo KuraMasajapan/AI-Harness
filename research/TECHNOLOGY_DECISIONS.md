@@ -540,3 +540,10 @@ OpenAI公式ガイド（https://help.openai.com/en/articles/20001625-understandi
 ## 2026-12-25 — Memora（OpenAI互換のメモリプロキシ）
 
 Source: Grok Observer rechWWwcDjOpECBjp（12/5 17:43 JST）。一次 MEDIUM / CONFIRMED / EXPERIMENT。二次 B / CONFIRMED（README f13243a2b9ea、MIT LICENSE 71f4d4d7dc80）・UNVERIFIED（実測） / HOLD（12/10既評価・未保存の判断維持）。Dedup EXISTING（過去12/10評価済み、development台帳保存未確認）。公式 https://github.com/Nikeshchaudhary52494/memora 。OpenAI互換base_urlとセッションヘッダーで記憶を付加、PostgreSQL＋pgvectorに保存し、外部または自前のLLM/embedding APIで要約・事実抽出・検索。上流へ検索記憶を注入するため、ローカルDBであってもクラウドへの個人情報非送信は保証されない。回収エラーでメモリ無しにフォールバック、バックグラウンド失敗の見落とし、セッション混同、削除/隔離・ログ、APIキー扱い、追加モデル費・ホスト費のリスク。既存のHindsight/MCP記憶、Harnessの明示的コンテキスト管理で代替可能。BOSSのゼロナレッジ金庫用途には不適合。秘密保持を前提にしない合成データ、完全ローカルの上流・抽出・埋込を確認できる構成で別途承認後に比較し、セッション混同・削除・費用・障害・記憶再現性に明確な改善がある時のみ再評価。導入・接続・課金なし。
+
+
+## 2026-12-26 — Ollama 0.40.26 ネイティブ実験的コーディングエージェント
+
+Source: Grok Observer recXZiaiBSZCXOdos（12/26 17:42 JST）。一次 HIGH / CONFIRMED / EXPERIMENT。二次 A / CONFIRMED（実装・版）・UNVERIFIED（実機・安全性・節約） / HOLD。Research-dedup 2026-12-19.1（2e1f6d664b91）。Dedup UPDATED（既存Ollamaの0.40.23/.24評価・KVキャッシュ量子化の別機能追加、旧判断維持）。同一機能の評価は歴史的索引322件、development e904b70の台帳・KVキャッシュ/Freehand本文、Grok Inbox199件で未確認。全本文・未保存草稿未網羅。
+
+公式： https://github.com/ollama/ollama/releases/tag/v0.40.26 、 https://github.com/ollama/ollama/pull/20443 、 https://github.com/ollama/ollama/blob/v0.40.26/cmd/cmd.go 。12/22合併PRとタグv0.40.26（公式12/24、cmd.go blob 5e93ef417110e2d7d183a21ebac2656f5563702b）で実験的エージェントの権限モードを確認。正式リリース概要だけでは機能記載がないためPRと固定版コードを根拠とする。通常チャットとファイル・シェル操作モードが分かれ、対話の権限はAsk/Auto/Full、非対話では明示許可モードなしにツールを有効化しない。ローカル同一モデルの自動審査には128K以上割当、クラウドは別レビュー用モデル（既定DeepSeek）を使う。128Kは精度・安全保証でなくメモリ負荷が高い。OSSコードMIT（各モデルのライセンス別）、ローカル計算・クラウドモデルは別費用。自動審査はOS隔離ではない。既存Codex、Hermes、FreehandとOllamaバックエンドで代替できるため、現PCでの導入は保留。将来GPU構成決定後に無秘密の隔離テスト用ディレクトリでAsk限定、許可/拒否、テスト成功率、RAM/VRAM、消費・時間を既存方式と比較し、低メモリで明確な価値があれば再評価。外部推論接続、Full、認証、インストール、購入なし。
