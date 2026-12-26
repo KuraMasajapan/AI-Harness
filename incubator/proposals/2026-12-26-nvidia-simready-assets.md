@@ -77,3 +77,14 @@ OpenUSDは場面・形状・材質・物理設定等を階層に分けて扱え�
 - 原本入口USDAは外部参照を自動合成できず0メッシュ。バイナリ幾何USDCを直接指定すると5メッシュ（本体・ガラス・針3本）、UV、法線、外寸を取得。原本USDから直接幾何を読めることは確認。
 - 材質USDAが解析エラー。公式アルベドの手動接続、ガラス非表示、針位置補正によってKōshi箱庭の壁への配置を確認した。GLB変換、flatten、USDZ再包装はなし。配置では旧Three.jsへメモリ内でバッファをコピー。完全な材質・外部参照の自動再現は不合格、GLB比較・完全PBR・物理・可動・iPhone実機は未検証。
 - 判断：SimReady素材候補A+を維持するが、原本入口を直接読んで質感まで自動再現する用途はHOLD。現行のWeb実装では依存参照、材質補正又は変換を要する場合がある。短時間試作の失敗条件も保持。既存サイト・本番は変更なし。開発トークン未計測。
+
+## 2026-12-27 訂正：公式USDビューアによる外部参照解決
+
+前節のHOLDはThree.js標準USDLoader r188による掛け時計の試験結果であり、USD自体の制約ではない。[Hugging Face公式告知](https://huggingface.co/changelog/openusd-viewer-and-simready-asset-previews)および[公式API](https://huggingface.co/docs/huggingface.js/usd-web-viewer/README)によれば、MITの @huggingface/usd-web-viewer はRust製openusdをWASM・Web Workerで実行し、Three.js上で外部参照・payload・テクスチャを解決する。確認版0.2.3のThree.js対応範囲は >=0.162.0 <0.188.0。r187を独立環境で使用した。
+
+- 赤いレトロ三輪車（vehicle_tricycle_red_a01）：原本入口USDAから6レイヤー、1メッシュ、165,493三角形、4材質を解決。標準ローダーでは0メッシュ。GLB事前変換・flatten・USDZ再包装・手動材質補正なしで表示できた。
+- Beverage Station（facilitySystem_beverageStation_breakArea_a01）：原本入口USDから2メッシュ、67,196三角形、5材質を解決。標準ローダーでは0メッシュ。Fullの取得量234,907,347 B。物理エンジン固有の参照は未検証。
+- 固定版：NVIDIA SimReady Assets revision c87614185fef57102b9c9dc1d44b5fa7a2a5d844。両素材とも個別CC BY 4.0を確認。ブラウザ内部のメモリ上で描画用変換は行われる。完全なUSD/MDL/物理対応や全素材への一般化、iPhone実機性能は未確認。
+- Beverage Stationの材質最適化では形状・UV・インデックス・配置を保持し、Full 234.9MBを1K/8bit PNGの8.82MB（96.25%削減）へ縮小。Poly Havenへの材質置換は4.58MB（98.05%削減）だが外観も変化した。[公開実証記事](https://zenn.dev/kuramasa/articles/f0f8f6e143fce8)。
+
+結論：公式ビューアの対応条件内で、外観を目的とするUSD直接表示はCANDIDATE。掛け時計の標準ローダー失敗は比較証拠として保持する。先に既に動作する公式プレビューの実装・対応版・依存関係を確認し、代替手段は必要時のみ選ぶ。個別の実証全文・利用枠計測・成果物は別途保存承認の対象とする。
