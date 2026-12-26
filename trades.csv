@@ -110,3 +110,7 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1798273035,dynamic_grid,close,DOGE,-1,938.708568,0.049337,0.0162,grid take profit pnl=+1.13
 1798273035,pairs_soleth,open,SOL,1,0.760422,59.927001,0.0159,pair z=-2.0
 1798273035,pairs_soleth,open,ETH,-1,0.029067,1567.742972,0.0159,pair hedge
+1798297566,xsec_rotation,close,BTC,1,0.000941,49308.06107,0.0162,rotation pnl=+1.84
+1798297566,xsec_rotation,open,XRP,1,55.01398,0.805391,0.0155,mom leader +8.98%
+1798297566,pairs_ethbtc,close,ETH,1,0.02793,1575.842169,0.0154,pair converged pnl=-0.13
+1798297566,pairs_ethbtc,close,BTC,-1,0.000887,49317.938492,0.0153,pair converged pnl=+0.36
