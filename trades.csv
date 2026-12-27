@@ -119,3 +119,6 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1798313162,xsec_rotation,open,BTC,1,0.000897,49466.953516,0.0155,mom leader +5.16%
 1798325834,xsec_rotation,close,BTC,1,0.000897,49227.069553,0.0155,rotation pnl=-0.23
 1798325834,xsec_rotation,open,XRP,1,55.292749,0.803581,0.0156,mom leader +3.11%
+1798362910,xsec_rotation,close,XRP,1,55.292749,0.806419,0.0156,rotation pnl=+0.14
+1798362910,xsec_rotation,open,BTC,1,0.000892,49834.190306,0.0156,mom leader +5.58%
+1798362910,mean_reversion_z,close,SOL,-1,1.571506,60.484067,0.0333,mr converged pnl=+1.65
