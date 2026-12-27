@@ -555,3 +555,13 @@ Source: Human-submitted https://t.co/lLe7BmjXzX → https://cruciblegrounds.com/
 ゲームRust専用のWindows 3Dマップ・プリファブエディタ。無料版は地形造形・既存マップ編集、検査・修正・保存、ローカルサーバー試用。有料版月$19.49／年$214.39（Heightmapを含む）で地形に合わせた道路・河川・建物の自動配置、材質塗装、共同編集、AI連携を提供。SteamのRust資産を読み取り、空地形のみは未導入でも作成可能。Windows 10/11 64bit、Rustが動くGPU、4000m以上の生成はRAM32GB推奨。標準Rust .mapを出力し、独自Three.js/RobloxへのGLBなどの汎用出力未確認。公式はClaude Desktop/CodeとのMCP連携・変更前の確認カードを説明、Codex/Museの互換性は未確認。自作マップの商用利用は開発元が認めるが、ゲーム原資産の他作品への流用やCreator本体のOSS許諾とは別。正式EULA未取得。既存Topography評価のTHREE.Terrain・heightmap-level-generator等の無料MIT手段を優先。再評価条件：汎用地形出力と利用許諾が確認できた場合、独立した小型地形で編集・保存・再読込・性能を既存手段と比較。登録・インストール・課金・AI接続・実機検証なし。
 
 Sources: https://cruciblegrounds.com/creator ; https://docs.cruciblegrounds.com/creator/system-requirements/ ; https://docs.cruciblegrounds.com/creator/faq/ ; https://docs.cruciblegrounds.com/creator/legal/ ; https://docs.cruciblegrounds.com/creator/connect-claude-code/
+
+## 2026-12-27 — AIデザイン参照リソースの保留判断（5件）
+
+Source: Human-submitted https://x.com/blackright0/status/2136451526705229989（投稿本文・動画リンク取得。動画未視聴）。Research-dedup 2026-12-19.1（2e1f6d664b91）。関連：[14リソース評価](../incubator/proposals/2026-12-27-design-context-resource-workflow.md)。Dedup UNCONFIRMED（development 845パス・関連35文書・台帳・Harness Inbox 210件照合、全本文・未保存草稿未網羅）。Evidence CONFIRMED（公開一次資料の説明）、UNVERIFIED（実機・商用効果）。
+- getdesign.md https://getdesign.md/about — 一次A、二次B、HOLD。awesome-design-mdとカタログが重複、追加の制作サービス/有料機能は独立した効果未測定。既存無料資料より品質・時間が改善する具体的な案件で再評価。
+- Scrolltide https://www.scrolltide.co/pricing — 一次A+、二次B、HOLD。動的テンプレ/シェーダー参照、上位有料枠条件と自動更新があり、MotionSitesの既存無料OSS例、Shader Atlasを優先。既存素材で達成できない表現があり利用条件・追加費用と実機価値が明確なら再評価。
+- SaaSpo https://www.saaspo.com/ — 一次A、二次B、HOLD。公開SaaSページの参考。既存Inspicado/20サイト資料と重なる。特定業種・料金ページの参照が不足する時に再評価。
+- Landingfolio https://landingfolio.com/ — 一次A、二次B、HOLD。LPの構成・テンプレ参照、他ギャラリーと重複、素材再利用未確認。具体的案件で独自の構成が不足した時に再評価。
+- Muzli SaaS Landing Pages https://muz.li/inspiration/saas-landing-pages/ — 一次B、二次B、HOLD。公式はSaaSpo等から収集と明記。原サイト参照で代替可能。横断探索に明確な時間短縮があれば再評価。
+- 上記5件は個別ツールとしての導入を保留。React/3Dへの一括導入や有料登録は未実施。既存評価の参照は継続。
