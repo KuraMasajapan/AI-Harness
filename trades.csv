@@ -122,3 +122,8 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1798362910,xsec_rotation,close,XRP,1,55.292749,0.806419,0.0156,rotation pnl=+0.14
 1798362910,xsec_rotation,open,BTC,1,0.000892,49834.190306,0.0156,mom leader +5.58%
 1798362910,mean_reversion_z,close,SOL,-1,1.571506,60.484067,0.0333,mr converged pnl=+1.65
+1798442938,trend_long_1h,close,BTC,1,0.00213,47871.19613,0.0357,trend exit pnl=-3.43
+1798442938,trend_short_4h,open,BTC,-1,0.001984,47871.197239,0.0333,breakdown short
+1798442938,volatility_breakout,open,ETH,-1,0.056963,1530.946445,0.0305,vol breakout short
+1798442938,mean_reversion_z,open,SOL,1,1.686733,58.21484,0.0344,mr long z=-2.7
+1798442938,dynamic_grid,open,DOGE,1,1023.109271,0.046893,0.0168,grid lower band long
