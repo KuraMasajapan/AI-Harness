@@ -127,3 +127,8 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1798442938,volatility_breakout,open,ETH,-1,0.056963,1530.946445,0.0305,vol breakout short
 1798442938,mean_reversion_z,open,SOL,1,1.686733,58.21484,0.0344,mr long z=-2.7
 1798442938,dynamic_grid,open,DOGE,1,1023.109271,0.046893,0.0168,grid lower band long
+1798481179,xsec_rotation,close,BTC,1,0.000892,48496.142903,0.0151,rotation pnl=-1.21
+1798481179,xsec_rotation,open,ETH,1,0.028916,1541.254339,0.0156,mom leader +0.52%
+1798481179,xsec_rotation,close,DOGE,-1,870.426435,0.04714,0.0144,rotation pnl=+3.03
+1798481179,xsec_rotation,open,XRP,-1,58.611885,0.760374,0.0156,mom laggard -4.62%
+1798481179,funding_carry,close,INIT,1,183.715808,0.225057,0.0145,carry edge gone pnl=+3.66
