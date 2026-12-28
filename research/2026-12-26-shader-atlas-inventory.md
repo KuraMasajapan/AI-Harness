@@ -55,3 +55,45 @@
 
 ## 照合範囲と次回
 歴史的索引案322件（44ブランチ調査からの案）のタイトルを全件スキャン。関連する31独立パスと今回の追加6ファイル、合計37パスの保存本文を取得・照合。development 7e81210e50af1fad254bfab423c3d7a7dea0de8b 固定、旧mainの研究資料1件を含む。判断台帳・提案・実証報告、ローカル実装、原本ハッシュ確認。Harness Inbox210件の名称/URLをシェーダー・関連語で検索して一致なし（要約全文の意味検索・全ブランチ全文・全プロジェクトコード未網羅、既出を否定しない）。仮番号は未承認の索引案のため新IDとして採用しない。上流の現行ライセンス・固定版は移植前に再照合。今回新規X検索0、クレジット消費0、GitHub書込み0、インストール/新規実装/課金なし。次は残る研究本文と他プロジェクトの保存済み描画技術を掘り起こし、優先カテゴリを絞ってX/GitHubの新規探索へ。
+
+# 追記 2026-12-27〜28：候補分類・Paper再照合・README案
+
+## 3. Paper Shaders｜既存候補の再照合（新規数には含めない）
+[既存評価](https://github.com/KuraMasajapan/AI-Harness/blob/development/incubator/proposals/2026-10-15-ui-design-skill-component-comparison-prep.md)の二次Aを維持。現在原コード固定 `6a745ab08e96aadab785e52923bab84d41a5f9fe`、[Vanillaパッケージ](https://github.com/paper-design/shaders/blob/6a745ab08e96aadab785e52923bab84d41a5f9fe/packages/shaders/package.json) v0.0.84、直接依存0。パッケージ内に[LICENSE Apache-2.0](https://github.com/paper-design/shaders/blob/6a745ab08e96aadab785e52923bab84d41a5f9fe/packages/shaders/LICENSE) と[NOTICE](https://github.com/paper-design/shaders/blob/6a745ab08e96aadab785e52923bab84d41a5f9fe/packages/shaders/NOTICE)が含まれる。
+- [Paper Texture](https://github.com/paper-design/shaders/blob/6a745ab08e96aadab785e52923bab84d41a5f9fe/packages/shaders/src/shaders/paper-texture.ts)：粒、繊維、折り目、シワ等の静的な紙面模様。2D/UI、画面空間、GLSL ES 3.00 フラグメント。黒板や和紙風の資料背景、作品の質感見本に使える。実際の和紙の素材計測ではない。文章の後ろにかけず余白やタイトル部を優先。
+- [Fluted Glass](https://github.com/paper-design/shaders/blob/6a745ab08e96aadab785e52923bab84d41a5f9fe/packages/shaders/src/shaders/fluted-glass.ts)：画像を筋状に屈折・変形させるフィルタ。2D/UI、画面空間、GLSL ES 3.00フラグメント。波・ガラス表現の参考。3Dガラスの実際の光輸送ではない。
+- まずPaper Textureだけを静止描画で比較。CSS/静止画像で足りるならGPU連続描画は不要。WebGL2対応、DPR上限・非表示停止・動き軽減設定、モバイルの負荷を確認。公開時はLICENSE/NOTICE保持。個別画像の権利は別。
+- Evidence: CONFIRMED（上記2ソースと配布ファイル）、UNVERIFIED（実機の表示品質/負荷）。Dedup: EXISTING。別Proposalを作らず初期棚卸しを更新する候補。
+
+## 4. むーさんの毛：既存実証と予定の切り分け
+今日のFabric084実証ではBOSS選択の毛足と色を使用し、首・胸の調整を実施済み（黒板「ムーさん｜冬服B 03・首胸微調整とFabric084実証」）。Fabric084はambientCGの素材で、Poly Haven Polar Fleeceとは別。既に選んだ質感を勝手に置き換えない。
+- 将来の毛質感の汎用レシピ候補：[Poly Haven Polar Fleece](https://polyhaven.com/a/polar_fleece)の1K Diffuse/Normal GL/Roughness＋[Three r160 MeshPhysicalMaterial](https://github.com/mrdoob/three.js/blob/r160/src/materials/MeshPhysicalMaterial.js)のsheen。[公式GLTFExporter r160](https://github.com/mrdoob/three.js/blob/r160/examples/jsm/exporters/GLTFExporter.js)はKHR_materials_sheenを扱う。当該機能の元コードは12/26確認済み、実際のGLB読み込み先の対応は未確認。
+- 汎用の新規レシピについてだけ A=単色/B=実素材/C=実素材＋sheen、同じ丸い形状・視点・光・UV密度、正面と斜光と輪郭、GLB再読込、容量・FPS比較を将来検討。これはむーさんの今回の比較無しの指示と別の検証案。輪郭がふっくら見えない場合だけ立体毛を別途検討。色を変更するときも確認する。
+
+## 5. 将来のREADME：ライセンス早見表案
+| ライセンス | 商用 | 改変 | 再配布 | ソース提供義務の目安 |
+|---|---|---|---|---|
+| [MIT](https://opensource.org/license/mit) | 可 | 可 | 可・著作権/許諾文維持 | 原則なし |
+| [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) | 可 | 可 | 可・LICENSE、該当NOTICE、変更表示 | 原則なし、特許許諾等 |
+| [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 可 | 可 | 可・著作権上の帰属義務なし | なし、商標・特許・第三者権利は別 |
+| [CC BY-4.0](https://creativecommons.org/licenses/by/4.0/) | 可 | 可 | 可・帰属、ライセンスリンク、変更表示 | 原則なし |
+| [MPL-2.0](https://www.mozilla.org/en-US/MPL/2.0/FAQ/) | 可 | 可 | 可・条件遵守 | 配布時、対象ファイルのソース |
+| [GPL-3.0](https://opensource.org/license/gpl-3.0) | 可 | 可 | 可・同条件等 | 対象作品の配布時、対応ソース |
+| [ライセンスなし](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository) | 個別許諾 | 個別許諾 | 個別許諾 | 公開＝自由利用ではない |
+
+Commons Clause/独自条件、NC/ND等は保留・個別確認。原作者/原URL/固定版/権利/改変情報を記録。ライセンス原文優先、ソフト・画像・テクスチャ・フォント・依存物は別扱い。Atlas独自部分のライセンスと収録物を混同しない。READMEはまだ案で、専用リポジトリは未作成。
+
+## 照合範囲・次回
+research-dedup v2026-12-19.1（blob 2e1f6d664b91）、HARNESS主要4文書とskills README、development 79b306e4（847パス、非切り捨て）、既存初期棚卸し正式ファイル、技術判断台帳、候補関連ファイル名と本文、Harness Inbox 212件（名称・URL等の文字列）、黒板102カードの名称・本文検索。過去322件索引案は前回棚卸しの参照範囲を継承するが本日の候補の全本文再照合ではない。既存Paperのみ一致。全ブランチ・過去会話・すべての実装原コードは未網羅、残る新規2件の重複は未確認。今回は無料Web検索＋GitHub一次コード中心、X新規検索0（無料枠を温存）、課金0。新規インストール・実装・GitHub書込み・Codex利用なし。次は既存Skyport実装の効果単位整理、光と影・水の候補、最近の公式技術投稿の探索を優先する。開発トークンと端末性能は未測定。保存・実証は別途承認。
+
+追加候補（未実証・導入未承認）：
+- [2026-12-27-three-custom-shader-material](../incubator/proposals/2026-12-27-three-custom-shader-material.md)
+- [2026-12-27-webgl-noise](../incubator/proposals/2026-12-27-webgl-noise.md)
+- [2026-12-28-glsl-studies](../incubator/proposals/2026-12-28-glsl-studies.md)
+- [2026-12-28-fur-shader-playground](../incubator/proposals/2026-12-28-fur-shader-playground.md)
+- [2026-12-28-threejs-grass-water-shaders](../incubator/proposals/2026-12-28-threejs-grass-water-shaders.md)
+
+## 重複照合・保存状態
+developmentのツリー848パス、正式初期棚卸し文書（cc22b1e9f82c）、関連16 Markdownの本文、技術判断台帳、Harness Inbox 214件の名称・URL等、黒板116カードと12/26・27 Atlasを照合。3候補の同一名/URLは見つからず。未保存資料や全ブランチ全文など残るためDedup=UNCONFIRMED（新規候補扱い）。初期20候補＋12/27の2件から重複コピーはしない。今回候補3、独立実証0、Weir使用0、課金・インストール・外部コード実行・GitHub書込0。固定コミットに対応する原コード/README/ライセンスを確認したのみ。黒板への評価掲載は採用承認ではない。
+
+次回探索空白：霧・雲・ボリューム光、ガラス、ポスト処理。GLSL Studiesは個別権利の確認後に高優先カテゴリのカタログ化候補とし、1,000作品を一括で取り込まない。素材や予想画像を実証済みと扱わない。
