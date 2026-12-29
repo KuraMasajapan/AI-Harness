@@ -143,3 +143,6 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1798509314,pairs_soleth,close,ETH,-1,0.029067,1573.85761,0.016,pair converged pnl=-0.19
 1798535571,pairs_soleth,open,SOL,-1,0.758495,59.952995,0.0159,pair z=2.1
 1798535571,pairs_soleth,open,ETH,1,0.029104,1562.456467,0.0159,pair hedge
+1798564873,trend_long_1h,close,BTC,1,0.002082,48292.154115,0.0352,trend exit pnl=-1.51
+1798564873,xsec_rotation,close,DOGE,-1,943.463386,0.046379,0.0153,rotation pnl=+0.94
+1798564873,xsec_rotation,open,XRP,-1,59.606645,0.751375,0.0157,mom laggard -7.70%
