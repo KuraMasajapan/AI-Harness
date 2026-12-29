@@ -132,3 +132,12 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1798481179,xsec_rotation,close,DOGE,-1,870.426435,0.04714,0.0144,rotation pnl=+3.03
 1798481179,xsec_rotation,open,XRP,-1,58.611885,0.760374,0.0156,mom laggard -4.62%
 1798481179,funding_carry,close,INIT,1,183.715808,0.225057,0.0145,carry edge gone pnl=+3.66
+1798509314,trend_long_1h,open,BTC,1,0.002082,48999.916158,0.0357,trend-long entry
+1798509314,trend_short_4h,close,BTC,-1,0.001984,48999.915379,0.034,breakdown exit pnl=-2.27
+1798509314,xsec_rotation,close,XRP,-1,58.611885,0.769757,0.0158,rotation pnl=-0.57
+1798509314,xsec_rotation,open,DOGE,-1,943.463386,0.04739,0.0156,mom laggard -5.37%
+1798509314,funding_carry,open,HYPER,1,1372.344493,0.036131,0.0174,carry long f=-0.00206
+1798509314,volatility_breakout,close,ETH,-1,0.056963,1573.85784,0.0314,breakout trail exit pnl=-2.48
+1798509314,mean_reversion_z,close,SOL,1,1.686733,59.959983,0.0354,mr converged pnl=+2.91
+1798509314,pairs_soleth,close,SOL,1,0.760422,59.959994,0.016,pair converged pnl=+0.01
+1798509314,pairs_soleth,close,ETH,-1,0.029067,1573.85761,0.016,pair converged pnl=-0.19
