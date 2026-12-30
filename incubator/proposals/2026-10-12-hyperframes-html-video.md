@@ -60,3 +60,23 @@ Revisit only when relevant to a concrete project need. Compare with existing com
 5. Add GSAP/LottieFiles/Blender only if a specific quality or capability gap remains.
 
 **Current disposition:** retain as **CANDIDATE / HOLD** in Proposal Incubator. This record is knowledge capture only, not authorization to implement.
+
+## 2026-12-29 JST — MCP for Blenderの現行版・権限・ライセンス差分
+
+Source：Human-submitted（10 reposの第3項）
+Dedup：UPDATED。既存2026-10-22付追記の候補・改名記録を維持し、現行版の追加証拠を記録。
+一次評価：A+（ChatGPT、MUSANの造形・材質・リグと確認工程の補助手段）
+二次評価：A（CANDIDATE／実装HOLD、既存Blender Agent Skillsとheadless bpyがあるため必要時限定）
+Evidence：CONFIRMED（公式README、pyproject、GPL原文）、安全性・品質・連携実測はUNVERIFIED。
+適用基準：research-dedup 2026-12-19.1、blob 2e1f6d664b91。development全tree・256 Markdown・Airtable Inbox 217件照合。
+
+公式：https://github.com/ahujasid/mcp-for-blender （旧ahujasid/blender-mcp）
+README：https://github.com/ahujasid/mcp-for-blender/blob/main/README.md
+pyproject：https://github.com/ahujasid/mcp-for-blender/blob/main/pyproject.toml
+LICENSE：https://github.com/ahujasid/mcp-for-blender/blob/main/LICENSE
+
+取得時mainのpyprojectは2.7.1、Python >=3.10、GPL-3.0-or-later。公式READMEは2.4.0からGPL v3以降、2.3.4以前はMITと説明。旧版のMIT条件を最新版へ流用しない。配布・改変・組込み時にGPLのソース提供義務等を確認し、自作3D成果物・素材の権利とは分離する。第三者製でBlender Foundation公式ではない。
+
+MCPサーバーからBlenderアドオンへ接続し、シーン検索・画像確認・bpy実行・インポートを支援。Python任意実行は既定許可。READMEのBLENDER_MCP_SAFE_MODE=1はスクリプト検査の説明であり、OS隔離保証ではない。既定でも匿名利用記録を送信し、プロンプト等の収集はopt-in。DISABLE_TELEMETRY=trueで全計測を止められるとREADME記載。ネットワーク接続をlocalhostに限定し、遠隔・API・クラウドレンダー・外部生成・素材購入は未接続、別途承認を要する。インストーラーや任意コードを無確認実行しない。
+
+既存BlenderのCLI/bpyでMUSANの正本・保護部品固定、同条件レンダー、計測、GLB再読込は実現可能。ライブ操作に具体的利点がある場合だけ別作業コピーで最小試験する。候補：単純な自作家具1点の寸法変更とGLB検品をheadless bpyとMCPで比較し、変更対象外の不変、視点固定、権限範囲、時間・修正回数・トークン、外部通信の有無を確認。元のB05/B06や正本は変更しない。インストール・接続・実行・課金なし。保存承認は導入承認ではない。
