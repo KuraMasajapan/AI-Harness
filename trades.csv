@@ -148,3 +148,9 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1798564873,xsec_rotation,open,XRP,-1,59.606645,0.751375,0.0157,mom laggard -7.70%
 1798584490,xsec_rotation,close,ETH,1,0.028916,1537.546002,0.0156,rotation pnl=-0.12
 1798584490,xsec_rotation,open,SOL,1,0.751245,59.41695,0.0156,mom leader -3.15%
+1798628800,trend_long_1h,open,BTC,1,0.002061,48770.892939,0.0352,trend-long entry
+1798628800,funding_carry,close,HYPER,1,1372.344493,0.033764,0.0162,carry edge gone pnl=-3.26
+1798628800,pairs_ethbtc,open,ETH,-1,0.028038,1577.162035,0.0155,pair z=2.0
+1798628800,pairs_ethbtc,open,BTC,1,0.000907,48770.883788,0.0155,pair hedge
+1798628800,pairs_soleth,close,SOL,-1,0.758495,60.31904,0.016,pair converged pnl=-0.29
+1798628800,pairs_soleth,close,ETH,1,0.029104,1577.162027,0.0161,pair converged pnl=+0.41
