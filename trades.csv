@@ -154,3 +154,8 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1798628800,pairs_ethbtc,open,BTC,1,0.000907,48770.883788,0.0155,pair hedge
 1798628800,pairs_soleth,close,SOL,-1,0.758495,60.31904,0.016,pair converged pnl=-0.29
 1798628800,pairs_soleth,close,ETH,1,0.029104,1577.162027,0.0161,pair converged pnl=+0.41
+1798655248,xsec_rotation,close,SOL,1,0.751245,58.81011,0.0155,rotation pnl=-0.47
+1798655248,xsec_rotation,open,ETH,1,0.028606,1560.356252,0.0156,mom leader -1.26%
+1798655248,funding_carry,open,HEMI,-1,22996.188416,0.002126,0.0171,carry short f=0.00022
+1798655248,pairs_soleth,open,SOL,1,0.773765,58.821891,0.0159,pair z=-2.4
+1798655248,pairs_soleth,open,ETH,-1,0.029175,1560.043743,0.0159,pair hedge
