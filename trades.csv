@@ -159,3 +159,6 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1798655248,funding_carry,open,HEMI,-1,22996.188416,0.002126,0.0171,carry short f=0.00022
 1798655248,pairs_soleth,open,SOL,1,0.773765,58.821891,0.0159,pair z=-2.4
 1798655248,pairs_soleth,open,ETH,-1,0.029175,1560.043743,0.0159,pair hedge
+1798674954,xsec_rotation,close,ETH,1,0.028606,1594.640277,0.016,rotation pnl=+0.96
+1798674954,xsec_rotation,open,BTC,1,0.000895,49971.004045,0.0156,mom leader +1.56%
+1798674954,dynamic_grid,close,DOGE,1,1023.109271,0.047,0.0168,grid take profit pnl=+0.09
