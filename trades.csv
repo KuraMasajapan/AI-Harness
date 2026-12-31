@@ -172,3 +172,7 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1798723786,pairs_ethbtc,close,BTC,1,0.000907,50895.902069,0.0162,pair converged pnl=+1.91
 1798723786,pairs_soleth,close,SOL,1,0.773765,62.442745,0.0169,pair converged pnl=+2.78
 1798723786,pairs_soleth,close,ETH,-1,0.029175,1635.46379,0.0167,pair converged pnl=-2.22
+1798749603,trend_long_1h,close,BTC,1,0.002061,49289.053907,0.0356,trend exit pnl=+1.03
+1798749603,xsec_rotation,close,SOL,1,0.720268,59.399051,0.015,rotation pnl=-2.22
+1798749603,xsec_rotation,open,ETH,1,0.028021,1587.458965,0.0156,mom leader +0.17%
+1798749603,dynamic_grid,close,DOGE,-1,999.139446,0.045879,0.016,grid take profit pnl=+2.15
