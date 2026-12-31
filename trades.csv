@@ -166,3 +166,9 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1798695199,xsec_rotation,open,ETH,1,0.027267,1647.164947,0.0157,mom leader +4.12%
 1798695199,mean_reversion_z,open,SOL,-1,1.647299,61.168862,0.0353,mr short z=2.1
 1798695199,dynamic_grid,open,DOGE,-1,999.139446,0.048043,0.0168,grid upper band short
+1798723786,xsec_rotation,close,ETH,1,0.027267,1635.136227,0.0156,rotation pnl=-0.34
+1798723786,xsec_rotation,open,SOL,1,0.720268,62.455254,0.0157,mom leader +3.38%
+1798723786,pairs_ethbtc,close,ETH,-1,0.028038,1635.46378,0.016,pair converged pnl=-1.65
+1798723786,pairs_ethbtc,close,BTC,1,0.000907,50895.902069,0.0162,pair converged pnl=+1.91
+1798723786,pairs_soleth,close,SOL,1,0.773765,62.442745,0.0169,pair converged pnl=+2.78
+1798723786,pairs_soleth,close,ETH,-1,0.029175,1635.46379,0.0167,pair converged pnl=-2.22
