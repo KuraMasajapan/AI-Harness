@@ -615,3 +615,13 @@ Source: Grok Observer recNlsPkTYdUuJhKq（12/29 17:42 JST）。一次 HIGH / CON
 既存のPlus、Sol、定型処理スクリプト化、hypothesis-harness、Ollamaのローカル運用候補が優先。キャッシュは同一入力が多数再利用される場合の追加利点であり、LLM不要の処理にはスクリプトが適する。再評価条件：直API提供・課金とデータ取扱条件、利用者の別途予算承認後、非機密の合成タスク20件を同一モデルの通常入力/反復prefixと既存手段で比較。成功率・実請求内訳・命中率・待ち時間・消費・エラーを測り、追加契約の価値が確認できる時のみ。登録・API呼出・課金・設定変更なし。
 
 Sources: https://www.kimi.ai/resources/kimi-k3-2-flash-pricing ; https://platform.kimi.ai/docs/pricing/chat ; https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart ; https://openrouter.ai/moonshotai/kimi-k3.2-flash
+
+## 2026-12-31 — Web制作15選・個別HOLD
+
+[総合評価](../incubator/proposals/2026-12-31-web-stack-15-repos-workflow.md)への逆リンク。適用版：research-dedup 2026-12-19.1（2e1f6d664b91）。Source: [Human-submitted](https://x.com/Diko6677/status/2138200269473382865)。正式導入なし。
+
+| 評価日 (JST) | 技術・一次資料 | 判断 | 保留の根拠と再評価条件 |
+| --- | --- | --- | --- |
+| 2026-12-31 | **Tailwind CSS** — https://github.com/tailwindlabs/tailwindcss / [Web制作15選総合評価](../incubator/proposals/2026-12-31-web-stack-15-repos-workflow.md) | **HOLD（一次／二次 A／B）** | MIT。既存UIで使用するReact/Tailwind部品の基盤として言及済み。既存Vanilla CSSを置換する差分は小さい。React案件とCSS生成の保守性が必要な際、同一画面のCSS容量・修正時間を比較。 公式公開仕様CONFIRMED、実装効果未検証。 |
+| 2026-12-31 | **Lenis** — https://github.com/darkroomengineering/lenis / [Web制作15選総合評価](../incubator/proposals/2026-12-31-web-stack-15-repos-workflow.md) | **HOLD（一次／二次 A／B）** | MIT。MotionSites/Scrolltideで既に関連言及。滑らかなスクロールは装飾用途で、GROWgleはネイティブスクロール・動き低減・タッチを優先。スクロール同期演出が必要な作品でのみFPS・操作・アクセシビリティ比較。 公式公開仕様CONFIRMED、実装効果未検証。 |
+| 2026-12-31 | **Umami** — https://github.com/umami-software/umami / [Web制作15選総合評価](../incubator/proposals/2026-12-31-web-stack-15-repos-workflow.md) | **HOLD（一次／二次 A／B）** | MIT。クッキーなしを掲げる解析システムだが匿名性・適法性は設定次第。自己ホストはNode/PostgreSQL、運用と保守が必要。子供向けサイトでは個人情報、セッションリプレイ等の設定・収集範囲・利用目的を明確化。公開後に集計指標の必要性、費用・データ保護を確認してから再評価（[公式導入条件](https://umami.is/docs/install)）。 公式公開仕様CONFIRMED、実装効果未検証。 |

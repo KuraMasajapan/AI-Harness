@@ -68,3 +68,7 @@ QuixelのAI学習許可は公式の2026-11-05発表に基づく。Fab全出品�
 Developmentのtree `70ac7c54d570cf3f245dd66b075281b9eef01516`（860パス、非省略）、技術判断台帳、上記関連3文書、Airtable Harness Inbox全217件のTitle・Summary・URL・Harness Notes等でQuixel/Megascans/公式ドメイン/投稿IDを照合し、同一評価との一致はなかった。ただし全保存本文・旧ブランチ・未保存チャットは網羅していない。新たな自然・環境素材ライブラリとして既存技術を補完する候補である。
 
 今回、GitHub書込み・Airtable更新、アカウント取得、素材ダウンロード・インストール、課金、Codex/Work実行なし。Weirクレジット消費0。
+
+## 7. 2026-12-31 追加評価：AI＋Blender＋Colabによる景観制作
+[MarkBaiiの2026-12-30投稿](https://x.com/MarkBaii/status/2138200489242087855)（公開X連携で本文を取得、動画未視聴）は、FabのMegascansをClaude CodeでBlenderシーンに組み込み、不足部品をコードまたはPoly Havenで補い、静止画の確認後に一人称10秒動画をColabで約1時間レンダリングしたと報告。既存の素材評価に対する実制作工程の差分（UPDATED）である。一次A++・二次A+の既存評価は維持、今回差分は一次A+・二次A。Evidence: SINGLE REPORT（実演主張、レンダリング実測・AAA品質・23,000点は未検証）、CONFIRMED（[公式無料化](https://quixel.com/news/update-megascans-are-going-free-again)、[Fab Standard](https://www.fab.com/eula)、[Colab制限](https://research.google.com/colaboratory/faq.html)）。Decision: CANDIDATE。
+箱庭・宵の泊地では素材別に権利・形式を確認し、まずローカルRTX3050とBlenderで同一カメラ・照明・解像度・サンプルの静止画を比較。必要な場合のみColabのNotebook上でGPU種類、VRAM、時間、フレーム数、転送・画質を記録する。無料GPUは確約されず、常駐・UI迂回等を避ける。素材の単体再配布は禁止。MUSANの固有造形は独自制作を維持。素材取得・実証・課金・導入は別途承認が必要。
