@@ -646,3 +646,9 @@ Source: Grok Observer recuXav6D1dXlHrfq（11/17 17:43 JST作成、Observed At欄
 Source: Grok Observer rec4M9sDK0va07Va5（11/18 17:43 JST）。一次 HIGH / MULTIPLE REPORTS・CONFIRMED / EXPERIMENT・ABSORB。二次 B / HOLD。Evidence CONFIRMED（現行公式料金・掲載上限）、UNVERIFIED（実利用・料金節約・継続期間）。基準 research-dedup 2026-12-19.1（2e1f6d664b91）。development 07b2cc79357b の非切断883パス、BBB・privateを除いたMarkdown 460/460本文、技術判断台帳 8ff7c5665dde、Inbox全220件（Grok209件）を名称・URL・別名で照合。完全一致なし。未保存草稿、他ブランチ、非Markdown本文等は未網羅のため Dedup UNCONFIRMED（確認範囲内の新規候補）。
 公式 https://opencode.ai/console/go ; https://opencode.ai/docs/console/go ; 元投稿 https://x.com/opencode/status/2122763721923559595 （公開検索索引で投稿内容照合、直接本文の全文取得未確認）。12/31時点の公式ページはGo月10USD（税別となる場合あり）、通常GLM-5.3の月枠200USD相当を掲載。上限は複数モデルで共有、5時間/週/月の枠は別、推定リクエスト数は出力・文脈で変動。現金200USDの付与、20倍の処理成果、永続キャンペーンではない。既存ChatGPT Plus/Codex、定型スクリプト・ローカルモデルを優先し別契約は現方針外。追加の課金・機密コードへの外部サービス接続なし。再評価条件：BOSSが別契約比較を希望したとき、同じ5～10件の公開コード課題で成功率、再試行込みコスト、5時間利用限界・データ保持を確認し、無課金の既存運用より明確な利益がある場合のみ承認を求める。
 
+
+## 2026-12-31 — glsl-chromatic-aberration（古い色収差の小型関数）
+
+Source: Shader Atlas自主発掘。一次 A（独立関数で使いやすい可能性）、二次 B / HOLD。Evidence CONFIRMED（ソース・packageのMIT表記）、UNVERIFIED（正式な著作権・許諾文、見た目・実行性能）。適用基準：research-dedup 2026-12-19.1（blob 2e1f6d664b91）。development b980e44def64916090a476a0ef3ebe45517fade7 の非切断885パス、BBB/privateを除いたMarkdown462/462本文（失敗0）、Harness Inbox220件（名称・URL・要約・Harness Notes）、黒板171件の名称・URL・別名を照合し一致なし。未保存草稿、他ブランチ、非Markdown全文は未網羅。Dedup UNCONFIRMED（確認範囲内の新規候補）。
+公式 https://github.com/DOWNPOURDIGITAL/glsl-chromatic-aberration 、固定36c8325396b6834d3afe7f22e9e60392aab3e2d3。原コード https://github.com/DOWNPOURDIGITAL/glsl-chromatic-aberration/blob/36c8325396b6834d3afe7f22e9e60392aab3e2d3/ca.glsl （1d279d2fe40f）ではRGBを別々に3参照し、αを元位置で保つ簡易色収差。2D/3D共通、画面空間ポスト、GLSL/glslify。package 1.0.1（fb1f5b7f6f0e）はMIT表示だがリポジトリの5ファイルに独立LICENSEがなくGitHub license APIもnull。フル許諾文の所在・権利を確認できるまで再配布・コード収録は保留。実際の屈折や波長別光学を再現しない。Three/postprocessingの既存色収差または独自実装で足りる。再評価条件：正式な権利文と実用差を確認、同じ入力で1～3参照の画質・α境界・色空間・GPU負荷比較。導入、実行なし。
+
