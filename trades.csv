@@ -176,3 +176,4 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1798749603,xsec_rotation,close,SOL,1,0.720268,59.399051,0.015,rotation pnl=-2.22
 1798749603,xsec_rotation,open,ETH,1,0.028021,1587.458965,0.0156,mom leader +0.17%
 1798749603,dynamic_grid,close,DOGE,-1,999.139446,0.045879,0.016,grid take profit pnl=+2.15
+1798767669,dynamic_grid,open,DOGE,1,1063.671348,0.046031,0.0171,grid lower band long

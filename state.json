@@ -6,7 +6,7 @@
   "fees": 0.489284357746303,
   "funding_paid": 0.24969847867728395,
   "liquidations": 0,
-  "last_funding_ts": 1798749603,
+  "last_funding_ts": 1798767669,
   "positions": []
  },
  "trend_short_4h": {
@@ -16,17 +16,17 @@
   "fees": 0.0672839761760879,
   "funding_paid": -0.022278684419481772,
   "liquidations": 0,
-  "last_funding_ts": 1798749603,
+  "last_funding_ts": 1798767669,
   "positions": []
  },
  "xsec_rotation": {
   "name": "xsec_rotation",
-  "cash": 8.810096476561768,
+  "cash": 8.809275680574721,
   "realized": 0.0,
   "fees": 1.033763659894717,
-  "funding_paid": 0.06867664697929259,
+  "funding_paid": 0.06949744296633871,
   "liquidations": 0,
-  "last_funding_ts": 1798749603,
+  "last_funding_ts": 1798767669,
   "positions": [
    {
     "coin": "XRP",
@@ -52,12 +52,12 @@
  },
  "funding_carry": {
   "name": "funding_carry",
-  "cash": 15.948965264249484,
+  "cash": 15.969441712999489,
   "realized": 0.0,
   "fees": 0.20764537000889563,
-  "funding_paid": -23.355713014609904,
+  "funding_paid": -23.376189463359907,
   "liquidations": 0,
-  "last_funding_ts": 1798749603,
+  "last_funding_ts": 1798767669,
   "positions": [
    {
     "coin": "USUAL",
@@ -88,7 +88,7 @@
   "fees": 0.0,
   "funding_paid": 0.0,
   "liquidations": 0,
-  "last_funding_ts": 1798749603,
+  "last_funding_ts": 1798767669,
   "positions": []
  },
  "capitulation_bounce": {
@@ -98,7 +98,7 @@
   "fees": 0.0,
   "funding_paid": 0.0,
   "liquidations": 0,
-  "last_funding_ts": 1798749603,
+  "last_funding_ts": 1798767669,
   "positions": []
  },
  "volatility_breakout": {
@@ -108,17 +108,17 @@
   "fees": 0.18691300293622817,
   "funding_paid": 0.012149609905998364,
   "liquidations": 0,
-  "last_funding_ts": 1798749603,
+  "last_funding_ts": 1798767669,
   "positions": []
  },
  "mean_reversion_z": {
   "name": "mean_reversion_z",
-  "cash": 11.17875414222643,
+  "cash": 11.181696907908714,
   "realized": 0.0,
   "fees": 0.3653945147781263,
-  "funding_paid": -0.03009159750906404,
+  "funding_paid": -0.033034363191348,
   "liquidations": 0,
-  "last_funding_ts": 1798749603,
+  "last_funding_ts": 1798767669,
   "positions": [
    {
     "coin": "SOL",
@@ -139,18 +139,29 @@
   "fees": 0.24452621186578524,
   "funding_paid": 0.0012879823999899867,
   "liquidations": 0,
-  "last_funding_ts": 1798749603,
+  "last_funding_ts": 1798767669,
   "positions": []
  },
  "dynamic_grid": {
   "name": "dynamic_grid",
-  "cash": 108.80320244426164,
+  "cash": 59.82462483995893,
   "realized": 0.0,
-  "fees": 0.26213625093022386,
+  "fees": 0.2792727553151951,
   "funding_paid": -0.04206709091357599,
   "liquidations": 0,
-  "last_funding_ts": 1798749603,
-  "positions": []
+  "last_funding_ts": 1798767669,
+  "positions": [
+   {
+    "coin": "DOGE",
+    "side": 1,
+    "qty": 1063.6713478518673,
+    "entry": 0.04603061011166429,
+    "lev": 1,
+    "kind": "perp",
+    "margin": 48.96144109991774,
+    "opened": 1798767674
+   }
+  ]
  },
  "pairs_ethbtc": {
   "name": "pairs_ethbtc",
@@ -159,7 +170,7 @@
   "fees": 0.2519165828364119,
   "funding_paid": -0.005933191003122251,
   "liquidations": 0,
-  "last_funding_ts": 1798749603,
+  "last_funding_ts": 1798767669,
   "positions": []
  },
  "pairs_soleth": {
@@ -169,7 +180,7 @@
   "fees": 0.38516197180606004,
   "funding_paid": -0.004194043518395758,
   "liquidations": 0,
-  "last_funding_ts": 1798749603,
+  "last_funding_ts": 1798767669,
   "positions": []
  },
  "put_credit_spread": {
@@ -179,7 +190,7 @@
   "fees": 0.0,
   "funding_paid": 0.0,
   "liquidations": 0,
-  "last_funding_ts": 1798749603,
+  "last_funding_ts": 1798767669,
   "positions": []
  },
  "regime_momentum": {
@@ -189,7 +200,7 @@
   "fees": 0.0,
   "funding_paid": 0.0,
   "liquidations": 0,
-  "last_funding_ts": 1798749603,
+  "last_funding_ts": 1798767669,
   "positions": []
  }
 }
