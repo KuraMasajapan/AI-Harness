@@ -184,3 +184,4 @@ ts,strategy,action,coin,side,qty,px,fee,note
 1798823521,pairs_ethbtc,open,BTC,1,0.0009,49258.032587,0.0155,pair hedge
 1798843585,trend_short_4h,open,BTC,-1,0.001958,47415.243327,0.0325,breakdown short
 1798843585,volatility_breakout,open,ETH,-1,0.054477,1559.643578,0.0297,vol breakout short
+1798859315,mean_reversion_z,open,SOL,1,1.762284,57.927812,0.0357,mr long z=-2.2
